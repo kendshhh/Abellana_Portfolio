@@ -12,7 +12,7 @@ class EducationsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        \DB::table('educations')->insert([
+        $educations = [
             [
                 'profile_id' => 1,
                 'degree' => 'Bachelor of Science',
@@ -53,6 +53,16 @@ class EducationsTableSeeder extends Seeder
                 'updated_at' => now(),
             ],
         
-        ]);
+        ];
+
+        foreach ($educations as $education) {
+            $identity = [
+                'profile_id' => $education['profile_id'],
+                'institution' => $education['institution'],
+                'start_year' => $education['start_year'],
+            ];
+
+            \DB::table('educations')->updateOrInsert($identity, $education);
+        }
     }
 }

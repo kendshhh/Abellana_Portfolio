@@ -15,7 +15,7 @@ class ContactsTableSeeder extends Seeder
         \DB::table('contacts')->updateOrInsert(
             ['profile_id' => 1, 'label' => 'Primary'],
             [
-                'email' => 'kendra.abellana@icloud.com',
+                'email' => 'k.abellanaaa@gmail.com',
                 'phone' => '+63 9453956971',
                 'address' => 'Rizal Proper',
                 'city' => 'Silay City',

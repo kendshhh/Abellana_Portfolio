@@ -15,6 +15,29 @@ $app = new Illuminate\Foundation\Application(
     $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__)
 );
 
+// Vercel Functions have a read-only deployment filesystem. Keep Laravel's
+// generated views, cache manifests, sessions, and logs in writable /tmp.
+if (getenv('VERCEL') !== false || isset($_SERVER['VERCEL']) || isset($_ENV['VERCEL'])) {
+    $runtimePath = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR)
+        . DIRECTORY_SEPARATOR . 'abellana-portfolio';
+
+    foreach ([
+        $runtimePath . '/bootstrap/cache',
+        $runtimePath . '/storage/app/public',
+        $runtimePath . '/storage/framework/cache/data',
+        $runtimePath . '/storage/framework/sessions',
+        $runtimePath . '/storage/framework/views',
+        $runtimePath . '/storage/logs',
+    ] as $directory) {
+        if (! is_dir($directory)) {
+            mkdir($directory, 0775, true);
+        }
+    }
+
+    $app->useBootstrapPath($runtimePath . '/bootstrap');
+    $app->useStoragePath($runtimePath . '/storage');
+}
+
 /*
 |--------------------------------------------------------------------------
 | Bind Important Interfaces

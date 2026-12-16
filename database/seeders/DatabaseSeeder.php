@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             ProjectsTableSeeder::class,
             EducationsTableSeeder::class,
             ContactsTableSeeder::class,
+            ResumeRefreshSeeder::class,
         ]);
     }
 }

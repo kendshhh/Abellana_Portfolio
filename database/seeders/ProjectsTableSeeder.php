@@ -108,6 +108,15 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'title' => 'Attendance Tracking System',
+                'description' => 'Developed collaboratively with fellow IT trainees during OJT at iReply Back Office Services Inc. to support recording and monitoring attendance.',
+                'tech_stack' => 'Developed OJT Project',
+                'year' => '2026',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ];
         foreach ($projects as $project) {
             if (!\DB::table('projects')->where('title', $project['title'])->exists()) {

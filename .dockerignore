@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+!.env.example
+!.env.vercel.example
+database/database.sqlite
+node_modules
+vendor
+public/build
+.vercel-output
+tests
+storage/logs/*
