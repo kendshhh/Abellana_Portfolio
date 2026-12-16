@@ -17,8 +17,8 @@ class ProfilesTableSeeder extends Seeder
             ['id' => 1],
             [
                 'full_name' => 'Kendra Abellana',
-                'title' => 'Computer Science Student & Aspiring Web Developer',
-                'bio' => 'I build responsive and database-driven web applications using Laravel, Bootstrap, and modern frontend tools.',
+                'title' => 'Computer Science Student | Project Management & Software Development',
+                'bio' => 'I am a fourth-year Computer Science student with experience in project coordination, software development, student leadership, and DevOps workflows. I enjoy organizing collaborative projects, building practical applications, and supporting software quality through testing and continuous integration.',
                 'email' => 'kendra.abellana@icloud.com',
                 'location' => 'Silay City, Philippines',
                 'image_url' => 'images/profile/kendra-profile.jpg',
