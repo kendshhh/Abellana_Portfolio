@@ -353,13 +353,14 @@
 
     @media (max-width: 768px) {
         .portfolio-assistant-toggle {
-            right: 72px;
-            bottom: 20px;
+            right: 16px;
+            bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+            max-width: calc(100vw - 32px);
             padding: 0.7rem 0.9rem;
         }
 
         .portfolio-assistant-dialog {
-            inset: auto 0.5rem 76px auto;
+            inset: auto 0.5rem calc(168px + env(safe-area-inset-bottom, 0px)) auto;
         }
     }
 
@@ -460,8 +461,9 @@
 
     @media (max-width: 768px) {
         .scroll-top-btn {
-            bottom: 20px;
-            right: 20px;
+            bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+            right: auto;
+            left: 16px;
             width: 40px;
             height: 40px;
             font-size: 1.2rem;
