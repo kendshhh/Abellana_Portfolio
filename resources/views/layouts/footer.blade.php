@@ -112,6 +112,91 @@
     </div>
 </footer>
 
+@if (filled(config('services.rag.api_key')))
+    <button class="portfolio-assistant-toggle" id="portfolioAssistantToggle" type="button"
+        aria-haspopup="dialog" aria-controls="portfolioAssistantDialog" aria-expanded="false">
+        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+        <span>Ask my portfolio</span>
+    </button>
+
+    <dialog class="portfolio-assistant-dialog" id="portfolioAssistantDialog" aria-labelledby="portfolioAssistantTitle">
+        <div class="portfolio-assistant-heading">
+            <div>
+                <h2 id="portfolioAssistantTitle">Ask about my experience</h2>
+                <p>Answers are grounded in the projects and résumé information on this site.</p>
+            </div>
+            <button class="portfolio-assistant-close" id="portfolioAssistantClose" type="button" aria-label="Close assistant">&times;</button>
+        </div>
+        <form id="portfolioAssistantForm">
+            <label for="portfolioAssistantQuestion">Your question</label>
+            <textarea id="portfolioAssistantQuestion" name="question" rows="3" maxlength="500" required
+                placeholder="For example, what did I build during my internship?"></textarea>
+            <button class="portfolio-assistant-submit" type="submit">Ask</button>
+        </form>
+        <div class="portfolio-assistant-answer" id="portfolioAssistantAnswer" aria-live="polite" role="status"></div>
+        <p class="portfolio-assistant-sources" id="portfolioAssistantSources"></p>
+    </dialog>
+
+    <script>
+        (() => {
+            const toggle = document.getElementById('portfolioAssistantToggle');
+            const dialog = document.getElementById('portfolioAssistantDialog');
+            const close = document.getElementById('portfolioAssistantClose');
+            const form = document.getElementById('portfolioAssistantForm');
+            const question = document.getElementById('portfolioAssistantQuestion');
+            const answer = document.getElementById('portfolioAssistantAnswer');
+            const sources = document.getElementById('portfolioAssistantSources');
+            const submit = form.querySelector('[type="submit"]');
+
+            toggle.addEventListener('click', () => {
+                dialog.showModal();
+                toggle.setAttribute('aria-expanded', 'true');
+                question.focus();
+            });
+
+            close.addEventListener('click', () => {
+                dialog.close();
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.focus();
+            });
+
+            dialog.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
+
+            form.addEventListener('submit', async event => {
+                event.preventDefault();
+                answer.textContent = 'Looking through the portfolio…';
+                sources.textContent = '';
+                submit.disabled = true;
+
+                try {
+                    const response = await fetch('/api/ask', {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ question: question.value.trim() })
+                    });
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.message || 'The assistant is temporarily unavailable.');
+                    }
+
+                    answer.textContent = data.answer;
+                    sources.textContent = data.sources.length
+                        ? 'Sources: ' + data.sources.map(source => `${source.type} — ${source.title}`).join(', ')
+                        : '';
+                } catch (error) {
+                    answer.textContent = error.message || 'The assistant is temporarily unavailable. Please try again later.';
+                } finally {
+                    submit.disabled = false;
+                }
+            });
+        })();
+    </script>
+@endif
+
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -161,6 +246,123 @@
 @vite('resources/js/app.js')
 
 <style>
+    .portfolio-assistant-toggle {
+        position: fixed;
+        right: 88px;
+        bottom: 30px;
+        z-index: 1001;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.8rem 1.1rem;
+        color: #fff;
+        background: var(--gradient-pink);
+        box-shadow: var(--shadow-lg);
+        font-weight: 700;
+    }
+
+    .portfolio-assistant-dialog {
+        position: fixed;
+        inset: auto 1rem 92px auto;
+        width: min(440px, calc(100vw - 2rem));
+        max-height: min(640px, calc(100dvh - 2rem));
+        margin: 0;
+        padding: 1.25rem;
+        border: 1px solid rgba(255, 105, 180, 0.35);
+        border-radius: 1.25rem;
+        color: var(--color-text);
+        background: #fff;
+        box-shadow: 0 24px 60px rgba(30, 41, 59, 0.24);
+    }
+
+    .portfolio-assistant-dialog::backdrop {
+        background: rgba(30, 41, 59, 0.32);
+        backdrop-filter: blur(2px);
+    }
+
+    .portfolio-assistant-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .portfolio-assistant-heading h2 {
+        margin: 0 0 0.4rem;
+        color: var(--color-text);
+        font-size: 1.25rem;
+        font-weight: 800;
+    }
+
+    .portfolio-assistant-heading p,
+    .portfolio-assistant-sources {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: 0.85rem;
+    }
+
+    .portfolio-assistant-close {
+        align-self: flex-start;
+        border: 0;
+        background: transparent;
+        color: var(--color-text-muted);
+        font-size: 1.7rem;
+        line-height: 1;
+    }
+
+    .portfolio-assistant-dialog label {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-weight: 700;
+    }
+
+    .portfolio-assistant-dialog textarea {
+        width: 100%;
+        resize: vertical;
+        border: 1px solid var(--color-gray);
+        border-radius: 0.75rem;
+        padding: 0.75rem;
+        color: var(--color-text);
+    }
+
+    .portfolio-assistant-submit {
+        margin-top: 0.65rem;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.6rem 1rem;
+        color: #fff;
+        background: var(--gradient-pink);
+        font-weight: 700;
+    }
+
+    .portfolio-assistant-submit:disabled {
+        cursor: wait;
+        opacity: 0.65;
+    }
+
+    .portfolio-assistant-answer {
+        margin-top: 1rem;
+        white-space: pre-wrap;
+    }
+
+    .portfolio-assistant-sources {
+        margin-top: 0.75rem;
+    }
+
+    @media (max-width: 768px) {
+        .portfolio-assistant-toggle {
+            right: 72px;
+            bottom: 20px;
+            padding: 0.7rem 0.9rem;
+        }
+
+        .portfolio-assistant-dialog {
+            inset: auto 0.5rem 76px auto;
+        }
+    }
+
     /* Footer Styles */
     footer {
         background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);

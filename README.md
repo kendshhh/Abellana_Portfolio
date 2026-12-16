@@ -1,13 +1,26 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Kendra Lynne R. Abellana Portfolio
 
-## Project Root Note
+Laravel portfolio deployed on Vercel. The public pages showcase projects, experience, education, and skills while keeping the pink visual design.
 
-Use only this folder as the Laravel app root:
+## Features
 
-`c:\Users\Kendra\Kendra_Profile\Abellana_Portfolio`
+- GitHub Actions CI runs Laravel tests, fresh SQLite migrations and seeders, Blade compilation, and the Vite production build on pull requests and pushes to `main`.
+- Vercel's Git integration provides pull-request previews and deploys `main` to production after merge.
+- An optional retrieval-augmented Q&A assistant searches portfolio records and grounds answers in retrieved profile, project, experience, education, and skill data.
+- Token-protected JSON CRUD endpoints manage projects, skills, experiences, and education. Production writes stay disabled unless a durable database and admin token are configured.
 
-Run all commands from here (for example: `php artisan migrate --seed`).
-Duplicate nested app folders were removed to avoid seeding and routing confusion.
+## Local development
+
+```sh
+composer install
+npm ci
+copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm run dev
+```
+
+Use a local SQLite file or a development database in `.env`. Do not copy production secrets into the repository.
 
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
@@ -74,24 +87,36 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-## Vercel deployment
+## RAG assistant
 
-This portfolio runs as a Vercel serverless container with FrankenPHP. `vercel.json` routes requests to the container service, and Caddy serves assets from `public/` while forwarding page requests to Laravel's existing `public/index.php`. `Dockerfile.vercel` builds Vite assets and installs production PHP dependencies.
+The assistant uses weighted keyword retrieval over the portfolio database, then sends only the retrieved public résumé context and visitor question to an OpenAI-compatible chat-completions endpoint. It does not store chat history. Requests are limited to six per minute and questions are capped at 500 characters. The chat button appears only when `RAG_API_KEY` is set.
 
-The public portfolio pages are read-only. Each deployment creates `database/database.sqlite` from the committed Laravel migrations and idempotent résumé seeders while building the container. This keeps the deployed data independent of the local XAMPP database and avoids exposing database credentials. The database is a deployment snapshot; résumé edits should be made in the seeders and redeployed.
+Configure these as encrypted Vercel environment variables. Keep the provider key out of GitHub and chat messages.
 
-Set these variables in Vercel Project Settings → Environment Variables (never commit `.env` or secret values):
-
-| Variable | Production value |
+| Variable | Purpose |
 | --- | --- |
-| `APP_ENV` | `production` |
-| `APP_DEBUG` | `false` |
-| `APP_URL` | The deployed `https://<project>.vercel.app` URL |
-| `APP_KEY` | A unique Laravel key, stored as an encrypted Vercel environment variable |
-| `DB_CONNECTION` | `sqlite` |
-| `SESSION_DRIVER` | `array` |
-| `CACHE_DRIVER` | `array` |
-| `QUEUE_CONNECTION` | `sync` |
-| `LOG_CHANNEL` | `stderr` |
+| `RAG_API_KEY` | Provider secret |
+| `RAG_API_URL` | OpenAI-compatible chat-completions URL |
+| `RAG_MODEL` | Provider model name |
 
-The matching non-secret template is in `.env.vercel.example`. Laravel's generated view and cache files use writable `/tmp` storage on Vercel.
+## CRUD API
+
+All admin routes require `Authorization: Bearer <PORTFOLIO_ADMIN_TOKEN>`. The token must be at least 32 characters. The supported resources are `projects`, `skills`, `experiences`, and `educations`.
+
+| Method | Path | Operation |
+| --- | --- | --- |
+| `GET` | `/api/admin/{resource}` | List records |
+| `POST` | `/api/admin/{resource}` | Create a record |
+| `GET` | `/api/admin/{resource}/{id}` | Read a record |
+| `PUT` or `PATCH` | `/api/admin/{resource}/{id}` | Update a record |
+| `DELETE` | `/api/admin/{resource}/{id}` | Delete a record |
+
+Production mutations require `PORTFOLIO_MUTATIONS_ENABLED=true` and a persistent MySQL or PostgreSQL connection. The deployed SQLite snapshot is deliberately rejected for writes because serverless container storage is not durable.
+
+## Vercel production setup
+
+The container runs FrankenPHP. `vercel.json` routes requests to `Dockerfile.vercel`, which builds Vite assets and installs PHP with SQLite and PostgreSQL drivers. The existing SQLite snapshot remains available for deployments that have not connected PostgreSQL.
+
+To enable persistent CRUD, connect a hosted PostgreSQL database through the Vercel Marketplace and set `DB_CONNECTION=pgsql`, the provider connection string in `DATABASE_URL` or `POSTGRES_URL`, `DB_SSLMODE=require`, `DB_AUTO_MIGRATE=true`, and `PORTFOLIO_MUTATIONS_ENABLED=true`. At container startup, a PostgreSQL advisory lock serializes pending migrations. The portfolio seeders run only when the `profiles` table is empty, so later deployments do not overwrite CRUD edits.
+
+Set `PORTFOLIO_ADMIN_TOKEN` as an encrypted Vercel variable. Add the RAG provider key as `RAG_API_KEY` when you are ready to enable the assistant. The non-secret variable template is `.env.vercel.example`. Never commit `.env` or secret values.

@@ -64,5 +64,6 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'portfolio.access' => \App\Http\Middleware\AdminOnly::class,
+        'portfolio.admin' => \App\Http\Middleware\RequirePortfolioAdminToken::class,
     ];
 }
