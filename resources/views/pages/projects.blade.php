@@ -388,7 +388,11 @@
                 <div class="project-content">
                     <!-- Project Image with local asset path -->
                     <div class="project-image">
+                        @if($proj->image_url)
                         <img src="{{ asset($proj->image_url) }}" alt="{{ $proj->title }}">
+                        @else
+                        <div role="img" aria-label="{{ $proj->title }}" style="height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#fff0f6,#ffc9e2);color:var(--color-pink);font-size:3rem;"><i class="fas fa-code" aria-hidden="true"></i></div>
+                        @endif
                         <div class="image-overlay"></div>
                     </div>
 
