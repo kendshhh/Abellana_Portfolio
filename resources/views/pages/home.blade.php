@@ -20,7 +20,7 @@
             <!-- Welcome Text with animated underline -->
             <div class="welcome-wrapper mb-5">
                 @if($profile->title)
-                    <p class="welcome-text mb-2">{{ $profile->title }}</p>
+                    <p class="welcome-text welcome-title mb-2">{{ $profile->title }}</p>
                 @endif
                 @if($profile->bio)
                     <p class="welcome-text welcome-subtext mb-0">{{ $profile->bio }}</p>
@@ -194,6 +194,10 @@
         max-width: 500px;
         position: relative;
         z-index: 1;
+    }
+
+    .welcome-title {
+        font-weight: 700;
     }
 
     .welcome-subtext {
