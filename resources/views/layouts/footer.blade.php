@@ -351,15 +351,16 @@
         margin-top: 0.75rem;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 767.98px), (max-width: 991.98px) and (hover: none) and (pointer: coarse) {
         .portfolio-assistant-toggle {
-            right: 72px;
-            bottom: 20px;
+            right: 16px;
+            bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+            max-width: calc(100vw - 32px);
             padding: 0.7rem 0.9rem;
         }
 
         .portfolio-assistant-dialog {
-            inset: auto 0.5rem 76px auto;
+            inset: auto 0.5rem calc(168px + env(safe-area-inset-bottom, 0px)) auto;
         }
     }
 
@@ -458,10 +459,11 @@
         transition: color 0.3s ease;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 767.98px), (max-width: 991.98px) and (hover: none) and (pointer: coarse) {
         .scroll-top-btn {
-            bottom: 20px;
-            right: 20px;
+            bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+            right: auto;
+            left: 16px;
             width: 40px;
             height: 40px;
             font-size: 1.2rem;
