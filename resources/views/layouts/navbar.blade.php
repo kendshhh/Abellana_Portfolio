@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg fixed-top py-3" id="mainNav">
+<nav class="navbar navbar-expand-lg fixed-top py-3" id="mainNav" aria-label="Primary navigation">
     <div class="container">
         <!-- Logo -->
         <a class="navbar-brand fw-bold fs-4" href="/">
@@ -6,7 +6,7 @@
         </a>
         
         <!-- Mobile Toggle -->
-        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Open navigation menu">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -15,31 +15,37 @@
             <ul class="navbar-nav ms-auto gap-1 gap-lg-2">
                 <li class="nav-item">
                     <a class="nav-link {{ Request::is('/') ? 'active' : '' }}" href="/">
+                        <i class="fas fa-house mobile-tab-icon" aria-hidden="true"></i>
                         <span class="nav-text">Home</span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ Request::is('projects') ? 'active' : '' }}" href="/projects">
+                        <i class="fas fa-diagram-project mobile-tab-icon" aria-hidden="true"></i>
                         <span class="nav-text">Projects</span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ Request::is('experiences') ? 'active' : '' }}" href="/experiences">
+                        <i class="fas fa-briefcase mobile-tab-icon" aria-hidden="true"></i>
                         <span class="nav-text">Experience</span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ Request::is('educations') ? 'active' : '' }}" href="/educations">
+                        <i class="fas fa-graduation-cap mobile-tab-icon" aria-hidden="true"></i>
                         <span class="nav-text">Education</span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ Request::is('skills') ? 'active' : '' }}" href="/skills">
+                        <i class="fas fa-code mobile-tab-icon" aria-hidden="true"></i>
                         <span class="nav-text">Skills</span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ Request::is('contacts') ? 'active' : '' }}" href="/contacts">
+                        <i class="fas fa-envelope mobile-tab-icon" aria-hidden="true"></i>
                         <span class="nav-text">Contact</span>
                     </a>
                 </li>
@@ -159,6 +165,109 @@
     .navbar-toggler-icon {
         background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 105, 180, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
+
+    /* Compact iOS-inspired navigation for narrow mobile viewports */
+    .mobile-tab-icon { display: none; }
+
+    @media (max-width: 767.98px) {
+        #mainNav {
+            top: env(safe-area-inset-top, 0px);
+            padding: 0.45rem 0 !important;
+            background: rgba(255, 255, 255, 0.78);
+            border: 0;
+            box-shadow: 0 1px 0 rgba(255, 105, 180, 0.12);
+            -webkit-backdrop-filter: saturate(160%) blur(18px);
+            backdrop-filter: saturate(160%) blur(18px);
+        }
+
+        #mainNav .navbar-toggler {
+            display: none;
+        }
+
+        #mainNavbar.collapse {
+            display: block !important;
+            position: fixed !important;
+            inset: auto 12px calc(8px + env(safe-area-inset-bottom, 0px)) 12px;
+            z-index: 1030;
+            width: auto;
+            margin: 0;
+            padding: 6px;
+            overflow: visible;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.70);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92),
+                0 14px 38px rgba(36, 24, 48, 0.16),
+                0 2px 12px rgba(255, 105, 180, 0.12);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            backdrop-filter: saturate(180%) blur(24px);
+        }
+
+        #mainNavbar .navbar-nav {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 2px;
+            width: 100%;
+            margin: 0;
+        }
+
+        #mainNavbar .nav-item {
+            min-width: 0;
+        }
+
+        #mainNavbar .nav-link {
+            display: flex;
+            min-height: 54px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            margin: 0;
+            padding: 5px 1px !important;
+            border-radius: 17px;
+            color: #596274 !important;
+            font-size: 0.55rem;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #mainNavbar .mobile-tab-icon {
+            display: block;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        #mainNavbar .nav-link::before,
+        #mainNavbar .nav-link.active::after {
+            display: none;
+        }
+
+        #mainNavbar .nav-link.active {
+            color: #d92c83 !important;
+            background: rgba(255, 105, 180, 0.15);
+        }
+
+        #mainNavbar .nav-link:focus-visible {
+            outline: 2px solid #d92c83;
+            outline-offset: 1px;
+        }
+
+        #mainNavbar .nav-link:hover {
+            color: #d92c83 !important;
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+        #mainNavbar.collapse {
+            background: rgba(255, 255, 255, 0.96);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+    }
+
 </style>
 
 <script>
