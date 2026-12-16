@@ -12,10 +12,7 @@ class ProjectsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        // clear existing projects to avoid duplicates
-        \DB::table('projects')->truncate();
-
-        \DB::table('projects')->insert([
+        $projects = [
             [
                 'title' => 'Anti-Corruption Procurement Monitoring System',
                 'description' => 'A machine-learning–powered system that tracks procurement items, detects overpriced materials using marketplace data, ensures transparency, and motivates users through structured gamification elements to promote accuracy, timely reporting, and compliance.',
@@ -48,6 +45,38 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
                 'updated_at' => now(),
             ],
 
-        ]);
+            [
+                'title' => 'MotionGuard',
+                'description' => 'Undergraduate thesis project: a real-time motion-tracking self-defense fitness game using pose estimation.',
+                'tech_stack' => 'Unity, MediaPipe',
+                'year' => '2026',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'PhishLens',
+                'description' => 'Contributed to CI/CD workflow validation, pull request verification, and software acceptance testing for a phishing detection project.',
+                'tech_stack' => 'GitHub Actions, Git, GitHub',
+                'year' => '2026',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'Salinlahi',
+                'description' => 'Educational game about José Rizal; contributed to feature planning, gameplay requirements, clue collection and notebook mechanics.',
+                'tech_stack' => 'Game design, project planning',
+                'year' => '2026',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ];
+        foreach ($projects as $project) {
+            if (!\DB::table('projects')->where('title', $project['title'])->exists()) {
+                \DB::table('projects')->insert($project);
+            }
+        }
     }
 }
