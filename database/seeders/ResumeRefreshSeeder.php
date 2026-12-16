@@ -61,9 +61,15 @@ class ResumeRefreshSeeder extends Seeder
                 ['Personal Portfolio','Laravel-based professional portfolio showcasing academic achievements, technical competencies, leadership and software projects.','PHP, Laravel, SQLite, Bootstrap'],
                 ['Attendance Tracking System','Developed collaboratively with fellow IT trainees during OJT at iReply Back Office Services Inc. to support recording and monitoring attendance.','PHP 8.2, Laravel 11, MySQL, Blade, Bootstrap 5.3, JavaScript, Vite'],
             ];
+            $liveUrls = [
+                'Personal Portfolio' => 'https://abellana-portfolio-psi.vercel.app',
+            ];
             foreach ($projects as [$title,$description,$tech_stack]) {
                 $key = ['title'=>$title];
                 $values = compact('description','tech_stack') + ['updated_at'=>now()];
+                if (isset($liveUrls[$title])) {
+                    $values['live_url'] = $liveUrls[$title];
+                }
                 if (!DB::table('projects')->where($key)->exists()) {
                     $values += ['year'=>'2026','image_url'=>null,'created_at'=>now()];
                 }

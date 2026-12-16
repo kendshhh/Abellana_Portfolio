@@ -266,6 +266,54 @@
         height: 200px;
     }
 
+    .project-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .project-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-height: 44px;
+        padding: 0.65rem 1.15rem;
+        border: 1px solid var(--color-pink);
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+    .project-action-primary {
+        background: var(--color-pink);
+        color: #fff;
+    }
+
+    .project-action-primary:hover,
+    .project-action-primary:focus-visible {
+        background: #e94b98;
+        border-color: #e94b98;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(255, 105, 180, 0.25);
+    }
+
+    .project-action-feedback {
+        background: #fff;
+        color: var(--color-pink);
+    }
+
+    .project-action-feedback:hover,
+    .project-action-feedback:focus-visible {
+        background: rgba(255, 105, 180, 0.08);
+        color: #e94b98;
+        transform: translateY(-2px);
+    }
+
     /* Empty State */
     .empty-state {
         text-align: center;
@@ -387,7 +435,7 @@
             <i class="fas fa-code-branch me-3" style="color: var(--color-pink);"></i>
             Featured Projects
         </h2>
-        <p>A collection of works ranging from web applications to creative technical experiments.</p>
+        <p>Open a live demo or use any project’s feedback button to email me suggestions.</p>
     </div>
 
     <!-- Projects List -->
@@ -439,6 +487,35 @@
                             </div>
                         </div>
                         @endif
+
+                        @php
+                            $projectUrl = $proj->live_url;
+                            if (!$projectUrl && $proj->title === 'Personal Portfolio') {
+                                $projectUrl = 'https://abellana-portfolio-psi.vercel.app';
+                            }
+                            $liveUrlScheme = $projectUrl ? parse_url($projectUrl, PHP_URL_SCHEME) : null;
+                            $hasLiveUrl = $projectUrl && in_array(strtolower((string) $liveUrlScheme), ['http', 'https'], true);
+                            $feedbackSubject = rawurlencode('Feedback and suggestions: ' . $proj->title);
+                            $feedbackBody = rawurlencode("Hi Kendra,\n\nI have feedback or suggestions for \"{$proj->title}\":\n\n");
+                        @endphp
+                        <div class="project-actions">
+                            @if($hasLiveUrl)
+                                <a class="project-action project-action-primary"
+                                   href="{{ $projectUrl }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   aria-label="Check out {{ $proj->title }} (opens in a new tab)">
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    Check it out
+                                </a>
+                            @endif
+                            <a class="project-action project-action-feedback"
+                               href="mailto:{{ $feedbackEmail }}?subject={{ $feedbackSubject }}&amp;body={{ $feedbackBody }}"
+                               aria-label="Send feedback or suggestions about {{ $proj->title }} by email">
+                                <i class="fas fa-comment-dots" aria-hidden="true"></i>
+                                Send feedback
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
