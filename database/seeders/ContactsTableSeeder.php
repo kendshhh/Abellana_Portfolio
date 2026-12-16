@@ -20,7 +20,7 @@ class ContactsTableSeeder extends Seeder
                 'address' => 'Rizal Proper',
                 'city' => 'Silay City',
                 'country' => 'Philippines',
-                'linkedin_url' => 'https://www.linkedin.com/in/itsmekendra',
+                'linkedin_url' => 'https://www.linkedin.com/in/itsmekendra/',
                 'instagram_url' => 'https://www.instagram.com/_kendshhh/',
                 'github_url' => 'https://github.com/kendshhh',
                 'website_url' => '--',
