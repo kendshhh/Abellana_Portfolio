@@ -72,4 +72,61 @@
             font-size: 1rem;
         }
     }
+
+    @media (max-width: 767.98px) {
+        body {
+            padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .main-content {
+            padding: calc(84px + env(safe-area-inset-top, 0px)) 0 32px;
+        }
+
+        .container {
+            padding-right: 16px;
+            padding-left: 16px;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.55rem, 7vw, 1.85rem);
+        }
+
+        .section-header p {
+            font-size: 0.98rem;
+        }
+
+        .project-card,
+        .skill-container,
+        .exp-card,
+        .glass-card {
+            background: rgba(255, 255, 255, 0.84) !important;
+            border: 1px solid rgba(255, 255, 255, 0.88) !important;
+            box-shadow: 0 14px 34px rgba(31, 41, 55, 0.07),
+                0 4px 16px rgba(255, 105, 180, 0.08) !important;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        .project-card,
+        .skill-container,
+        .exp-card {
+            margin-bottom: 1.1rem;
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+        .project-card,
+        .skill-container,
+        .exp-card,
+        .glass-card {
+            background: #fff !important;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+    }
+
 </style>
