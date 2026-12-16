@@ -17,6 +17,15 @@ class ProjectsTableSeeder extends Seeder
 
         \DB::table('projects')->insert([
             [
+                'title' => 'Thrift Shop Inventory and Reservation Management System',
+                'description' => 'Full-stack e-commerce and inventory management application with administrator and customer portals, product and category management, role-based access, shopping cart, reservation workflows, payment management, notifications, and store branding.',
+                'tech_stack' => 'PHP, Laravel 10, MySQL, Tailwind CSS, Alpine.js, JavaScript, Laravel Breeze, Sanctum, Spatie Laravel Permission, Vite, GitHub',
+                'year' => '2026',
+                'image_url' => null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
                 'title' => 'PhishLens',
                 'description' => 'Contributed to CI workflows, release verification and software quality checks for a phishing detection project.',
                 'tech_stack' => 'GitHub Actions, Git, Software Testing',
