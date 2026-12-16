@@ -17,6 +17,42 @@ class ProjectsTableSeeder extends Seeder
 
         \DB::table('projects')->insert([
             [
+                'title' => 'PhishLens',
+                'description' => 'Contributed to CI workflows, release verification and software quality checks for a phishing detection project.',
+                'tech_stack' => 'GitHub Actions, Git, Software Testing',
+                'year' => '2026',
+                'image_url' => null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'MotionGuard',
+                'description' => 'Thesis project exploring real-time pose tracking for a self-defense fitness game.',
+                'tech_stack' => 'Unity, C#, MediaPipe',
+                'year' => '2026',
+                'image_url' => null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'Salinlahi',
+                'description' => 'Educational game about Jose Rizal, with contributions to project coordination and game design.',
+                'tech_stack' => 'Game Design, Project Management',
+                'year' => '2026',
+                'image_url' => null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'ICONCEAL',
+                'description' => 'Research proposal for a virtual reality content moderation game using risk matrix-based escalation.',
+                'tech_stack' => 'Virtual Reality, Gamification',
+                'year' => '2026',
+                'image_url' => null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
                 'title' => 'Anti-Corruption Procurement Monitoring System',
                 'description' => 'A machine-learning–powered system that tracks procurement items, detects overpriced materials using marketplace data, ensures transparency, and motivates users through structured gamification elements to promote accuracy, timely reporting, and compliance.',
                 'tech_stack' => 'PHP, MySQL, Bootstrap, CSS, JavaScript',
