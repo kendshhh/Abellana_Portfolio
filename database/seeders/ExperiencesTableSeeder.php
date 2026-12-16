@@ -12,7 +12,7 @@ class ExperiencesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        \DB::table('experiences')->insert([
+        $experiences = [
             [
                 'role' => 'Vice Mayor',
                 'organization' => 'Classroom',
@@ -53,6 +53,21 @@ class ExperiencesTableSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
-        ]);
+            [
+                'role' => 'Deputy Officer under the Batch Representative',
+                'organization' => 'College of Computing Studies - USLS',
+                'description' => 'Supported batch representation, student communication, and coordination of college initiatives.',
+                'year' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ];
+        foreach ($experiences as $experience) {
+            $key = array_intersect_key($experience, array_flip(['role', 'organization', 'year']));
+            \DB::table('experiences')->updateOrInsert($key, [
+                'description' => $experience['description'],
+                'updated_at' => now(),
+            ] + (\DB::table('experiences')->where($key)->exists() ? [] : ['created_at' => now()]));
+        }
     }
 }
