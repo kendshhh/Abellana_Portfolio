@@ -16,11 +16,11 @@ class ProfilesTableSeeder extends Seeder
         DB::table('profiles')->updateOrInsert(
             ['id' => 1],
             [
-                'full_name' => 'Kendra Abellana',
-                'title' => 'Computer Science Student | Project Management, DevOps & Software Development',
-                'bio' => 'Computer Science student and four-time Dean’s Lister with experience in collaborative software development, project coordination, CI/CD workflows, and student leadership. I am interested in building practical technology solutions and improving software delivery through teamwork and testing.',
-                'email' => 'kendra.abellana@icloud.com',
-                'location' => 'Silay City, Philippines',
+                'full_name' => 'Kendra Lynne R. Abellana',
+                'title' => 'Project Management | DevOps | Software Development',
+                'bio' => 'Computer Science student with hands-on experience in collaborative software development, project coordination, DevOps, and organizational leadership. Skilled in project planning, requirements analysis, CI/CD workflows, software testing, and technical documentation.',
+                'email' => 'k.abellanaaa@gmail.com',
+                'location' => 'Silay City, Negros Occidental, Philippines',
                 'image_url' => 'images/profile/kendra-profile.jpg',
                 'created_at' => now(),
                 'updated_at' => now(),

@@ -385,6 +385,7 @@
                         </span>
                     </div>
 
+                    @if($skill->percent > 0)
                     @php
                         $percent = $skill->percent . '%';
                     @endphp
@@ -396,6 +397,7 @@
                             </div>
                         </div>
                     </div>
+                    @endif
                 </div>
             @empty
                 <div class="empty-state">

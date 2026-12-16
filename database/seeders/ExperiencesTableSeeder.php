@@ -48,7 +48,7 @@ class ExperiencesTableSeeder extends Seeder
             [
                 'role' => 'On-the-Job Trainee',
                 'organization' => 'iReply Back Office Services Inc.',
-                'description' => 'Completed industry training as part of the Computer Science program and participated in planning an attendance tracking system.',
+                'description' => 'Collaborated with fellow trainees on assigned tasks and project requirements and participated in proposing an attendance tracking system.',
                 'year' => '2026',
                 'created_at' => now(),
                 'updated_at' => now(),
