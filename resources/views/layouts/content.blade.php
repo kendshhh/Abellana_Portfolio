@@ -75,11 +75,11 @@
 
     @media (max-width: 767.98px), (max-width: 991.98px) and (hover: none) and (pointer: coarse) {
         body {
-            padding-bottom: 32px;
+            padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
         }
 
         .main-content {
-            padding: calc(148px + env(safe-area-inset-top, 0px)) 0 32px;
+            padding: calc(84px + env(safe-area-inset-top, 0px)) 0 32px;
         }
 
         .container {
