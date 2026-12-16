@@ -19,7 +19,6 @@ class ResumeRefreshSeeder extends Seeder
             DB::table('educations')->where('profile_id', 1)->where('start_year', 2023)->update(['end_year'=>2027,'description'=>'Bachelor of Science in Computer Science. Expected graduation: 2027.','updated_at'=>now()]);
             DB::table('educations')->where('profile_id', 1)->where('start_year', 2021)->update(['grade'=>'High Honors','description'=>'Senior High School – STEM Strand. Graduated with High Honors.','updated_at'=>now()]);
             $experiences = [
-                ['IT Intern (OJT)','iReply Back Office Services Inc.','Collaborated with fellow trainees on assigned tasks and project requirements; participated in planning and proposing an attendance tracking system.','2026'],
                 ['Executive Secretary','Amazon Web Services Learning Club - USLS','Managed documentation, communications, team coordination and technical events, including AWS Community Day Visayas 2024.','2024'],
                 ['Deputy Officer under the Batch Representative','College of Computing Studies - USLS','Supported batch representation, student engagement, communication and coordination of college initiatives.',''],
                 ['Budget and Finance Undersecretary','Computer Science Society - USLS','Assisted in budget planning, financial documentation, expense monitoring and resource allocation.','2023'],
@@ -29,6 +28,30 @@ class ResumeRefreshSeeder extends Seeder
             foreach ($experiences as [$role,$organization,$description,$year]) {
                 DB::table('experiences')->updateOrInsert(compact('role','organization'), ['description'=>$description,'year'=>$year,'updated_at'=>now()]);
             }
+            $internship = DB::table('experiences')
+                ->where('organization', 'iReply Back Office Services Inc.')
+                ->whereIn('role', ['IT Intern (OJT)', 'On-the-Job Trainee'])
+                ->exists();
+            if ($internship) {
+                DB::table('experiences')
+                    ->where('organization', 'iReply Back Office Services Inc.')
+                    ->whereIn('role', ['IT Intern (OJT)', 'On-the-Job Trainee'])
+                    ->update([
+                        'description' => 'Collaborated with fellow IT trainees at iReply Back Office Services Inc. to develop an Attendance Tracking System, contributing to project planning, implementation, and testing.',
+                        'year' => '2026',
+                        'updated_at' => now(),
+                    ]);
+            } else {
+                DB::table('experiences')->updateOrInsert(
+                    ['role' => 'On-the-Job Trainee', 'organization' => 'iReply Back Office Services Inc.'],
+                    [
+                        'description' => 'Collaborated with fellow IT trainees at iReply Back Office Services Inc. to develop an Attendance Tracking System, contributing to project planning, implementation, and testing.',
+                        'year' => '2026',
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]
+                );
+            }
             $projects = [
                 ['MotionGuard','Real-time motion-tracking self-defense fitness game integrating Unity, MediaPipe and human pose estimation.','Unity, C#, MediaPipe'],
                 ['PhishLens','Contributed to CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, software acceptance testing and pull request verification.','GitHub Actions, Git, Software Testing'],
@@ -36,6 +59,7 @@ class ResumeRefreshSeeder extends Seeder
                 ['Halinaw','Role-playing battle game developed using Java and object-oriented programming principles.','Java, OOP'],
                 ['Thrift Shop Inventory and Reservation Management System','Full-stack thrift shopping platform with administrator and customer portals, inventory, shopping cart, reservations, payment settings, notifications and branding.','PHP, Laravel 10, MySQL, Tailwind CSS, Alpine.js, Vite'],
                 ['Personal Portfolio','Laravel-based professional portfolio showcasing academic achievements, technical competencies, leadership and software projects.','PHP, Laravel, MySQL, Bootstrap'],
+                ['Attendance Tracking System','Developed collaboratively with fellow IT trainees during OJT at iReply Back Office Services Inc. to support recording and monitoring attendance.','Developed OJT Project'],
             ];
             foreach ($projects as [$title,$description,$tech_stack]) {
                 $key = ['title'=>$title];

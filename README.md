@@ -73,3 +73,25 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Vercel deployment
+
+This portfolio runs as a Vercel serverless container with FrankenPHP. `vercel.json` routes requests to the container service, and Caddy serves assets from `public/` while forwarding page requests to Laravel's existing `public/index.php`. `Dockerfile.vercel` builds Vite assets and installs production PHP dependencies.
+
+The public portfolio pages are read-only. Each deployment creates `database/database.sqlite` from the committed Laravel migrations and idempotent résumé seeders while building the container. This keeps the deployed data independent of the local XAMPP database and avoids exposing database credentials. The database is a deployment snapshot; résumé edits should be made in the seeders and redeployed.
+
+Set these variables in Vercel Project Settings → Environment Variables (never commit `.env` or secret values):
+
+| Variable | Production value |
+| --- | --- |
+| `APP_ENV` | `production` |
+| `APP_DEBUG` | `false` |
+| `APP_URL` | The deployed `https://<project>.vercel.app` URL |
+| `APP_KEY` | A unique Laravel key, stored as an encrypted Vercel environment variable |
+| `DB_CONNECTION` | `sqlite` |
+| `SESSION_DRIVER` | `array` |
+| `CACHE_DRIVER` | `array` |
+| `QUEUE_CONNECTION` | `sync` |
+| `LOG_CHANNEL` | `stderr` |
+
+The matching non-secret template is in `.env.vercel.example`. Laravel's generated view and cache files use writable `/tmp` storage on Vercel.
