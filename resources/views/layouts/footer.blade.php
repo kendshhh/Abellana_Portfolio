@@ -351,7 +351,7 @@
         margin-top: 0.75rem;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 767.98px), (max-width: 991.98px) and (hover: none) and (pointer: coarse) {
         .portfolio-assistant-toggle {
             right: 16px;
             bottom: calc(96px + env(safe-area-inset-bottom, 0px));
@@ -459,7 +459,7 @@
         transition: color 0.3s ease;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 767.98px), (max-width: 991.98px) and (hover: none) and (pointer: coarse) {
         .scroll-top-btn {
             bottom: calc(96px + env(safe-area-inset-bottom, 0px));
             right: auto;
