@@ -16,6 +16,14 @@ class ResumeRefreshSeeder extends Seeder
                 'location' => 'Silay City, Negros Occidental, Philippines',
                 'updated_at' => now(),
             ]);
+            DB::table('contacts')
+                ->where('profile_id', 1)
+                ->where('label', 'Primary')
+                ->update([
+                    'linkedin_url' => 'https://www.linkedin.com/in/itsmekendra',
+                    'instagram_url' => 'https://www.instagram.com/_kendshhh/',
+                    'updated_at' => now(),
+                ]);
             DB::table('educations')->where('profile_id', 1)->where('start_year', 2023)->update(['end_year'=>2027,'description'=>'Bachelor of Science in Computer Science. Expected graduation: 2027.','updated_at'=>now()]);
             DB::table('educations')->where('profile_id', 1)->where('start_year', 2021)->update(['grade'=>'High Honors','description'=>'Senior High School – STEM Strand. Graduated with High Honors.','updated_at'=>now()]);
             $experiences = [
