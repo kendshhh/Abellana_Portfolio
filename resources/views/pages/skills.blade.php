@@ -45,6 +45,33 @@
         margin: 0 auto;
     }
 
+    .skills-note {
+        margin: 1.25rem auto 0;
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+    }
+
+    .skill-group {
+        margin-bottom: 3.5rem;
+    }
+
+    .skill-group-heading {
+        margin-bottom: 1.25rem;
+    }
+
+    .skill-group-heading h3 {
+        color: var(--color-text);
+        font-size: 1.75rem;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+        margin: 0 0 0.4rem;
+    }
+
+    .skill-group-heading p {
+        color: var(--color-text-muted);
+        margin: 0;
+    }
+
     /* Skills Grid */
     .skills-grid {
         display: flex;
@@ -199,11 +226,11 @@
     }
 
     .progress-track {
-        height: 14px;
+        height: 12px;
         background: rgba(255, 105, 180, 0.08);
         border-radius: 50px;
         position: relative;
-        overflow: visible;
+        overflow: hidden;
         border: 1px solid rgba(255, 105, 180, 0.1);
     }
 
@@ -236,38 +263,19 @@
         50% { opacity: 1; }
     }
 
-    /* Percentage Bubble */
-    .percentage-bubble {
-        position: absolute;
-        right: -20px;
-        top: -40px;
-        background: #333;
-        color: white;
-        padding: 5px 12px;
-        border-radius: 8px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        opacity: 0;
-        transform: translateY(10px);
-        transition: all 0.5s ease;
-        white-space: nowrap;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    .rating-summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--color-text-muted);
+        font-size: 0.9rem;
+        margin: 1.2rem 0 0.55rem;
     }
 
-    .percentage-bubble::after {
-        content: '';
-        position: absolute;
-        bottom: -5px;
-        left: 50%;
-        transform: translateX(-50%);
-        border-left: 5px solid transparent;
-        border-right: 5px solid transparent;
-        border-top: 5px solid #333;
-    }
-
-    .progress-fill.active .percentage-bubble {
-        opacity: 1;
-        transform: translateY(0);
+    .rating-summary strong {
+        color: var(--color-pink);
+        font-size: 1rem;
+        font-weight: 800;
     }
 
     /* Empty State */
@@ -361,55 +369,61 @@
 @section('content')
 <div class="container py-5">
     <div class="skills-wrapper">
-        <!-- Section Header - Matching projects page -->
         <div class="section-header">
             <h2 class="gradient-text">
                 <i class="fas fa-code me-3" style="color: var(--color-pink);"></i>
                 Technical Toolkit
             </h2>
-            <p>Technologies and tools I work with</p>
+            <p>Soft skills, technologies, and technical experience</p>
+            <p class="skills-note">Ratings are conservative estimates based on documented projects, internship, and leadership experience.</p>
         </div>
 
-        <!-- Skills Grid -->
-        <div class="skills-grid">
-            @forelse($skills as $skill)
-                <div class="skill-container">
-                    <div class="skill-header">
-                        <h3 class="skill-name">
-                            <i class="fas fa-circle-nodes"></i>
-                            <span>{{ $skill->name }}</span>
-                        </h3>
-                        <span class="level-badge">
-                            <i class="fas fa-chart-line"></i>
-                            {{ $skill->level }}
-                        </span>
+        @if($skills->isEmpty())
+            <div class="empty-state">
+                <i class="fas fa-tools"></i>
+                <h3>No Skills Added</h3>
+                <p>Skills will be listed here soon.</p>
+            </div>
+        @else
+            @foreach($skillGroups as $group)
+            @if($group['skills']->isNotEmpty())
+                <section class="skill-group" aria-labelledby="{{ $group['category'] }}-skills-heading">
+                    <div class="skill-group-heading">
+                        <h3 id="{{ $group['category'] }}-skills-heading">{{ $group['name'] }}</h3>
+                        <p>{{ $group['description'] }}</p>
                     </div>
 
-                    @if($skill->percent > 0)
-                    @php
-                        $percent = $skill->percent . '%';
-                    @endphp
+                    <div class="skills-grid">
+                        @foreach($group['skills'] as $skill)
+                            <article class="skill-container">
+                                <div class="skill-header">
+                                    <h4 class="skill-name">
+                                        <i class="fas fa-circle-nodes" aria-hidden="true"></i>
+                                        <span>{{ $skill->name }}</span>
+                                    </h4>
+                                    <span class="level-badge">{{ $skill->level }}</span>
+                                </div>
 
-                    <div class="progress-container">
-                        <div class="progress-track">
-                            <div class="progress-fill" data-width="{{ $percent }}">
-                                <div class="percentage-bubble">{{ $percent }}</div>
-                            </div>
-                        </div>
+                                <div class="rating-summary">
+                                    <span>Proficiency rating</span>
+                                    <strong>{{ $skill->percent }}%</strong>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-track" role="progressbar"
+                                         aria-label="{{ $skill->name }} proficiency"
+                                         aria-valuemin="0" aria-valuemax="100"
+                                         aria-valuenow="{{ $skill->percent }}"
+                                         aria-valuetext="{{ $skill->level }}, {{ $skill->percent }} percent">
+                                        <div class="progress-fill" data-width="{{ $skill->percent }}%"></div>
+                                    </div>
+                                </div>
+                            </article>
+                        @endforeach
                     </div>
-                    @endif
-                </div>
-            @empty
-                <div class="empty-state">
-                    <i class="fas fa-tools"></i>
-                    <h3>No Skills Added</h3>
-                    <p>Technical skills will be listed soon!</p>
-                    <div class="mt-4">
-                        <i class="fas fa-arrow-down fa-2x" style="color: var(--color-pink); opacity: 0.3; animation: bounce 2s infinite;"></i>
-                    </div>
-                </div>
-            @endforelse
-        </div>
+                </section>
+            @endif
+            @endforeach
+        @endif
     </div>
 </div>
 
@@ -438,3 +452,4 @@
     });
 </script>
 @endsection
+

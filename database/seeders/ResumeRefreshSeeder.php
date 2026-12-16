@@ -69,10 +69,7 @@ class ResumeRefreshSeeder extends Seeder
                 }
                 DB::table('projects')->updateOrInsert($key,$values);
             }
-            DB::table('skills')->update(['percent'=>0]);
-            foreach (['Python','Java','C++','PHP','HTML','CSS','JavaScript','Basic C#','Git','GitHub','GitHub Actions','CI/CD','Workflow automation','Release validation','Laravel','Bootstrap','MySQL','Unity','MediaPipe','Visual Studio Code','OOP','Debugging','Software testing','Project planning','Requirements analysis','Task coordination','Progress monitoring','Technical documentation','Leadership','Communication','Analytical thinking','Problem-solving','Adaptability','Teamwork'] as $name) {
-                DB::table('skills')->updateOrInsert(['name'=>$name],['level'=>'Experience','percent'=>0]);
-            }
+            $this->call(SkillsTableSeeder::class);
         });
     }
 }
