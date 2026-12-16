@@ -186,8 +186,8 @@
 
         #mainNavbar.collapse {
             display: block !important;
-            position: fixed !important;
-            inset: auto 12px calc(8px + env(safe-area-inset-bottom, 0px)) 12px;
+            position: absolute !important;
+            inset: calc(100% + 8px) 12px auto 12px;
             z-index: 1030;
             width: auto;
             margin: 0;
