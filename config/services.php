@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'rag' => [
+        'api_key' => env('RAG_API_KEY'),
+        'endpoint' => env('RAG_API_URL', 'https://api.openai.com/v1/chat/completions'),
+        'model' => env('RAG_MODEL', 'gpt-4o-mini'),
+    ],
+
 ];
