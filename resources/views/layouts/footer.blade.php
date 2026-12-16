@@ -20,6 +20,11 @@
                                 <i class="fab fa-linkedin fa-lg"></i>
                             </a>
                         @endif
+                        @if($contact->instagram_url)
+                            <a href="{{ $contact->instagram_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
+                                <i class="fab fa-instagram fa-lg" aria-hidden="true"></i>
+                            </a>
+                        @endif
                         @if($contact->website_url)
                             <a href="{{ $contact->website_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer">
                                 <i class="fab fa-globe fa-lg"></i>
