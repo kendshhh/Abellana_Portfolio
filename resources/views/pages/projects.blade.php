@@ -211,6 +211,15 @@
     }
 
     /* Tech Stack */
+    .tech-stack-label {
+        color: var(--color-pink);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin: 0 0 0.55rem;
+        text-transform: uppercase;
+    }
+
     .tech-stack {
         display: flex;
         flex-wrap: wrap;
@@ -411,13 +420,23 @@
                         @endif
 
                         @if($proj->tech_stack)
-                        <div class="tech-stack">
-                            @foreach(explode(',', $proj->tech_stack) as $tech)
-                                <span class="tech-tag">
-                                    <i class="fas fa-circle me-1" style="font-size: 0.4rem;"></i>
-                                    {{ trim($tech) }}
-                                </span>
-                            @endforeach
+                        @php
+                            $stackLabel = match ($proj->title) {
+                                'Salinlahi' => 'Contribution Areas',
+                                'ICONCEAL' => 'Research Focus',
+                                default => 'Tech Stack',
+                            };
+                        @endphp
+                        <div class="tech-stack-group">
+                            <p class="tech-stack-label">{{ $stackLabel }}</p>
+                            <div class="tech-stack" aria-label="{{ $stackLabel }}">
+                                @foreach(explode(',', $proj->tech_stack) as $tech)
+                                    <span class="tech-tag">
+                                        <i class="fas fa-circle me-1" style="font-size: 0.4rem;"></i>
+                                        {{ trim($tech) }}
+                                    </span>
+                                @endforeach
+                            </div>
                         </div>
                         @endif
                     </div>
@@ -446,3 +465,4 @@
     }
 </script>
 @endsection
+
