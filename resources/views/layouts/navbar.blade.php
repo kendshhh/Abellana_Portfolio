@@ -169,7 +169,7 @@
     /* Compact iOS-inspired navigation for narrow mobile viewports */
     .mobile-tab-icon { display: none; }
 
-    @media (max-width: 767.98px) {
+    @media (max-width: 767.98px), (max-width: 991.98px) and (hover: none) and (pointer: coarse) {
         #mainNav {
             top: env(safe-area-inset-top, 0px);
             padding: 0.45rem 0 !important;
