@@ -186,10 +186,14 @@
 
         #mainNavbar.collapse {
             display: block !important;
-            position: absolute !important;
-            inset: calc(100% + 8px) 12px auto 12px;
+            position: fixed !important;
+            top: auto;
+            right: auto;
+            bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
             z-index: 1030;
-            width: auto;
+            width: min(640px, calc(100vw - 24px));
+            transform: translateX(-50%);
             margin: 0;
             padding: 6px;
             overflow: visible;
@@ -271,39 +275,36 @@
 
     @media (min-width: 992px) {
         #mainNav.navbar {
-            top: 14px;
-            right: 16px;
-            left: 16px;
-            max-width: 1220px;
-            margin: 0 auto;
-            padding: 0.25rem 0 !important;
-            border: 1px solid rgba(255, 255, 255, 0.88);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.72);
-            box-shadow: 0 14px 38px rgba(31, 41, 55, 0.09),
-                0 4px 16px rgba(255, 105, 180, 0.08),
-                inset 0 1px 0 rgba(255, 255, 255, 0.95);
-            -webkit-backdrop-filter: saturate(170%) blur(22px);
-            backdrop-filter: saturate(170%) blur(22px);
+            top: 0;
+            right: 0;
+            left: 0;
+            max-width: none;
+            margin: 0;
+            padding: 0.55rem 0 !important;
+            border: 0;
+            border-bottom: 1px solid rgba(255, 105, 180, 0.14);
+            border-radius: 0;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+            -webkit-backdrop-filter: saturate(160%) blur(14px);
+            backdrop-filter: saturate(160%) blur(14px);
         }
 
         #mainNav.navbar.scrolled {
-            background: rgba(255, 255, 255, 0.86);
+            background: rgba(255, 255, 255, 0.97);
             border-color: rgba(255, 105, 180, 0.18);
-            box-shadow: 0 18px 44px rgba(31, 41, 55, 0.12),
-                0 5px 18px rgba(255, 105, 180, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.98);
+            box-shadow: 0 10px 28px rgba(31, 41, 55, 0.1);
         }
 
         #mainNav .navbar-nav {
             gap: 0.15rem !important;
-            padding: 0.3rem;
-            border: 1px solid rgba(255, 255, 255, 0.88);
-            border-radius: 999px;
-            background: rgba(248, 250, 252, 0.55);
-            box-shadow: inset 0 1px 2px rgba(30, 41, 59, 0.04);
-            -webkit-backdrop-filter: saturate(140%) blur(10px);
-            backdrop-filter: saturate(140%) blur(10px);
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
         }
 
         #mainNav .nav-link {
@@ -312,9 +313,9 @@
             align-items: center;
             justify-content: center;
             margin: 0;
-            padding: 0.6rem 1.05rem !important;
+            padding: 0.6rem 1rem !important;
             border: 1px solid transparent;
-            border-radius: 999px;
+            border-radius: 10px;
             font-size: 0.9rem;
             font-weight: 600;
             letter-spacing: -0.01em;
@@ -324,10 +325,9 @@
 
         #mainNav .nav-link.active {
             color: var(--color-pink-dark) !important;
-            background: linear-gradient(135deg, rgba(255, 105, 180, 0.17), rgba(255, 182, 193, 0.28));
-            border-color: rgba(255, 105, 180, 0.2);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92),
-                0 4px 12px rgba(255, 105, 180, 0.1);
+            background: rgba(255, 105, 180, 0.12);
+            border-color: rgba(255, 105, 180, 0.16);
+            box-shadow: none;
         }
 
         #mainNav .nav-link.active::after {
