@@ -24,7 +24,7 @@ class ExperiencesTableSeeder extends Seeder
              [
                 'role' => 'Executive Secretary',
                 'organization' => 'Amazon Web Services Learning Club - USLS',
-                'description' => 'Manages documentation, records meeting minutes, and handles official communications for the learning club.',
+                'description' => 'Managed documentation, internal communications, and event coordination, including AWS Community Day Visayas 2024.',
                 'year' => '2024',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -42,6 +42,14 @@ class ExperiencesTableSeeder extends Seeder
                 'organization' => 'Computer Science Society - USLS',
                 'description' => 'Supports the finance team in managing budgets, tracking expenses, and assisting in financial planning for organizational activities.',
                 'year' => '2023',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'role' => 'On-the-Job Trainee',
+                'organization' => 'iReply Back Office Services Inc.',
+                'description' => 'Completed industry training as part of the Computer Science program and participated in planning an attendance tracking system.',
+                'year' => '2026',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
