@@ -54,7 +54,7 @@ class ResumeRefreshSeeder extends Seeder
             }
             $projects = [
                 ['MotionGuard','Real-time motion-tracking self-defense fitness game integrating Unity, MediaPipe and human pose estimation.','Unity, C#, MediaPipe'],
-                ['PhishLens','Contributed to CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, software acceptance testing and pull request verification.','Chrome Extension, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL, GitHub Actions'],
+                ['PhishLens','AI-powered phishing email detection and analysis using TF-IDF v12a as the primary classifier, with optional local DistilBERT and Gemini modes. Contributed to CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, software acceptance testing, and pull-request verification.','Chrome Extension, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL, GitHub Actions'],
                 ['Salinlahi','Contributed to gameplay design, feature planning, user flows, requirements analysis and implementation documentation for an educational game about José Rizal.','Game Design, Project Management'],
                 ['Halinaw','Academic role-playing battle game developed with Unity and C#.','Unity, C#'],
                 ['Thrift Shop Inventory and Reservation Management System','Full-stack thrift shopping platform with administrator and customer portals, inventory, shopping cart, reservations, payment settings, notifications and branding.','PHP, Laravel 10, MySQL, Tailwind CSS, Alpine.js, Vite'],
