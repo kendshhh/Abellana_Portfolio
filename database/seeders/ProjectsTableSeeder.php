@@ -56,7 +56,7 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
             ],
             [
                 'title' => 'PhishLens',
-                'description' => 'Contributed to CI/CD workflow validation, pull request verification, and software acceptance testing for a phishing detection project.',
+                'description' => 'AI-powered phishing email detection and analysis using TF-IDF v12a as the primary classifier, with optional local DistilBERT and Gemini modes. Contributed to CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, software acceptance testing, and pull-request verification.',
                 'tech_stack' => 'Chrome Extension, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL, GitHub Actions',
                 'year' => '2026',
                 'image_url' => '',
