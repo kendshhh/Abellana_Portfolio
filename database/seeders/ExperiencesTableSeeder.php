@@ -14,6 +14,22 @@ class ExperiencesTableSeeder extends Seeder
     {
         \DB::table('experiences')->insert([
             [
+                'role' => 'IT Intern (OJT)',
+                'organization' => 'iReply Back Office Services Inc.',
+                'description' => 'Industry internship as part of the Computer Science program.',
+                'year' => '2026',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'role' => 'Event Coordination',
+                'organization' => 'AWS Community Day Visayas',
+                'description' => 'Supported event organization, volunteer coordination and communications.',
+                'year' => '2024',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
                 'role' => 'Vice Mayor',
                 'organization' => 'Classroom',
                 'description' => 'Assists the Classroom Mayor in leading the class, coordinating activities, and ensuring that classroom responsibilities are fulfilled.',
