@@ -56,8 +56,8 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
             ],
             [
                 'title' => 'PhishLens',
-                'description' => 'AI-powered phishing email detection and analysis using TF-IDF v12a as the primary classifier, with optional local DistilBERT and Gemini modes. Contributed to CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, software acceptance testing, and pull-request verification.',
-                'tech_stack' => 'Chrome Extension, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL, GitHub Actions',
+                'description' => 'PhishLens is an AI-powered Chrome extension built with HTML, CSS, and JavaScript. Its AI review uses local TF-IDF, Llama, KRR, and LightGBM models, with a Python/FastAPI backend and Neon PostgreSQL. Google Gemini is an optional server-side provider through Google's google-genai SDK. My DevOps contributions included CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, acceptance testing, and pull request verification.',
+                'tech_stack' => 'Chrome Extension, HTML, CSS, JavaScript, Python, FastAPI, Neon PostgreSQL, TF-IDF, Llama, KRR, LightGBM, Google Gemini, google-genai SDK, GitHub Actions',
                 'year' => '2026',
                 'image_url' => '',
                 'created_at' => now(),
