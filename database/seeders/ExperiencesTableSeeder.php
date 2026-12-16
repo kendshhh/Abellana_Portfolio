@@ -12,23 +12,7 @@ class ExperiencesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        \DB::table('experiences')->insert([
-            [
-                'role' => 'IT Intern (OJT)',
-                'organization' => 'iReply Back Office Services Inc.',
-                'description' => 'Industry internship as part of the Computer Science program.',
-                'year' => '2026',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'role' => 'Event Coordination',
-                'organization' => 'AWS Community Day Visayas',
-                'description' => 'Supported event organization, volunteer coordination and communications.',
-                'year' => '2024',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+        $experiences = [
             [
                 'role' => 'Vice Mayor',
                 'organization' => 'Classroom',
@@ -40,7 +24,7 @@ class ExperiencesTableSeeder extends Seeder
              [
                 'role' => 'Executive Secretary',
                 'organization' => 'Amazon Web Services Learning Club - USLS',
-                'description' => 'Manages documentation, records meeting minutes, and handles official communications for the learning club.',
+                'description' => 'Managed documentation, internal communications, and event coordination, including AWS Community Day Visayas 2024.',
                 'year' => '2024',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -61,6 +45,29 @@ class ExperiencesTableSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
-        ]);
+            [
+                'role' => 'On-the-Job Trainee',
+                'organization' => 'iReply Back Office Services Inc.',
+                'description' => 'Collaborated with fellow trainees on assigned tasks and project requirements and participated in proposing an attendance tracking system.',
+                'year' => '2026',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'role' => 'Deputy Officer under the Batch Representative',
+                'organization' => 'College of Computing Studies - USLS',
+                'description' => 'Supported batch representation, student communication, and coordination of college initiatives.',
+                'year' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ];
+        foreach ($experiences as $experience) {
+            $key = array_intersect_key($experience, array_flip(['role', 'organization', 'year']));
+            \DB::table('experiences')->updateOrInsert($key, [
+                'description' => $experience['description'],
+                'updated_at' => now(),
+            ] + (\DB::table('experiences')->where($key)->exists() ? [] : ['created_at' => now()]));
+        }
     }
 }

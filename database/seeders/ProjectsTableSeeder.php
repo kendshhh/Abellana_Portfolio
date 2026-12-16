@@ -12,55 +12,7 @@ class ProjectsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        // clear existing projects to avoid duplicates
-        \DB::table('projects')->truncate();
-
-        \DB::table('projects')->insert([
-            [
-                'title' => 'Thrift Shop Inventory and Reservation Management System',
-                'description' => 'Full-stack e-commerce and inventory management application with administrator and customer portals, product and category management, role-based access, shopping cart, reservation workflows, payment management, notifications, and store branding.',
-                'tech_stack' => 'PHP, Laravel 10, MySQL, Tailwind CSS, Alpine.js, JavaScript, Laravel Breeze, Sanctum, Spatie Laravel Permission, Vite, GitHub',
-                'year' => '2026',
-                'image_url' => null,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'title' => 'PhishLens',
-                'description' => 'Contributed to CI workflows, release verification and software quality checks for a phishing detection project.',
-                'tech_stack' => 'GitHub Actions, Git, Software Testing',
-                'year' => '2026',
-                'image_url' => null,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'title' => 'MotionGuard',
-                'description' => 'Thesis project exploring real-time pose tracking for a self-defense fitness game.',
-                'tech_stack' => 'Unity, C#, MediaPipe',
-                'year' => '2026',
-                'image_url' => null,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'title' => 'Salinlahi',
-                'description' => 'Educational game about Jose Rizal, with contributions to project coordination and game design.',
-                'tech_stack' => 'Game Design, Project Management',
-                'year' => '2026',
-                'image_url' => null,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'title' => 'ICONCEAL',
-                'description' => 'Research proposal for a virtual reality content moderation game using risk matrix-based escalation.',
-                'tech_stack' => 'Virtual Reality, Gamification',
-                'year' => '2026',
-                'image_url' => null,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+        $projects = [
             [
                 'title' => 'Anti-Corruption Procurement Monitoring System',
                 'description' => 'A machine-learning–powered system that tracks procurement items, detects overpriced materials using marketplace data, ensures transparency, and motivates users through structured gamification elements to promote accuracy, timely reporting, and compliance.',
@@ -93,6 +45,74 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
                 'updated_at' => now(),
             ],
 
-        ]);
+            [
+                'title' => 'MotionGuard',
+                'description' => 'Undergraduate thesis project: a real-time motion-tracking self-defense fitness game using pose estimation.',
+                'tech_stack' => 'Unity, MediaPipe',
+                'year' => '2026',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'PhishLens',
+                'description' => 'Contributed to CI/CD workflow validation, pull request verification, and software acceptance testing for a phishing detection project.',
+                'tech_stack' => 'GitHub Actions, Git, GitHub',
+                'year' => '2026',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'Salinlahi',
+                'description' => 'Educational game about José Rizal; contributed to feature planning, gameplay requirements, clue collection and notebook mechanics.',
+                'tech_stack' => 'Game design, project planning',
+                'year' => '2026',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'Halinaw',
+                'description' => 'Academic role-playing battle game using object-oriented programming.',
+                'tech_stack' => 'Java',
+                'year' => '',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'Thrift Shop Inventory and Reservation Management System',
+                'description' => 'Laravel-based thrift shopping platform with inventory and categories, administrator and customer portals, shopping cart, product reservations, payments, and notifications.',
+                'tech_stack' => 'PHP, Laravel 10, MySQL, Tailwind CSS, Alpine.js, JavaScript, Vite',
+                'year' => '',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'Personal Portfolio',
+                'description' => 'Laravel-based professional portfolio showcasing academic projects, technical competencies, leadership, and experience.',
+                'tech_stack' => 'PHP, Laravel, MySQL, Bootstrap',
+                'year' => '2026',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'ICONCEAL',
+                'description' => 'Research proposal for a virtual reality content moderation game using risk matrix-based escalation.',
+                'tech_stack' => 'Virtual Reality, Gamification',
+                'year' => '2026',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ];
+        foreach ($projects as $project) {
+            if (!\DB::table('projects')->where('title', $project['title'])->exists()) {
+                \DB::table('projects')->insert($project);
+            }
+        }
     }
 }

@@ -9,17 +9,23 @@ class SkillsTableSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('skills')->insert([
+        $skills = [
             ['name' => 'HTML', 'level' => 'Beginner', 'percent' => 45],
             ['name' => 'CSS', 'level' => 'Beginner', 'percent' => 25],
             ['name' => 'JavaScript', 'level' => 'Beginner', 'percent' => 15],
             ['name' => 'PHP', 'level' => 'Beginner', 'percent' => 45],
             ['name' => 'Laravel', 'level' => 'Beginner', 'percent' => 35],
-            ['name' => 'Project Management', 'level' => 'Practical experience', 'percent' => 0],
-            ['name' => 'Git and GitHub', 'level' => 'Practical experience', 'percent' => 0],
-            ['name' => 'GitHub Actions and CI/CD', 'level' => 'Practical experience', 'percent' => 0],
-            ['name' => 'Python', 'level' => 'Academic experience', 'percent' => 0],
-            ['name' => 'Unity and MediaPipe', 'level' => 'Academic experience', 'percent' => 0],
-        ]);
+        ];
+        foreach ($skills as $skill) {
+            if (!DB::table('skills')->where('name', $skill['name'])->exists()) {
+                DB::table('skills')->insert($skill);
+            }
+        }
+        // Additional skills are listed without inventing proficiency ratings.
+        foreach (['Python', 'Java', 'C++', 'C#', 'MySQL', 'Git', 'GitHub', 'GitHub Actions', 'CI/CD', 'Unity', 'MediaPipe', 'Project Management', 'Requirements Analysis', 'Technical Documentation', 'Software Testing'] as $name) {
+            if (!DB::table('skills')->where('name', $name)->exists()) {
+                DB::table('skills')->insert(['name' => $name, 'level' => 'Not rated', 'percent' => 0]);
+            }
+        }
     }
 }
