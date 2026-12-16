@@ -72,6 +72,24 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'title' => 'Halinaw',
+                'description' => 'Academic role-playing battle game using object-oriented programming.',
+                'tech_stack' => 'Java',
+                'year' => '',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'title' => 'Thrift Shop',
+                'description' => 'Academic web application focused on digital thrift shopping.',
+                'tech_stack' => 'Web development',
+                'year' => '',
+                'image_url' => '',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ];
         foreach ($projects as $project) {
             if (!\DB::table('projects')->where('title', $project['title'])->exists()) {
