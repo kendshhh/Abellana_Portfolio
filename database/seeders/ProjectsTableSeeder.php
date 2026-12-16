@@ -74,7 +74,7 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
             ],
             [
                 'title' => 'Halinaw',
-                'description' => 'Academic role-playing battle game developed with Unity and C#.',
+                'description' => 'Served as Lead Programmer on an academic role-playing battle game developed with Unity and C#.',
                 'tech_stack' => 'Unity, C#',
                 'year' => '',
                 'image_url' => '',
