@@ -54,12 +54,12 @@ class ResumeRefreshSeeder extends Seeder
             }
             $projects = [
                 ['MotionGuard','Real-time motion-tracking self-defense fitness game integrating Unity, MediaPipe and human pose estimation.','Unity, C#, MediaPipe'],
-                ['PhishLens','Contributed to CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, software acceptance testing and pull request verification.','GitHub Actions, Git, Software Testing'],
+                ['PhishLens','Contributed to CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, software acceptance testing and pull request verification.','Chrome Extension, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL, GitHub Actions'],
                 ['Salinlahi','Contributed to gameplay design, feature planning, user flows, requirements analysis and implementation documentation for an educational game about José Rizal.','Game Design, Project Management'],
-                ['Halinaw','Role-playing battle game developed using Java and object-oriented programming principles.','Java, OOP'],
+                ['Halinaw','Academic role-playing battle game developed with Unity and C#.','Unity, C#'],
                 ['Thrift Shop Inventory and Reservation Management System','Full-stack thrift shopping platform with administrator and customer portals, inventory, shopping cart, reservations, payment settings, notifications and branding.','PHP, Laravel 10, MySQL, Tailwind CSS, Alpine.js, Vite'],
-                ['Personal Portfolio','Laravel-based professional portfolio showcasing academic achievements, technical competencies, leadership and software projects.','PHP, Laravel, MySQL, Bootstrap'],
-                ['Attendance Tracking System','Developed collaboratively with fellow IT trainees during OJT at iReply Back Office Services Inc. to support recording and monitoring attendance.','Developed OJT Project'],
+                ['Personal Portfolio','Laravel-based professional portfolio showcasing academic achievements, technical competencies, leadership and software projects.','PHP, Laravel, SQLite, Bootstrap'],
+                ['Attendance Tracking System','Developed collaboratively with fellow IT trainees during OJT at iReply Back Office Services Inc. to support recording and monitoring attendance.','PHP 8.2, Laravel 11, MySQL, Blade, Bootstrap 5.3, JavaScript, Vite'],
             ];
             foreach ($projects as [$title,$description,$tech_stack]) {
                 $key = ['title'=>$title];
@@ -76,3 +76,4 @@ class ResumeRefreshSeeder extends Seeder
         });
     }
 }
+

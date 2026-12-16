@@ -38,7 +38,7 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
             [
                 'title' => 'Trust Ledger',
                 'description' => 'The system acts as a digital ledger that automatically calculates your fathers net balance by tracking every deposit and withdrawal you enter. It ensures complete transparency by assigning unique reference IDs to transactions and requiring a detailed narrative to explain the purpose of each move. All data is stored locally in your browser, providing a professional, high-contrast dashboard for real-time financial oversight.',
-                'tech_stack' => 'PHP, MySQL, Bootstrap, CSS, JavaScript',
+                'tech_stack' => 'HTML, CSS, JavaScript, Local Storage',
                 'year' => '2024',
                 'image_url' => 'images/projects/project2.jpg',
                 'created_at' => now(),
@@ -57,7 +57,7 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
             [
                 'title' => 'PhishLens',
                 'description' => 'Contributed to CI/CD workflow validation, pull request verification, and software acceptance testing for a phishing detection project.',
-                'tech_stack' => 'GitHub Actions, Git, GitHub',
+                'tech_stack' => 'Chrome Extension, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL, GitHub Actions',
                 'year' => '2026',
                 'image_url' => '',
                 'created_at' => now(),
@@ -74,8 +74,8 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
             ],
             [
                 'title' => 'Halinaw',
-                'description' => 'Academic role-playing battle game using object-oriented programming.',
-                'tech_stack' => 'Java',
+                'description' => 'Academic role-playing battle game developed with Unity and C#.',
+                'tech_stack' => 'Unity, C#',
                 'year' => '',
                 'image_url' => '',
                 'created_at' => now(),
@@ -93,7 +93,7 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
             [
                 'title' => 'Personal Portfolio',
                 'description' => 'Laravel-based professional portfolio showcasing academic projects, technical competencies, leadership, and experience.',
-                'tech_stack' => 'PHP, Laravel, MySQL, Bootstrap',
+                'tech_stack' => 'PHP, Laravel, SQLite, Bootstrap',
                 'year' => '2026',
                 'image_url' => '',
                 'created_at' => now(),
@@ -111,7 +111,7 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
             [
                 'title' => 'Attendance Tracking System',
                 'description' => 'Developed collaboratively with fellow IT trainees during OJT at iReply Back Office Services Inc. to support recording and monitoring attendance.',
-                'tech_stack' => 'Developed OJT Project',
+                'tech_stack' => 'PHP 8.2, Laravel 11, MySQL, Blade, Bootstrap 5.3, JavaScript, Vite',
                 'year' => '2026',
                 'image_url' => '',
                 'created_at' => now(),
@@ -125,3 +125,4 @@ The goal of TamBayani is to turn idle time into productive opportunities, helpin
         }
     }
 }
+
