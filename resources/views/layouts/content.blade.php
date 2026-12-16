@@ -73,7 +73,7 @@
         }
     }
 
-    @media (max-width: 767.98px) {
+    @media (max-width: 767.98px), (max-width: 991.98px) and (hover: none) and (pointer: coarse) {
         body {
             padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
         }
