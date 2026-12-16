@@ -20,7 +20,7 @@ class ResumeRefreshSeeder extends Seeder
                 ->where('profile_id', 1)
                 ->where('label', 'Primary')
                 ->update([
-                    'linkedin_url' => 'https://www.linkedin.com/in/itsmekendra',
+                    'linkedin_url' => 'https://www.linkedin.com/in/itsmekendra/',
                     'instagram_url' => 'https://www.instagram.com/_kendshhh/',
                     'updated_at' => now(),
                 ]);
