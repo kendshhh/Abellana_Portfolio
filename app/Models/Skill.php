@@ -10,6 +10,7 @@ class Skill extends Model
 
     protected $fillable = [
         'name',
+        'category',
         'level',
         'percent',
     ];
@@ -20,3 +21,4 @@ class Skill extends Model
         'updated_at' => 'datetime',
     ];
 }
+
