@@ -388,8 +388,14 @@
 
         .project-content {
             flex-direction: column;
+            align-items: stretch;
             padding: 1.8rem;
             gap: 1.5rem;
+        }
+
+        .project-info {
+            width: 100%;
+            min-width: 0;
         }
 
         .project-image {
