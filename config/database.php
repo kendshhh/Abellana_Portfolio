@@ -78,6 +78,22 @@ return [
             'sslmode' => env('DB_SSLMODE', 'require'),
         ],
 
+        // Use Neon’s direct URL for schema migrations. Web requests continue using the pooled URL above.
+        'pgsql_migrations' => [
+            'driver' => 'pgsql',
+            'url' => env('DATABASE_URL_UNPOOLED', env('DATABASE_URL', env('POSTGRES_URL'))),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '5432'),
+            'database' => env('DB_DATABASE', 'forge'),
+            'username' => env('DB_USERNAME', 'forge'),
+            'password' => env('DB_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => env('DB_SSLMODE', 'require'),
+        ],
+
         'sqlsrv' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),
