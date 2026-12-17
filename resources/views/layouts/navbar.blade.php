@@ -166,53 +166,71 @@
         background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 105, 180, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
 
-    /* Compact iOS-inspired navigation for narrow mobile viewports */
+    /* Bottom-centered glass navigation for mobile and touch devices */
     .mobile-tab-icon { display: none; }
 
     @media (max-width: 767.98px), (max-width: 991.98px) and (hover: none) and (pointer: coarse) {
         #mainNav {
-            top: env(safe-area-inset-top, 0px);
-            padding: 0.45rem 0 !important;
+            position: fixed;
+            top: auto;
+            right: auto;
+            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            z-index: 1030;
+            display: block;
+            width: min(640px, calc(100vw - 24px));
+            max-width: calc(100vw - 24px);
+            transform: translateX(-50%);
+            padding: 6px !important;
+            overflow: visible;
+            border: 1px solid rgba(255, 255, 255, 0.86);
+            border-radius: 27px;
             background: rgba(255, 255, 255, 0.78);
-            border: 0;
-            box-shadow: 0 1px 0 rgba(255, 105, 180, 0.12);
-            -webkit-backdrop-filter: saturate(160%) blur(18px);
-            backdrop-filter: saturate(160%) blur(18px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 14px 36px rgba(74, 43, 67, 0.15),
+                0 3px 14px rgba(255, 105, 180, 0.13);
+            -webkit-backdrop-filter: saturate(180%) blur(22px);
+            backdrop-filter: saturate(180%) blur(22px);
         }
 
+        #mainNav .container {
+            display: block;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 0 !important;
+        }
+
+        #mainNav .navbar-brand,
         #mainNav .navbar-toggler {
-            display: none;
+            display: none !important;
         }
 
         #mainNavbar.collapse {
+            position: static !important;
+            inset: auto !important;
             display: block !important;
-            position: fixed !important;
-            top: auto;
-            right: auto;
-            bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-            left: 50%;
-            z-index: 1030;
-            width: min(640px, calc(100vw - 24px));
-            transform: translateX(-50%);
-            margin: 0;
-            padding: 6px;
+            width: 100%;
+            max-width: none;
+            margin: 0 !important;
+            padding: 0 !important;
+            transform: none !important;
             overflow: visible;
-            border: 1px solid rgba(255, 255, 255, 0.82);
-            border-radius: 25px;
-            background: rgba(255, 255, 255, 0.70);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92),
-                0 14px 38px rgba(36, 24, 48, 0.16),
-                0 2px 12px rgba(255, 105, 180, 0.12);
-            -webkit-backdrop-filter: saturate(180%) blur(24px);
-            backdrop-filter: saturate(180%) blur(24px);
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
         }
 
         #mainNavbar .navbar-nav {
-            display: grid;
+            display: grid !important;
             grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 2px;
+            gap: 0;
             width: 100%;
             margin: 0;
+            padding: 0;
         }
 
         #mainNavbar .nav-item {
@@ -221,27 +239,36 @@
 
         #mainNavbar .nav-link {
             display: flex;
-            min-height: 54px;
+            min-height: 60px;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
+            gap: 4px;
             margin: 0;
-            padding: 5px 1px !important;
-            border-radius: 17px;
-            color: #596274 !important;
-            font-size: 0.55rem;
+            padding: 5px 1px 2px !important;
+            overflow: visible;
+            border: 0;
+            border-radius: 18px;
+            color: #5f6b7e !important;
+            font-size: 0.57rem;
             font-weight: 600;
             line-height: 1.1;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.015em;
             white-space: nowrap;
             -webkit-tap-highlight-color: transparent;
         }
 
         #mainNavbar .mobile-tab-icon {
-            display: block;
-            font-size: 0.95rem;
+            display: grid;
+            width: 22px;
+            height: 22px;
+            flex: 0 0 22px;
+            place-items: center;
+            color: #596579;
+            font-size: 1rem;
             line-height: 1;
+            transition: color 0.2s ease, transform 0.2s ease,
+                box-shadow 0.2s ease, background-color 0.2s ease;
         }
 
         #mainNavbar .nav-link::before,
@@ -250,23 +277,44 @@
         }
 
         #mainNavbar .nav-link.active {
-            color: #d92c83 !important;
-            background: rgba(255, 105, 180, 0.15);
+            color: #cf347f !important;
+            background: transparent;
+            font-weight: 700;
+        }
+
+        #mainNavbar .nav-link.active .mobile-tab-icon {
+            width: 40px;
+            height: 40px;
+            flex-basis: 40px;
+            margin-top: -34px;
+            border: 3px solid rgba(255, 255, 255, 0.98);
+            border-radius: 50%;
+            background: linear-gradient(145deg, #fff4fa 0%, #f0e2ff 100%);
+            color: #d92c83;
+            box-shadow: 0 7px 18px rgba(217, 44, 131, 0.25),
+                0 2px 7px rgba(116, 87, 171, 0.14);
+            transform: translateY(-1px);
+        }
+
+        #mainNavbar .nav-link:hover {
+            color: #cf347f !important;
+            background: transparent;
+        }
+
+        #mainNavbar .nav-link:hover .mobile-tab-icon {
+            color: #d92c83;
         }
 
         #mainNavbar .nav-link:focus-visible {
             outline: 2px solid #d92c83;
-            outline-offset: 1px;
-        }
-
-        #mainNavbar .nav-link:hover {
-            color: #d92c83 !important;
+            outline-offset: 2px;
         }
     }
 
     @media (prefers-reduced-transparency: reduce) {
-        #mainNavbar.collapse {
-            background: rgba(255, 255, 255, 0.96);
+        #mainNav {
+            border-color: rgba(255, 105, 180, 0.16);
+            background: #fff;
             -webkit-backdrop-filter: none;
             backdrop-filter: none;
         }
