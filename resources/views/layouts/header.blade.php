@@ -5,6 +5,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'My Portfolio')</title>
+    <meta name="theme-color" content="#f8fafc">
+    <meta name="description" content="@yield('meta_description', 'Kendra Abellana’s portfolio: selected projects, experience, education, and skills.')">
     
     <!-- Bootstrap 5 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
@@ -198,6 +200,7 @@
     </style>
     
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/portfolio.css') }}">
 </head>
 <body>
     <!-- Animated Background -->
