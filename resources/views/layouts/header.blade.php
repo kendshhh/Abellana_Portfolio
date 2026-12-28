@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'My Portfolio')</title>
-    <meta name="theme-color" content="#f8fafc">
+    <meta name="theme-color" content="#fff8f7">
     <meta name="description" content="@yield('meta_description', 'Kendra Abellana’s portfolio: selected projects, experience, education, and skills.')">
     
     <!-- Bootstrap 5 -->
@@ -202,7 +202,9 @@
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/portfolio.css') }}">
     <link rel="stylesheet" href="{{ asset('css/portfolio-interactions.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/portfolio-redesign.css') }}">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Animated Background -->
     <div class="bg-animation" id="bgAnimation"></div>
