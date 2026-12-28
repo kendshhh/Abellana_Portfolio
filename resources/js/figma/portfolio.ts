@@ -79,12 +79,12 @@ export const projects: Project[] = [
 ]
 
 export const experience = [
+  { year: '2026–2027', title: 'Deputy Officer under the Batch Representative', place: 'College of Computing Studies – USLS', description: 'Supported batch representation, student engagement, communication and coordination of college initiatives.' },
   { year: '2026', title: 'On-the-Job Trainee', place: 'iReply Back Office Services Inc.', description: 'Collaborated with fellow IT trainees at iReply Back Office Services Inc. to develop an Attendance Tracking System, contributing to project planning, implementation, and testing.' },
   { year: '2025', title: 'Vice Mayor', place: 'Classroom', description: 'Assisted in class leadership, activity coordination and student representation.' },
   { year: '2024', title: 'Executive Secretary', place: 'Amazon Web Services Learning Club – USLS', description: 'Managed documentation, communications, team coordination and technical events, including AWS Community Day Visayas 2024.' },
   { year: '2024', title: 'Class Mayor', place: 'Classroom', description: 'Represented students, coordinated activities and facilitated communication between students and faculty.' },
   { year: '2023', title: 'Budget and Finance Undersecretary', place: 'Computer Science Society – USLS', description: 'Assisted in budget planning, financial documentation, expense monitoring and resource allocation.' },
-  { year: '2026–2027', title: 'Deputy Officer under the Batch Representative', place: 'College of Computing Studies – USLS', description: 'Supported batch representation, student engagement, communication and coordination of college initiatives.' },
 ]
 
 export const education = [

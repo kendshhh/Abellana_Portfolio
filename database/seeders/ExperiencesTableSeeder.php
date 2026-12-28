@@ -14,6 +14,22 @@ class ExperiencesTableSeeder extends Seeder
     {
         $experiences = [
             [
+                'role' => 'Deputy Officer under the Batch Representative',
+                'organization' => 'College of Computing Studies - USLS',
+                'description' => 'Supported batch representation, student communication, and coordination of college initiatives.',
+                'year' => '2026–2027',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'role' => 'On-the-Job Trainee',
+                'organization' => 'iReply Back Office Services Inc.',
+                'description' => 'Collaborated with fellow IT trainees at iReply Back Office Services Inc. to develop an Attendance Tracking System, contributing to project planning, implementation, and testing.',
+                'year' => '2026',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
                 'role' => 'Vice Mayor',
                 'organization' => 'Classroom',
                 'description' => 'Assists the Classroom Mayor in leading the class, coordinating activities, and ensuring that classroom responsibilities are fulfilled.',
@@ -42,22 +58,6 @@ class ExperiencesTableSeeder extends Seeder
                 'organization' => 'Computer Science Society - USLS',
                 'description' => 'Supports the finance team in managing budgets, tracking expenses, and assisting in financial planning for organizational activities.',
                 'year' => '2023',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'role' => 'On-the-Job Trainee',
-                'organization' => 'iReply Back Office Services Inc.',
-                'description' => 'Collaborated with fellow IT trainees at iReply Back Office Services Inc. to develop an Attendance Tracking System, contributing to project planning, implementation, and testing.',
-                'year' => '2026',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'role' => 'Deputy Officer under the Batch Representative',
-                'organization' => 'College of Computing Studies - USLS',
-                'description' => 'Supported batch representation, student communication, and coordination of college initiatives.',
-                'year' => '2026–2027',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],

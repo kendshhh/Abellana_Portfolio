@@ -27,11 +27,12 @@ class ResumeRefreshSeeder extends Seeder
             DB::table('educations')->where('profile_id', 1)->where('start_year', 2023)->update(['end_year'=>2027,'description'=>'Bachelor of Science in Computer Science. Expected graduation: 2027.','updated_at'=>now()]);
             DB::table('educations')->where('profile_id', 1)->where('start_year', 2021)->update(['grade'=>'High Honors','description'=>'Senior High School – STEM Strand. Graduated with High Honors.','updated_at'=>now()]);
             $experiences = [
-                ['Executive Secretary','Amazon Web Services Learning Club - USLS','Managed documentation, communications, team coordination and technical events, including AWS Community Day Visayas 2024.','2024'],
                 ['Deputy Officer under the Batch Representative','College of Computing Studies - USLS','Supported batch representation, student engagement, communication and coordination of college initiatives.','2026–2027'],
-                ['Budget and Finance Undersecretary','Computer Science Society - USLS','Assisted in budget planning, financial documentation, expense monitoring and resource allocation.','2023'],
+                ['On-the-Job Trainee','iReply Back Office Services Inc.','Collaborated with fellow IT trainees at iReply Back Office Services Inc. to develop an Attendance Tracking System, contributing to project planning, implementation, and testing.','2026'],
                 ['Vice Mayor','Classroom','Assisted in class leadership, activity coordination and student representation.','2025'],
+                ['Executive Secretary','Amazon Web Services Learning Club - USLS','Managed documentation, communications, team coordination and technical events, including AWS Community Day Visayas 2024.','2024'],
                 ['Class Mayor','Classroom','Represented students, coordinated activities and facilitated communication between students and faculty.','2024'],
+                ['Budget and Finance Undersecretary','Computer Science Society - USLS','Assisted in budget planning, financial documentation, expense monitoring and resource allocation.','2023'],
             ];
             foreach ($experiences as [$role,$organization,$description,$year]) {
                 DB::table('experiences')->updateOrInsert(compact('role','organization'), ['description'=>$description,'year'=>$year,'updated_at'=>now()]);
