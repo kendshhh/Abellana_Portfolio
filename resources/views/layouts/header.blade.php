@@ -198,6 +198,7 @@
     </style>
     
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/portfolio-interactions.css') }}">
 </head>
 <body>
     <!-- Animated Background -->
