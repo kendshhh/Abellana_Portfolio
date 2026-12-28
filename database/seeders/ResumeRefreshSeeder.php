@@ -16,6 +16,14 @@ class ResumeRefreshSeeder extends Seeder
                 'location' => 'Silay City, Negros Occidental, Philippines',
                 'updated_at' => now(),
             ]);
+            DB::table('contacts')
+                ->where('profile_id', 1)
+                ->where('label', 'Primary')
+                ->update([
+                    'linkedin_url' => 'https://www.linkedin.com/in/itsmekendra/',
+                    'instagram_url' => 'https://www.instagram.com/_kendshhh/',
+                    'updated_at' => now(),
+                ]);
             DB::table('educations')->where('profile_id', 1)->where('start_year', 2023)->update(['end_year'=>2027,'description'=>'Bachelor of Science in Computer Science. Expected graduation: 2027.','updated_at'=>now()]);
             DB::table('educations')->where('profile_id', 1)->where('start_year', 2021)->update(['grade'=>'High Honors','description'=>'Senior High School – STEM Strand. Graduated with High Honors.','updated_at'=>now()]);
             $experiences = [
@@ -54,16 +62,22 @@ class ResumeRefreshSeeder extends Seeder
             }
             $projects = [
                 ['MotionGuard','Real-time motion-tracking self-defense fitness game integrating Unity, MediaPipe and human pose estimation.','Unity, C#, MediaPipe'],
-                ['PhishLens','Contributed to CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, software acceptance testing and pull request verification.','Chrome Extension, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL, GitHub Actions'],
+                ['PhishLens','PhishLens is an AI-powered Chrome extension built with HTML, CSS, and JavaScript. Its AI review uses local TF-IDF, Llama, KRR, and LightGBM models, with a Python/FastAPI backend and Neon PostgreSQL. Google Gemini is an optional server-side provider through Google’s google-genai SDK. My DevOps contributions included CI/CD workflows, GitHub Actions troubleshooting, CRUD validation, acceptance testing, and pull request verification.','Chrome Extension, HTML, CSS, JavaScript, Python, FastAPI, Neon PostgreSQL, TF-IDF, Llama, KRR, LightGBM, Google Gemini, google-genai SDK, GitHub Actions'],
                 ['Salinlahi','Contributed to gameplay design, feature planning, user flows, requirements analysis and implementation documentation for an educational game about José Rizal.','Game Design, Project Management'],
-                ['Halinaw','Academic role-playing battle game developed with Unity and C#.','Unity, C#'],
+                ['Halinaw','Served as Lead Programmer on an academic role-playing battle game developed with Unity and C#.','Unity, C#'],
                 ['Thrift Shop Inventory and Reservation Management System','Full-stack thrift shopping platform with administrator and customer portals, inventory, shopping cart, reservations, payment settings, notifications and branding.','PHP, Laravel 10, MySQL, Tailwind CSS, Alpine.js, Vite'],
                 ['Personal Portfolio','Laravel-based professional portfolio showcasing academic achievements, technical competencies, leadership and software projects.','PHP, Laravel, SQLite, Bootstrap'],
                 ['Attendance Tracking System','Developed collaboratively with fellow IT trainees during OJT at iReply Back Office Services Inc. to support recording and monitoring attendance.','PHP 8.2, Laravel 11, MySQL, Blade, Bootstrap 5.3, JavaScript, Vite'],
             ];
+            $liveUrls = [
+                'Personal Portfolio' => 'https://abellana-portfolio-psi.vercel.app',
+            ];
             foreach ($projects as [$title,$description,$tech_stack]) {
                 $key = ['title'=>$title];
                 $values = compact('description','tech_stack') + ['updated_at'=>now()];
+                if (isset($liveUrls[$title])) {
+                    $values['live_url'] = $liveUrls[$title];
+                }
                 if (!DB::table('projects')->where($key)->exists()) {
                     $values += ['year'=>'2026','image_url'=>null,'created_at'=>now()];
                 }

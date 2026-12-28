@@ -1,0 +1,88 @@
+/* Floating glass navigation */
+.glass-nav {
+    position: fixed;
+    z-index: 1100;
+    top: 16px;
+    right: 24px;
+    bottom: auto;
+    left: auto;
+    width: max-content;
+    max-width: calc(100vw - 48px);
+    padding: 5px;
+    border: 1px solid rgba(255, 105, 180, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 14px 38px rgba(30, 41, 59, 0.1), 0 4px 16px rgba(255, 105, 180, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: saturate(150%) blur(16px);
+    backdrop-filter: saturate(150%) blur(16px);
+}
+
+.glass-nav-inner { position: relative; max-width: 100%; }
+.glass-nav-list { position: relative; z-index: 1; display: flex; align-items: center; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.glass-nav-item { flex: 0 0 auto; margin: 0; padding: 0; }
+.glass-nav-link { position: relative; z-index: 1; display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 0.42rem; padding: 0.58rem 0.76rem; border-radius: 999px; color: #64748b; font-size: 0.78rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; transition: color 180ms ease, transform 180ms ease; }
+.glass-nav-link i { width: 0.9rem; color: currentColor; font-size: 0.78rem; text-align: center; }
+.glass-nav-link:hover { color: #ff1493; transform: translateY(-1px); }
+.glass-nav-link:focus-visible { z-index: 3; outline: 2px solid rgba(255, 255, 255, 0.92); outline-offset: 2px; }
+.glass-nav-link.is-active, .glass-nav-link.is-active:hover { color: #ff1493; transform: none; }
+.glass-nav-indicator { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: 0; border: 1px solid rgba(255, 105, 180, 0.2); border-radius: 999px; background: linear-gradient(135deg, rgba(255, 105, 180, 0.16), rgba(255, 182, 193, 0.3)); box-shadow: 0 3px 10px rgba(255, 105, 180, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.94); pointer-events: none; will-change: transform, width; }
+.glass-nav-inner.is-ready .glass-nav-indicator { transition: transform 360ms ease-in-out, width 360ms ease-in-out; }
+
+/* Keep page content clear of the desktop navigation. */
+main.main-content { padding-top: 88px !important; padding-bottom: 40px !important; }
+footer#contact { padding-bottom: 3rem !important; }
+
+/* Subtle glass and lift on existing interactive cards. */
+.project-card, .exp-card, .edu-card, .skill-container, .contact-card, .contact-item {
+    border-color: rgba(226, 232, 240, 0.92);
+    background-color: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 10px 30px rgba(30, 41, 59, 0.045);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 260ms ease, background-color 220ms ease;
+}
+
+.project-card:hover, .project-card:focus-within,
+.exp-card:hover, .exp-card:focus-within,
+.edu-card:hover, .edu-card:focus-within,
+.skill-container:hover, .skill-container:focus-within,
+.contact-card:hover, .contact-card:focus-within,
+.contact-item:hover, .contact-item:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(255, 182, 193, 0.95);
+    background-color: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 16px 34px rgba(30, 41, 59, 0.1), 0 5px 16px rgba(255, 105, 180, 0.08);
+}
+
+@media (max-width: 767.98px) {
+    main.main-content { padding-top: 24px !important; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+    footer#contact { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+    .glass-nav { top: auto; right: auto; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); left: 50%; width: calc(100vw - 20px); max-width: calc(100vw - 20px); border-color: rgba(255, 255, 255, 0.2); background: rgba(42, 45, 52, 0.78); box-shadow: 0 14px 38px rgba(15, 18, 24, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16); transform: translateX(-50%); }
+    .glass-nav-list { width: 100%; gap: 2px; }
+    .glass-nav-item { flex: 1 1 0; min-width: 0; }
+    .glass-nav-link { width: 100%; min-height: 44px; gap: 0.18rem; padding: 0.58rem 0.1rem; color: rgba(255, 255, 255, 0.86); font-size: 0.54rem; }
+    .glass-nav-link i { width: 0.68rem; font-size: 0.68rem; }
+    .glass-nav-link:hover { color: #fff; }
+    .glass-nav-link.is-active, .glass-nav-link.is-active:hover { color: #20242b; }
+    .glass-nav-indicator { border-color: rgba(255, 255, 255, 0.9); background: #f8fafc; box-shadow: 0 2px 6px rgba(10, 13, 18, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.96); }
+}
+
+@media (max-width: 390px) {
+    .glass-nav { width: calc(100vw - 16px); max-width: calc(100vw - 16px); padding: 3px; }
+    .glass-nav-list { gap: 1px; }
+    .glass-nav-link { min-height: 48px; flex-direction: column; gap: 0.18rem; padding: 0.35rem 0.06rem; font-size: 0.5rem; }
+    .glass-nav-link i { width: auto; font-size: 0.68rem; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass-nav { background: rgba(255, 255, 255, 0.97); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-transparency: reduce) {
+    .glass-nav { background: rgba(42, 45, 52, 0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    body [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}

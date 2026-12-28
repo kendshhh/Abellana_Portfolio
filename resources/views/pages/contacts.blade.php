@@ -457,6 +457,22 @@
                             </a>
                         </div>
                     </div>
+
+                    @if($contact->instagram_url)
+                        <!-- Instagram -->
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="contact-content">
+                                <span class="contact-label">Instagram</span>
+                                <a href="{{ $contact->instagram_url }}" target="_blank" rel="noopener noreferrer" class="contact-value">
+                                    {{ $contact->instagram_url }}
+                                    <i class="fas fa-external-link-alt ms-2" style="font-size: 0.8rem;"></i>
+                                </a>
+                            </div>
+                        </div>
+                    @endif
                     
                     @if($contact->github_url)
                         <!-- GitHub -->

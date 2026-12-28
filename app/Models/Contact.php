@@ -21,6 +21,7 @@ class Contact extends Model
         'city',
         'country',
         'linkedin_url',
+        'instagram_url',
         'github_url',
         'website_url',
         'meta',

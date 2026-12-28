@@ -1,10 +1,10 @@
 @php
     $navigationItems = [
         ['key' => 'home', 'label' => 'Home', 'href' => '/', 'icon' => 'fa-house', 'active' => Request::is('/')],
-        ['key' => 'projects', 'label' => 'Projects', 'href' => '/projects', 'icon' => 'fa-compass', 'active' => Request::is('projects*')],
+        ['key' => 'projects', 'label' => 'Projects', 'href' => '/projects', 'icon' => 'fa-diagram-project', 'active' => Request::is('projects*')],
         ['key' => 'experience', 'label' => 'Experience', 'href' => '/experiences', 'icon' => 'fa-briefcase', 'active' => Request::is('experiences*')],
         ['key' => 'education', 'label' => 'Education', 'href' => '/educations', 'icon' => 'fa-graduation-cap', 'active' => Request::is('educations*')],
-        ['key' => 'skills', 'label' => 'Skills', 'href' => '/skills', 'icon' => 'fa-layer-group', 'active' => Request::is('skills*')],
+        ['key' => 'skills', 'label' => 'Skills', 'href' => '/skills', 'icon' => 'fa-code', 'active' => Request::is('skills*')],
         ['key' => 'contact', 'label' => 'Contact', 'href' => '/contacts', 'icon' => 'fa-envelope', 'active' => Request::is('contacts*')],
     ];
 @endphp
@@ -52,7 +52,7 @@
             previousKey = sessionStorage.getItem('portfolioNavPreviousTab');
             sessionStorage.removeItem('portfolioNavPreviousTab');
         } catch (error) {
-            // The active route still works if storage is unavailable.
+            // Route-based active state remains available without storage.
         }
         const previousLink = links.find((link) => link.dataset.navKey === previousKey);
 
@@ -74,7 +74,7 @@
                     try {
                         sessionStorage.setItem('portfolioNavPreviousTab', activeLink.dataset.navKey);
                     } catch (error) {
-                        // Navigation remains available even if storage is unavailable.
+                        // Route-based active state remains available without storage.
                     }
                 }
             });
@@ -101,13 +101,15 @@
             resizeFrame = window.requestAnimationFrame(() => placeIndicator(activeLink));
         });
 
-        const revealTargets = document.querySelectorAll(
-            '.section-header, .section-intro, .approach-heading, .contact-banner-inner, .featured-project, .approach-card, .project-card, .exp-node, .edu-node, .skill-container, .contact-card, .contact-item'
-        );
-        revealTargets.forEach((element) => {
-            if (!element.hasAttribute('data-aos')) element.setAttribute('data-aos', 'fade-up');
-        });
-        if (window.AOS && revealTargets.length) window.AOS.refreshHard();
+        if (window.AOS) {
+            const revealTargets = document.querySelectorAll(
+                '.section-header, .section-intro, .approach-heading, .contact-banner-inner, .featured-project, .approach-card, .projects-grid .project-card, .exp-node, .edu-node, .exp-card, .edu-card, .skill-container, .contact-card, .contact-item'
+            );
+            revealTargets.forEach((element) => {
+                if (!element.hasAttribute('data-aos')) element.setAttribute('data-aos', 'fade-up');
+            });
+            window.AOS.refreshHard();
+        }
     };
 
     if (document.readyState === 'loading') {
