@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createBrowserRouter, Link, Navigate, NavLink, Outlet, RouterProvider, useLocation } from 'react-router'
-import { bio, education, email, experience, location, name, projects, social, softSkills, technicalSkills, website } from './portfolio'
+import { bio, certifications, education, email, experience, location, name, projects, social, softSkills, technicalSkills, website } from './portfolio'
 import type { Project, Skill } from './portfolio'
 
-const nav = [
+const nav: { label: string; to: string; icon: string; mobileLabel?: string; fullLabel?: string }[] = [
   { label: 'Home', to: '/', icon: 'home' },
   { label: 'Projects', to: '/projects', icon: 'grid' },
-  { label: 'Experience', to: '/experiences', icon: 'briefcase' },
-  { label: 'Education', to: '/educations', icon: 'school' },
+  { label: 'Experience', mobileLabel: 'Work', to: '/experiences', icon: 'briefcase' },
+  { label: 'Education', mobileLabel: 'School', to: '/educations', icon: 'school' },
   { label: 'Skills', to: '/skills', icon: 'code' },
+  { label: 'Certs', fullLabel: 'Certifications', to: '/certifications', icon: 'award' },
 ]
 const wrap = 'mx-auto w-full max-w-[1360px] px-5 sm:px-9 xl:px-14'
 const page = `${wrap} py-8 sm:py-12`
@@ -31,6 +32,7 @@ const paths: Record<string, ReactNode> = {
   home: <><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /><path d="M10 21v-7h4v7" /></>,
   briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V4h8v3M3 13h18m-11 0v2h4v-2" /></>,
   school: <><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c3 3 9 3 12 0v-6m4-2v7" /></>,
+  award: <><circle cx="12" cy="8" r="6" /><path d="m8.2 13.1-1.2 8L12 18.5l5 2.6-1.2-8" /></>,
   pin: <><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
   mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>,
   code: <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18" />,
@@ -267,7 +269,7 @@ function PortfolioLayout() {
   const previousPath = useRef(pathname)
   const currentPath = pathname.replace(/\/$/, '') || '/'
   const activeIndex = nav.findIndex(item => item.to === currentPath)
-  const pageLabel = currentPath === '/contacts' ? 'Contact' : nav[activeIndex]?.label
+  const pageLabel = currentPath === '/contacts' ? 'Contact' : (nav[activeIndex]?.fullLabel || nav[activeIndex]?.label)
   useEffect(() => {
     document.title = pageLabel && pageLabel !== 'Home' ? `${pageLabel} | ${name}` : `${name} — Portfolio`
     if (previousPath.current !== pathname) {
@@ -299,11 +301,12 @@ function PortfolioLayout() {
           <span className={`${mono} hidden border-l border-line pl-3 sm:inline lg:hidden xl:inline`}>Personal portfolio</span>
         </Link>
         <div className="relative lg:w-[clamp(29rem,46vw,33rem)] lg:rounded-full lg:bg-rosewash/90 lg:p-1">
-          <nav aria-label="Main navigation" id="page-index" tabIndex={-1} className={`${glass} fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto grid w-[min(430px,calc(100vw-1rem))] grid-cols-5 gap-0.5 rounded-[1.75rem] bg-rosewash/95 p-1.5 shadow-[0_14px_45px_-20px_#5d285575] motion-safe:animate-mobile-nav-rise lg:static lg:isolate lg:mx-0 lg:grid-cols-5 lg:w-full lg:gap-0 lg:overflow-visible lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none lg:animate-none`}>
-            {activeIndex >= 0 && <span aria-hidden="true" style={{ transform: `translateX(${activeIndex * 100}%)` }} className={`${glassTint} pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-1/5 rounded-full lg:block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-in-out`} />}
-            {nav.map(({ label, to, icon }) => <NavLink key={to} to={to} end className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-full px-1 py-1 text-[10px] font-bold leading-tight text-action transition-colors hover:bg-white/70 aria-[current=page]:bg-action-wash aria-[current=page]:font-extrabold aria-[current=page]:text-action-hover lg:min-h-12 lg:flex-row lg:gap-2 lg:rounded-full lg:px-2 lg:text-sm lg:aria-[current=page]:bg-transparent">
+          <nav aria-label="Main navigation" id="page-index" tabIndex={-1} className={`${glass} fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto grid w-[min(430px,calc(100vw-1rem))] grid-cols-6 gap-0 rounded-[1.75rem] bg-rosewash/95 p-1.5 shadow-[0_14px_45px_-20px_#5d285575] motion-safe:animate-mobile-nav-rise lg:static lg:isolate lg:mx-0 lg:grid-cols-6 lg:w-full lg:translate-x-0 lg:gap-0 lg:overflow-visible lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none lg:animate-none`}>
+            {activeIndex >= 0 && <span aria-hidden="true" style={{ transform: `translateX(${activeIndex * 100}%)` }} className={`${glassTint} pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-1/6 rounded-full lg:block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-in-out`} />}
+            {nav.map(({ label, fullLabel, mobileLabel, to, icon }) => <NavLink key={to} to={to} end aria-label={fullLabel || label} className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-full px-0.5 py-1 text-[9px] font-bold leading-tight text-action transition-colors hover:bg-white/70 aria-[current=page]:bg-action-wash aria-[current=page]:font-extrabold aria-[current=page]:text-action-hover lg:min-h-12 lg:flex-row lg:gap-2 lg:rounded-full lg:px-1 lg:text-xs lg:aria-[current=page]:bg-transparent">
               <span className="lg:hidden"><Icon id={icon} size={16} /></span>
-              <span className="whitespace-nowrap">{label}</span>
+              <span className="whitespace-nowrap lg:hidden">{mobileLabel || label}</span>
+              <span className="hidden whitespace-nowrap lg:inline">{label}</span>
             </NavLink>)}
           </nav>
         </div>
@@ -394,6 +397,31 @@ function SkillsPage() {
       </section>
 }
 
+function CertificationsPage() {
+  return <section className={page}>
+    <PageTitle title={<>Certifications <span className="italic text-berry">& training</span></>} description="Professional credentials, completed courses, and verified achievements." />
+    {certifications.length ? <div className="grid gap-4 sm:grid-cols-2">
+      {certifications.map(item => <article key={`${item.title}-${item.issuer}`} className={`${glass} rounded-[1.5rem] p-5 sm:p-6`}>
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <span className={`${glassTint} grid size-11 shrink-0 place-items-center rounded-xl text-action`}><Icon id="award" /></span>
+          {item.year && <span className={`${mono} rounded-full bg-blush px-3 py-1.5 text-berry`}>{item.year}</span>}
+        </div>
+        <h2 className="font-display text-2xl leading-tight text-action">{item.title}</h2>
+        <p className="mt-2 text-sm font-bold text-berry">{item.issuer}</p>
+        {item.description && <p className="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>}
+        {item.credentialId && <p className="mt-4 text-xs text-muted">Credential ID: <span className="font-mono font-semibold">{item.credentialId}</span></p>}
+        {item.credentialUrl && <a href={item.credentialUrl} target="_blank" rel="noreferrer" className={`${secondary} mt-5`}>Verify credential <Icon id="upRight" size={16} /></a>}
+      </article>)}
+    </div> : <div className={`${glass} grid min-h-52 place-items-center rounded-[1.5rem] p-6 text-center sm:min-h-64`}>
+      <div className="max-w-md">
+        <span aria-hidden="true" className={`${glassTint} mx-auto mb-4 grid size-14 place-items-center rounded-2xl text-action`}><Icon id="award" size={26} /></span>
+        <h2 className="font-display text-2xl text-action">No certifications listed yet</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">Certifications and completed training will appear here.</p>
+      </div>
+    </div>}
+  </section>
+}
+
 function ContactPage() {
   return <section className={page}>
         <div className="grid gap-7 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-10">
@@ -436,6 +464,7 @@ const router = createBrowserRouter([{
     { path: 'experiences', Component: ExperiencePage },
     { path: 'educations', Component: EducationPage },
     { path: 'skills', Component: SkillsPage },
+    { path: 'certifications', Component: CertificationsPage },
     { path: 'contacts', Component: ContactPage },
     { path: 'experience', element: <Navigate to="/experiences" replace /> },
     { path: 'education', element: <Navigate to="/educations" replace /> },

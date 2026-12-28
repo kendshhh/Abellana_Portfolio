@@ -93,6 +93,17 @@ export const education = [
   { year: '2017–2021', title: 'High School in Information and Communications Technology (ICT) Specialization', place: 'Silay Institute Inc.', recognition: 'With High Honors', description: 'This specialization focused on developing foundational skills in computer systems, programming, and digital technologies used in modern industries.' },
 ]
 
+export type Certification = {
+  title: string
+  issuer: string
+  year?: string
+  credentialId?: string
+  credentialUrl?: string
+  description?: string
+}
+
+export const certifications: Certification[] = []
+
 export type Skill = [string, number]
 export const softSkills: Skill[] = [
   ['Teamwork & Collaboration', 82], ['Project Management', 78], ['Problem Solving', 74], ['Analytical Thinking', 72], ['Leadership', 72], ['Communication', 70], ['Adaptability', 68],
