@@ -103,7 +103,7 @@
 
         if (window.AOS) {
             const revealTargets = document.querySelectorAll(
-                '.section-header, .projects-grid .project-card, .exp-card, .edu-card, .skill-container, .contact-card, .contact-item'
+                '.section-header, .section-intro, .approach-heading, .contact-banner-inner, .featured-project, .approach-card, .projects-grid .project-card, .exp-node, .edu-node, .exp-card, .edu-card, .skill-container, .contact-card, .contact-item'
             );
             revealTargets.forEach((element) => {
                 if (!element.hasAttribute('data-aos')) element.setAttribute('data-aos', 'fade-up');
