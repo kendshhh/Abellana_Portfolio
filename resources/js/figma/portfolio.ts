@@ -84,7 +84,7 @@ export const experience = [
   { year: '2024', title: 'Executive Secretary', place: 'Amazon Web Services Learning Club – USLS', description: 'Managed documentation, communications, team coordination and technical events, including AWS Community Day Visayas 2024.' },
   { year: '2024', title: 'Class Mayor', place: 'Classroom', description: 'Represented students, coordinated activities and facilitated communication between students and faculty.' },
   { year: '2023', title: 'Budget and Finance Undersecretary', place: 'Computer Science Society – USLS', description: 'Assisted in budget planning, financial documentation, expense monitoring and resource allocation.' },
-  { year: '', title: 'Deputy Officer under the Batch Representative', place: 'College of Computing Studies – USLS', description: 'Supported batch representation, student engagement, communication and coordination of college initiatives.' },
+  { year: '2026–2027', title: 'Deputy Officer under the Batch Representative', place: 'College of Computing Studies – USLS', description: 'Supported batch representation, student engagement, communication and coordination of college initiatives.' },
 ]
 
 export const education = [

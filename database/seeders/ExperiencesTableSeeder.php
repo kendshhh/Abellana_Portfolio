@@ -57,7 +57,7 @@ class ExperiencesTableSeeder extends Seeder
                 'role' => 'Deputy Officer under the Batch Representative',
                 'organization' => 'College of Computing Studies - USLS',
                 'description' => 'Supported batch representation, student communication, and coordination of college initiatives.',
-                'year' => '',
+                'year' => '2026–2027',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
