@@ -13,7 +13,7 @@ const nav = [
 ]
 const wrap = 'mx-auto w-full max-w-[1360px] px-5 sm:px-9 xl:px-14'
 const page = `${wrap} py-8 sm:py-12`
-const glassSurface = 'border border-white/90 shadow-[0_18px_50px_-32px_#5d285575] backdrop-blur-xl'
+const glassSurface = 'border border-white/90 shadow-[inset_0_1px_0_#ffffffa6,0_16px_36px_-24px_#5d28558c] backdrop-blur-xl'
 const glass = `${glassSurface} bg-white/55`
 const mono = 'font-mono text-xs font-medium uppercase tracking-[.15em]'
 const glassTint = `${glassSurface} bg-petal/55`
@@ -299,7 +299,7 @@ function PortfolioLayout() {
           <span className={`${mono} hidden border-l border-line pl-3 sm:inline lg:hidden xl:inline`}>Personal portfolio</span>
         </Link>
         <div className="relative lg:w-[clamp(29rem,46vw,33rem)] lg:rounded-full lg:bg-rosewash/90 lg:p-1">
-          <nav aria-label="Main navigation" id="page-index" tabIndex={-1} className={`${glass} fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto grid w-[min(430px,calc(100vw-1rem))] grid-cols-5 gap-0.5 rounded-[1.75rem] bg-rosewash/95 p-1.5 shadow-[0_14px_45px_-20px_#5d285575] motion-safe:animate-mobile-nav-rise lg:static lg:isolate lg:mx-0 lg:grid-cols-5 lg:w-full lg:gap-0 lg:overflow-visible lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none lg:animate-none`}>
+          <nav aria-label="Main navigation" id="page-index" tabIndex={-1} className={`${glass} fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto grid w-[min(430px,calc(100vw-1rem))] grid-cols-5 gap-0.5 rounded-[1.75rem] bg-rosewash/95 p-1.5 shadow-[0_16px_42px_-18px_#5d28559c] motion-safe:animate-mobile-nav-rise lg:static lg:isolate lg:mx-0 lg:grid-cols-5 lg:w-full lg:gap-0 lg:overflow-visible lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-[0_12px_24px_-20px_#5d2855a8] lg:backdrop-blur-none lg:animate-none`}>
             {activeIndex >= 0 && <span aria-hidden="true" style={{ transform: `translateX(${activeIndex * 100}%)` }} className={`${glassTint} pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-1/5 rounded-full lg:block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-in-out`} />}
             {nav.map(({ label, to, icon }) => <NavLink key={to} to={to} end className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-full px-1 py-1 text-[10px] font-bold leading-tight text-action transition-colors hover:bg-white/70 aria-[current=page]:bg-action-wash aria-[current=page]:font-extrabold aria-[current=page]:text-action-hover lg:min-h-12 lg:flex-row lg:gap-2 lg:rounded-full lg:px-2 lg:text-sm lg:aria-[current=page]:bg-transparent">
               <span className="lg:hidden"><Icon id={icon} size={16} /></span>

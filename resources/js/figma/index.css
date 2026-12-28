@@ -70,7 +70,7 @@
   .depth-surface {
     isolation: isolate;
     position: relative;
-    box-shadow: inset 0 1px 0 #fff, 0 12px 30px -26px #5d285580;
+    box-shadow: inset 0 1px 0 #fff, 0 16px 34px -23px #5d28558c;
     transition: translate 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
   }
 
@@ -90,7 +90,7 @@
 @media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
   .depth-surface:hover,
   .depth-surface:focus-within {
-    box-shadow: inset 0 1px 0 #fff, 0 18px 34px -25px #5d28559c;
+    box-shadow: inset 0 1px 0 #fff, 0 22px 40px -22px #5d2855a8;
     translate: 0 -2px;
   }
 }
