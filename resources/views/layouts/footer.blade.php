@@ -1,5 +1,5 @@
 <!-- Footer -->
-<footer class="bg-dark text-light py-5 mt-5" id="contact">
+<footer class="portfolio-footer py-5 mt-5" id="contact">
     <div class="container">
         <div class="row g-4">
             <!-- About Section -->
@@ -11,13 +11,13 @@
                 <div class="social-links">
                     @if($contact)
                         @if($contact->github_url)
-                            <a href="{{ $contact->github_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-github fa-lg"></i>
+                            <a href="{{ $contact->github_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                                <i class="fab fa-github fa-lg" aria-hidden="true"></i>
                             </a>
                         @endif
                         @if($contact->linkedin_url)
-                            <a href="{{ $contact->linkedin_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-linkedin fa-lg"></i>
+                            <a href="{{ $contact->linkedin_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                                <i class="fab fa-linkedin fa-lg" aria-hidden="true"></i>
                             </a>
                         @endif
                         @if($contact->instagram_url)
@@ -26,8 +26,8 @@
                             </a>
                         @endif
                         @if($contact->website_url)
-                            <a href="{{ $contact->website_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-globe fa-lg"></i>
+                            <a href="{{ $contact->website_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer" aria-label="Personal website">
+                                <i class="fas fa-globe fa-lg" aria-hidden="true"></i>
                             </a>
                         @endif
                     @endif
@@ -229,7 +229,9 @@
         if (!footer) return;
 
         const btn = document.createElement('button');
-        btn.innerHTML = '↑';
+        btn.type = 'button';
+        btn.innerHTML = '<span aria-hidden="true">↑</span>';
+        btn.setAttribute('aria-label', 'Back to top');
         btn.className = 'scroll-top-btn';
         btn.onclick = scrollTop;
 
@@ -371,11 +373,12 @@
 
     /* Footer Styles */
     footer {
-        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        background: linear-gradient(135deg, #402832 0%, #2f2028 100%);
         margin-top: 5rem;
     }
 
     footer h5 {
+        color: #fff7f8;
         font-weight: 700;
         font-size: 1.1rem;
         margin-bottom: 1.5rem !important;
@@ -395,7 +398,7 @@
     }
 
     .social-links a:hover {
-        color: var(--color-pink) !important;
+        color: #ff9ac2 !important;
         transform: translateY(-3px);
     }
 
@@ -408,7 +411,7 @@
     }
 
     .hover-link:hover {
-        color: var(--color-pink) !important;
+        color: #ff9ac2 !important;
         padding-left: 10px !important;
     }
 
@@ -420,7 +423,7 @@
     }
 
     .contact-info a:hover {
-        color: var(--color-pink) !important;
+        color: #ff9ac2 !important;
     }
 
     .scroll-top-btn {
@@ -456,11 +459,11 @@
     }
 
     .text-pink {
-        color: var(--color-pink) !important;
+        color: #ff9ac2 !important;
     }
 
     footer a:hover {
-        color: var(--color-pink) !important;
+        color: #ff9ac2 !important;
         transition: color 0.3s ease;
     }
 

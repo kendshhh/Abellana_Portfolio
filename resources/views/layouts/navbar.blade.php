@@ -10,6 +10,10 @@
 @endphp
 
 <nav class="glass-nav" id="mainNav" aria-label="Main navigation">
+    <a class="glass-nav-brand" href="/" aria-label="{{ $profile->full_name ?? 'Portfolio' }} home">
+        <span class="glass-nav-monogram" aria-hidden="true">K</span>
+        <span>{{ $profile->full_name ?? 'Portfolio' }}</span>
+    </a>
     <div class="glass-nav-inner">
         <span class="glass-nav-indicator" aria-hidden="true"></span>
         <ul class="glass-nav-list">
