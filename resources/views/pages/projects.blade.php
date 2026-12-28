@@ -452,46 +452,63 @@
         <p>Open a live demo or use any project’s feedback button to email me suggestions.</p>
     </div>
 
-    <div class="projects-toolbar" role="group" aria-label="Project filters and sorting">
-        <label class="project-control project-search-control">
-            <span>Search projects</span>
-            <span class="project-search-input-wrap">
-                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                <input type="search" data-project-search placeholder="Name, tools, or details" autocomplete="off">
-            </span>
-        </label>
+    <div class="projects-toolbar">
+        <div class="project-browser-controls">
+            <label class="project-control project-search-control">
+                <span class="project-control-label">Search projects</span>
+                <span class="project-search-input-wrap">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" data-project-search placeholder="Try a title, tool, or keyword" autocomplete="off">
+                </span>
+            </label>
 
-        <label class="project-control">
-            <span>Technology</span>
-            <select data-project-filter>
-                <option value="">All technologies</option>
+            <label class="project-control project-sort-control">
+                <span class="project-control-label">Sort</span>
+                <select data-project-sort>
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="title-asc">Title: A to Z</option>
+                    <option value="title-desc">Title: Z to A</option>
+                </select>
+            </label>
+
+            <div class="project-control project-view-control">
+                <span class="project-control-label" id="project-view-label">Layout</span>
+                <div class="project-view-toggle" role="group" aria-labelledby="project-view-label">
+                    <button type="button" data-project-view="tiles" aria-pressed="true" aria-label="Show projects as tiles">
+                        <i class="fas fa-grip" aria-hidden="true"></i>
+                        <span>Tiles</span>
+                    </button>
+                    <button type="button" data-project-view="list" aria-pressed="false" aria-label="Show projects as a list">
+                        <i class="fas fa-list" aria-hidden="true"></i>
+                        <span>List</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-filter-section">
+            <div class="project-filter-heading">
+                <span class="project-control-label" id="project-filter-label">Filter by technology</span>
+                <button class="project-clear-filters" type="button" data-project-clear hidden>Clear filters <span aria-hidden="true">×</span></button>
+            </div>
+            <div class="project-filter-chips" role="group" aria-labelledby="project-filter-label">
+                <button class="project-filter-chip is-selected" type="button" data-project-filter="" aria-pressed="true">
+                    <span>All projects</span>
+                    <span class="project-filter-count">{{ $projects->count() }}</span>
+                </button>
                 @foreach($projectTechnologies as $technology)
-                    <option value="{{ strtolower($technology) }}">{{ $technology }}</option>
+                    @php
+                        $technologyCount = $projects->filter(function ($project) use ($technology) {
+                            return collect(explode(',', $project->tech_stack ?? ''))
+                                ->contains(fn ($item) => strcasecmp(trim($item), $technology) === 0);
+                        })->count();
+                    @endphp
+                    <button class="project-filter-chip" type="button" data-project-filter="{{ strtolower($technology) }}" aria-pressed="false">
+                        <span>{{ $technology }}</span>
+                        <span class="project-filter-count">{{ $technologyCount }}</span>
+                    </button>
                 @endforeach
-            </select>
-        </label>
-
-        <label class="project-control">
-            <span>Sort by</span>
-            <select data-project-sort>
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-                <option value="title-asc">Title: A to Z</option>
-                <option value="title-desc">Title: Z to A</option>
-            </select>
-        </label>
-
-        <div class="project-control project-view-control">
-            <span id="project-view-label">View</span>
-            <div class="project-view-toggle" role="group" aria-labelledby="project-view-label">
-                <button type="button" data-project-view="tiles" aria-pressed="true">
-                    <i class="fas fa-grip" aria-hidden="true"></i>
-                    <span>Tiles</span>
-                </button>
-                <button type="button" data-project-view="list" aria-pressed="false">
-                    <i class="fas fa-list" aria-hidden="true"></i>
-                    <span>List</span>
-                </button>
             </div>
         </div>
     </div>
@@ -610,12 +627,14 @@
         const grid = browser.querySelector('.projects-grid');
         const cards = Array.from(grid.querySelectorAll('[data-project-card]'));
         const search = browser.querySelector('[data-project-search]');
-        const technology = browser.querySelector('[data-project-filter]');
+        const filterButtons = Array.from(browser.querySelectorAll('[data-project-filter]'));
         const sort = browser.querySelector('[data-project-sort]');
         const results = browser.querySelector('[data-project-results]');
         const empty = browser.querySelector('[data-project-empty]');
         const viewButtons = Array.from(browser.querySelectorAll('[data-project-view]'));
-        const clear = browser.querySelector('[data-project-clear]');
+        const clear = browser.querySelector('.project-clear-filters');
+        const clearButtons = Array.from(browser.querySelectorAll('[data-project-clear]'));
+        let selectedTechnology = '';
         browser.classList.add('projects-browser-ready');
         if (cards.length === 0) {
             browser.classList.add('projects-browser-empty');
@@ -637,7 +656,6 @@
 
         const updateProjects = () => {
             const query = search.value.trim().toLocaleLowerCase();
-            const selectedTechnology = technology.value;
             const orderedCards = [...cards].sort(sortCards);
 
             orderedCards.forEach((card) => {
@@ -651,11 +669,23 @@
             const visibleCount = orderedCards.filter((card) => !card.hidden).length;
             results.textContent = `Showing ${visibleCount} of ${cards.length} ${cards.length === 1 ? 'project' : 'projects'}`;
             empty.hidden = visibleCount !== 0 || cards.length === 0;
+            clear.hidden = !query && !selectedTechnology && sort.value === 'newest';
         };
 
         search.addEventListener('input', updateProjects);
-        technology.addEventListener('change', updateProjects);
         sort.addEventListener('change', updateProjects);
+
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                selectedTechnology = button.dataset.projectFilter;
+                filterButtons.forEach((item) => {
+                    const selected = item === button;
+                    item.classList.toggle('is-selected', selected);
+                    item.setAttribute('aria-pressed', String(selected));
+                });
+                updateProjects();
+            });
+        });
 
         viewButtons.forEach((button) => {
             button.addEventListener('click', () => {
@@ -665,13 +695,20 @@
             });
         });
 
-        clear.addEventListener('click', () => {
+        const clearFilters = () => {
             search.value = '';
-            technology.value = '';
             sort.value = 'newest';
+            selectedTechnology = '';
+            filterButtons.forEach((item, index) => {
+                const selected = index === 0;
+                item.classList.toggle('is-selected', selected);
+                item.setAttribute('aria-pressed', String(selected));
+            });
             updateProjects();
             search.focus();
-        });
+        };
+
+        clearButtons.forEach((button) => button.addEventListener('click', clearFilters));
 
         updateProjects();
     })();
