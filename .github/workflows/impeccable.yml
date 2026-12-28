@@ -1,0 +1,25 @@
+name: Impeccable design scan
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'codex/**']
+
+permissions:
+  contents: read
+
+jobs:
+  impeccable:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan portfolio UI
+        run: npx --yes impeccable detect --sarif . > impeccable.sarif || test $? -eq 2
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: impeccable.sarif
+          category: impeccable
