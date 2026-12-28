@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { createBrowserRouter, Link, Navigate, NavLink, Outlet, RouterProvider, useLocation } from 'react-router'
 import { bio, education, email, experience, location, name, projects, social, softSkills, technicalSkills, website } from './portfolio'
 import type { Project, Skill } from './portfolio'
@@ -140,17 +140,38 @@ function Tags({ tags }: { tags: string[] }) {
   return <ul className="flex flex-wrap gap-1.5" aria-label="Project technologies and focus areas">{tags.map(tag => <li key={tag} className="rounded-full bg-blush px-2.5 py-1 text-xs font-bold text-berry">{tag}</li>)}</ul>
 }
 
+function tiltProjectCard(event: ReactPointerEvent<HTMLElement>) {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const card = event.currentTarget
+  const rect = card.getBoundingClientRect()
+  if (!rect.width || !rect.height) return
+  const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width))
+  const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
+  card.style.setProperty('--project-tilt-x', `${((0.5 - y) * 7).toFixed(2)}deg`)
+  card.style.setProperty('--project-tilt-y', `${((x - 0.5) * 9).toFixed(2)}deg`)
+  card.style.setProperty('--project-light-x', `${(x * 100).toFixed(1)}%`)
+  card.style.setProperty('--project-light-y', `${(y * 100).toFixed(1)}%`)
+  card.setAttribute('data-tilting', '')
+}
+
+function resetProjectCard(event: ReactPointerEvent<HTMLElement>) {
+  const card = event.currentTarget
+  card.style.removeProperty('--project-tilt-x')
+  card.style.removeProperty('--project-tilt-y')
+  card.removeAttribute('data-tilting')
+}
+
 function ProjectEntry({ project, list, onOpen }: { project: Project; list: boolean; onOpen: () => void }) {
   const index = projects.indexOf(project)
   const tones = ['bg-petal', 'bg-blush', 'bg-rosewash']
-  return <article className={`group relative transition-colors hover:bg-white/60 ${list ? 'grid grid-cols-[62px_minmax(0,1fr)] items-center gap-3 py-3 sm:grid-cols-[2.2rem_130px_minmax(0,1fr)] sm:gap-4 sm:py-4' : 'flex h-full flex-col border-b border-line pb-4'}`}>
+  return <article onPointerMove={list ? undefined : tiltProjectCard} onPointerLeave={list ? undefined : resetProjectCard} className={`${list ? 'group relative grid grid-cols-[62px_minmax(0,1fr)] items-center gap-3 rounded-xl py-3 transition-colors hover:bg-white/60 sm:grid-cols-[2.2rem_130px_minmax(0,1fr)] sm:gap-4 sm:py-4' : 'project-card group relative flex h-full flex-col rounded-[1.6rem] border border-white/90 bg-white/50 p-3 shadow-[inset_0_1px_0_#fff,0_14px_32px_-24px_#5d28557a] backdrop-blur-xl sm:p-4'}`}>
     {list && <span aria-hidden="true" className={`${mono} hidden text-berry sm:block`}>{folioNumber(index)}</span>}
-    <div className={`grid place-items-center overflow-hidden ${tones[index % tones.length]} ${list ? 'h-[62px] sm:h-[84px] p-1.5' : 'h-40 p-3 sm:h-48'}`}>
+    <div className={`grid place-items-center overflow-hidden ${tones[index % tones.length]} ${list ? 'h-[62px] rounded-xl border border-white/80 p-1.5 shadow-[inset_0_1px_0_#fff,0_8px_20px_-17px_#5d2855] sm:h-[84px]' : 'project-card__artwork h-40 rounded-[1.2rem] border border-white/90 p-3 shadow-[0_14px_25px_-18px_#5d2855] sm:h-48'}`}>
       {project.image
         ? <Photo file={project.image} alt={`Preview of ${project.title}`} className="h-full min-h-0 w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.04]" />
         : <span aria-hidden="true" className="text-berry"><Icon id="code" size={list ? 23 : 42} /></span>}
     </div>
-    <div className={list ? 'min-w-0' : 'flex flex-1 flex-col pt-3'}>
+    <div className={list ? 'min-w-0' : 'project-card__copy flex flex-1 flex-col pt-3'}>
       <h3 className={`font-display leading-tight tracking-tight ${list ? 'text-xl sm:text-2xl' : 'text-2xl'}`}>
         <button type="button" onClick={onOpen} className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 text-left after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-action">
           {project.title}<span className={`${glassButton} grid size-8 shrink-0 place-items-center group-hover:bg-white/80 group-hover:ring-action/55`}><Icon id="upRight" size={17} /></span>
@@ -192,7 +213,7 @@ function ProjectsPage() {
   const [query, setQuery] = useState('')
   const [tech, setTech] = useState('')
   const [sort, setSort] = useState('featured')
-  const [list, setList] = useState(true)
+  const [list, setList] = useState(false)
   const technologies = [...new Set(projects.flatMap(project => project.tags))].sort((a, b) => a.localeCompare(b))
   const matching = projects.filter(project => (!tech || project.tags.includes(tech)) && [project.title, project.description, ...project.tags].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
   if (sort === 'new') matching.sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
@@ -354,9 +375,9 @@ function HomePage() {
 function ExperiencePage() {
   return <section className={page}>
         <PageTitle title="Experience" description="Internship experience, campus leadership, and student representation." />
-          <ol className="divide-y divide-line border-b border-line">
-            {experience.map((item, index) => <li key={item.title} data-scroll-motion className={`grid gap-2 px-3 py-5 sm:grid-cols-[minmax(6rem,1fr)_minmax(0,3fr)] sm:gap-x-6 sm:px-6 sm:py-6 motion-safe:data-[motion-playing]:animate-scroll-rise ${index === 0 ? `${glass} mb-3 rounded-md` : ''}`}>
-              <p className="font-display text-3xl tabular-nums text-berry sm:text-4xl">{item.year || 'Campus leadership'}</p>
+          <ol data-scroll-motion className="grid gap-3 motion-safe:data-[motion-playing]:animate-scroll-rise focus-within:animate-none">
+            {experience.map((item, index) => <li key={item.title} className={`depth-card ${index === 0 ? 'bg-petal/55' : glass} grid gap-3 rounded-[1.5rem] border border-white/90 p-4 shadow-[inset_0_1px_0_#fff,0_14px_30px_-24px_#5d285575] sm:grid-cols-[minmax(7rem,1fr)_minmax(0,3fr)] sm:gap-x-6 sm:p-6`}>
+              <p className="depth-card__year inline-flex w-fit items-center rounded-xl border border-white/90 bg-white/50 px-3 py-2 font-display text-3xl tabular-nums text-berry shadow-[inset_0_1px_0_#fff,0_8px_18px_-14px_#5d2855] sm:text-4xl">{item.year || 'Campus leadership'}</p>
               <div>
                 <h2 className="font-display text-[clamp(1.4rem,3vw,2.3rem)] leading-tight text-action">{item.title}</h2>
                 <p className="mt-1 text-sm font-bold text-berry">{item.place}</p>
@@ -370,9 +391,9 @@ function ExperiencePage() {
 function EducationPage() {
   return <section className={page}>
           <PageTitle title="Education" description="My studies, qualifications, and academic recognition." />
-          <div className="grid gap-5 sm:grid-cols-2">
-            {education.map((item, index) => <article key={item.title} data-scroll-motion className={`motion-safe:data-[motion-playing]:animate-scroll-rise ${index === 0 ? `${glass} grid gap-4 rounded-md p-5 sm:col-span-2 sm:grid-cols-[1fr_1.7fr] sm:p-8` : 'border-t border-control/55 py-4'}`}>
-              <p className={`font-display tabular-nums text-berry ${index === 0 ? 'text-[clamp(2.5rem,6vw,6rem)] leading-none' : 'mb-2 text-2xl'}`}>{item.year}</p>
+          <div data-scroll-motion className="grid gap-4 motion-safe:data-[motion-playing]:animate-scroll-rise focus-within:animate-none sm:grid-cols-2">
+            {education.map((item, index) => <article key={item.title} className={`depth-card ${glass} grid gap-4 rounded-[1.5rem] border border-white/90 p-5 shadow-[inset_0_1px_0_#fff,0_14px_30px_-24px_#5d285575] ${index === 0 ? 'sm:col-span-2 sm:grid-cols-[1fr_1.7fr] sm:p-8' : 'content-start'}`}>
+              <p className={`depth-card__year w-fit rounded-xl border border-white/90 bg-white/50 px-3 py-2 font-display tabular-nums text-berry shadow-[inset_0_1px_0_#fff,0_8px_18px_-14px_#5d2855] ${index === 0 ? 'text-[clamp(2.5rem,6vw,6rem)] leading-none' : 'text-2xl'}`}>{item.year}</p>
               <div>
                 <h2 className={`font-display leading-tight text-action ${index === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>{item.title}</h2>
                 <p className="mt-1.5 text-sm font-bold text-berry">{item.place}</p>
