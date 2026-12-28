@@ -58,9 +58,12 @@ function CoverArtwork() {
 
 function Photo({ file, alt, className = '', eager = false }: { file: string; alt: string; className?: string; eager?: boolean }) {
   const [failed, setFailed] = useState(false)
+  const imagePath = file === 'kendra-profile.jpg'
+    ? '/images/profile/kendra-profile.jpg'
+    : `/images/projects/${file}`
   return failed
     ? <div className="grid h-full w-full place-items-center bg-blush p-4 text-center text-sm font-semibold text-berry">{alt} unavailable</div>
-    : <img className={className} src={`/images/${file}`} alt={alt} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
+    : <img className={className} src={imagePath} alt={alt} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
 }
 
 function PortraitStage() {
