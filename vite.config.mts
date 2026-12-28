@@ -1,4 +1,6 @@
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import laravel from 'laravel-vite-plugin';
 
 export default defineConfig(({ mode }) => {
@@ -14,8 +16,14 @@ export default defineConfig(({ mode }) => {
             minify: !emitSourcemaps,
         },
         plugins: [
+            react(),
+            tailwindcss(),
             laravel({
-                input: ['resources/css/app.css', 'resources/js/app.js'],
+                input: [
+                    'resources/css/app.css',
+                    'resources/js/app.js',
+                    'resources/js/figma/main.tsx',
+                ],
                 refresh: true,
             }),
         ],
