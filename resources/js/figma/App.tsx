@@ -262,8 +262,6 @@ function SkillGroup({ title, description, skills, quick }: { title: string; desc
 
 function PortfolioLayout() {
   const { pathname } = useLocation()
-  const [menu, setMenu] = useState(false)
-  const menuButton = useRef<HTMLButtonElement>(null)
   const pageScroll = useRef<HTMLDivElement>(null)
   const mainRef = useRef<HTMLElement>(null)
   const previousPath = useRef(pathname)
@@ -274,7 +272,6 @@ function PortfolioLayout() {
     document.title = pageLabel && pageLabel !== 'Home' ? `${pageLabel} | ${name}` : `${name} — Portfolio`
     if (previousPath.current !== pathname) {
       previousPath.current = pathname
-      setMenu(false)
       pageScroll.current?.scrollTo({ top: 0, behavior: 'instant' })
       mainRef.current?.focus({ preventScroll: true })
     }
@@ -297,26 +294,23 @@ function PortfolioLayout() {
     <a href="#page-index" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-action focus:p-3 focus:text-white">Skip to page index</a>
     <header className={`${wrap} relative z-20 shrink-0`}>
       <div className="grid min-h-[70px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-b border-control/55 sm:min-h-[78px] lg:gap-4">
-        <Link to="/" onClick={() => setMenu(false)} className="flex min-h-11 items-center gap-3 justify-self-start text-action" aria-label={`${name}, home`}>
+        <Link to="/" className="flex min-h-11 items-center gap-3 justify-self-start text-action" aria-label={`${name}, home`}>
           <span aria-hidden="true" className="font-display text-[2rem] italic leading-none tracking-[-.12em]">KA.</span>
           <span className={`${mono} hidden border-l border-line pl-3 sm:inline lg:hidden xl:inline`}>Personal portfolio</span>
         </Link>
-        <div id="page-index" tabIndex={-1} className={`${glass} relative rounded-full bg-rosewash/90 p-1 lg:w-[clamp(29rem,46vw,33rem)]`}>
-          <button ref={menuButton} type="button" aria-expanded={menu} aria-controls="main-nav" onClick={() => setMenu(!menu)} className={`${glassButton} flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap px-3 text-sm font-extrabold lg:hidden`}>
-            <Icon id={menu ? 'close' : 'menu'} size={17} />Pages
-          </button>
-          <nav aria-label="Main navigation" id="main-nav" onKeyDown={e => { if (e.key === 'Escape' && menu) { setMenu(false); menuButton.current?.focus() } }} className={`${menu ? 'grid' : 'hidden'} ${glass} absolute left-1/2 top-[calc(100%+.55rem)] max-h-[calc(100dvh-5rem)] w-[min(23rem,calc(100vw-2.5rem))] -translate-x-1/2 grid-cols-2 gap-1 overflow-y-auto rounded-2xl bg-rosewash/95 p-1.5 lg:relative lg:inset-auto lg:isolate lg:grid lg:max-h-none lg:w-full lg:translate-x-0 lg:grid-cols-5 lg:gap-0 lg:overflow-visible lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}>
+        <div className="relative lg:w-[clamp(29rem,46vw,33rem)] lg:rounded-full lg:bg-rosewash/90 lg:p-1">
+          <nav aria-label="Main navigation" id="page-index" tabIndex={-1} className={`${glass} fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 grid w-[min(430px,calc(100vw-1rem))] -translate-x-1/2 grid-cols-5 gap-0.5 rounded-[1.75rem] bg-rosewash/95 p-1.5 shadow-[0_14px_45px_-20px_#5d285575] motion-safe:animate-mobile-nav-rise lg:static lg:isolate lg:grid-cols-5 lg:w-full lg:translate-x-0 lg:gap-0 lg:overflow-visible lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none lg:animate-none`}>
             {activeIndex >= 0 && <span aria-hidden="true" style={{ transform: `translateX(${activeIndex * 100}%)` }} className={`${glassTint} pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-1/5 rounded-full lg:block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-in-out`} />}
-            {nav.map(({ label, to, icon }) => <NavLink key={to} to={to} end onClick={() => { if (to === pathname && menu) menuButton.current?.focus(); setMenu(false) }} className="flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-sm font-bold text-action hover:bg-white/70 aria-[current=page]:bg-action-wash aria-[current=page]:font-extrabold aria-[current=page]:text-action-hover lg:min-h-12 lg:justify-center lg:rounded-full lg:px-1 lg:aria-[current=page]:bg-transparent">
+            {nav.map(({ label, to, icon }) => <NavLink key={to} to={to} end className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-full px-1 py-1 text-[10px] font-bold leading-tight text-action transition-colors hover:bg-white/70 aria-[current=page]:bg-action-wash aria-[current=page]:font-extrabold aria-[current=page]:text-action-hover lg:min-h-12 lg:flex-row lg:gap-2 lg:rounded-full lg:px-2 lg:text-sm lg:aria-[current=page]:bg-transparent">
               <span className="lg:hidden"><Icon id={icon} size={16} /></span>
-              <span>{label}</span>
+              <span className="whitespace-nowrap">{label}</span>
             </NavLink>)}
           </nav>
         </div>
-        <NavLink to="/contacts" end onClick={() => setMenu(false)} className={`${glassButton} inline-flex min-h-11 items-center gap-1.5 justify-self-end px-2.5 text-center text-sm font-extrabold leading-tight aria-[current=page]:bg-petal/55 min-[410px]:whitespace-nowrap sm:px-3.5`}>Get in touch<span className="hidden min-[410px]:block"><Icon id="upRight" size={15} /></span></NavLink>
+        <NavLink to="/contacts" end className={`${glassButton} inline-flex min-h-11 items-center gap-1.5 justify-self-end px-2.5 text-center text-sm font-extrabold leading-tight aria-[current=page]:bg-petal/55 min-[410px]:whitespace-nowrap sm:px-3.5`}>Get in touch<span className="hidden min-[410px]:block"><Icon id="upRight" size={15} /></span></NavLink>
       </div>
     </header>
-    <div ref={pageScroll} className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain scroll-smooth motion-reduce:scroll-auto">
+    <div ref={pageScroll} className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain scroll-smooth pb-24 motion-reduce:scroll-auto lg:pb-0">
     <main id="main" ref={mainRef} tabIndex={-1} className="min-w-0 flex-1 focus:outline-none"><Outlet /></main>
     <footer className={`${wrap} pb-3 text-muted`}>
       <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-3 border-t border-line py-2 text-sm">
