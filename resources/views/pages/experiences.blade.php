@@ -340,10 +340,8 @@
     <div class="experience-wrapper">
         <!-- Section Header - Matching projects page -->
         <div class="section-header">
-            <h2 class="gradient-text">
-                <i class="fas fa-briefcase me-3" style="color: var(--color-pink);"></i>
-                Professional Journey
-            </h2>
+            <p class="page-eyebrow">EXPERIENCE</p>
+            <h1 class="gradient-text">Professional Journey</h1>
             <p>My work experience and career highlights</p>
         </div>
 
@@ -387,13 +385,4 @@
     </div>
 </div>
 
-<script>
-    // Add Font Awesome if not already present
-    if (!document.querySelector('link[href*="font-awesome"]')) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css';
-        document.head.appendChild(link);
-    }
-</script>
 @endsection

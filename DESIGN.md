@@ -28,6 +28,8 @@ Keep the established pink identity and give it a warmer editorial setting. Use p
 - Desktop pages use a centered content width near 1,160 px and left aligned section headings.
 - The home page opens with a cinematic portrait and oversized introduction, then reveals featured projects in a contrasting light panel.
 - Experience and education use a shared timeline. Skills and contact details use compact, readable groups.
+- All content pages use the same editorial heading treatment, restrained card surfaces, rounded action styles, and rose focus states.
+- Search, select, and text fields share a consistent height, border, focus ring, and placeholder treatment.
 - Desktop navigation sits at the top. On narrow screens, the same links become a bottom thumb rail.
 - Cards use restrained borders, soft shadows, and consistent rounded corners; content sections keep open space around them.
 
