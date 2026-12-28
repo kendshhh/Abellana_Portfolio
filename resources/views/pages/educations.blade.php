@@ -9,7 +9,6 @@
 
 <section class="education-page container" aria-labelledby="education-title">
     <header class="education-heading">
-        <p class="page-eyebrow">EDUCATION</p>
         <h1 id="education-title">Academic <span>background</span></h1>
         <p>My educational journey and qualifications</p>
     </header>
