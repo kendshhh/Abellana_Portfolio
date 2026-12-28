@@ -137,15 +137,15 @@ function PageTitle({ title, description, aside }: { title: ReactNode; descriptio
 }
 
 function Tags({ tags }: { tags: string[] }) {
-  return <ul className="flex flex-wrap gap-1.5" aria-label="Project technologies and focus areas">{tags.map(tag => <li key={tag} className="rounded-full border border-white/90 bg-blush px-2.5 py-1 text-xs font-bold text-berry shadow-[inset_0_1px_0_#fff,0_3px_8px_-7px_#5d2855]">{tag}</li>)}</ul>
+  return <ul className="flex flex-wrap gap-1.5" aria-label="Project technologies and focus areas">{tags.map(tag => <li key={tag} className="rounded-full bg-blush px-2.5 py-1 text-xs font-bold text-berry">{tag}</li>)}</ul>
 }
 
 function ProjectEntry({ project, list, onOpen }: { project: Project; list: boolean; onOpen: () => void }) {
   const index = projects.indexOf(project)
   const tones = ['bg-petal', 'bg-blush', 'bg-rosewash']
-  return <article className={`depth-surface group relative ${list ? 'grid grid-cols-[62px_minmax(0,1fr)] items-center gap-3 rounded-[1.15rem] border border-white/80 bg-white/40 px-3 py-2.5 sm:grid-cols-[2.2rem_130px_minmax(0,1fr)] sm:gap-4 sm:py-3' : 'flex h-full flex-col rounded-[1.5rem] border border-white/90 bg-white/45 p-3 sm:p-4'}`}>
+  return <article className={`group relative transition-colors hover:bg-white/60 ${list ? 'grid grid-cols-[62px_minmax(0,1fr)] items-center gap-3 py-3 sm:grid-cols-[2.2rem_130px_minmax(0,1fr)] sm:gap-4 sm:py-4' : 'flex h-full flex-col border-b border-line pb-4'}`}>
     {list && <span aria-hidden="true" className={`${mono} hidden text-berry sm:block`}>{folioNumber(index)}</span>}
-    <div className={`grid place-items-center overflow-hidden border border-white/90 ${tones[index % tones.length]} ${list ? 'h-[62px] rounded-xl p-1.5 shadow-[inset_0_1px_0_#fff,0_8px_18px_-13px_#5d2855] sm:h-[84px]' : 'h-40 rounded-[1.2rem] p-3 shadow-[inset_0_1px_0_#fff,0_12px_22px_-16px_#5d2855] sm:h-48'}`}>
+    <div className={`grid place-items-center overflow-hidden ${tones[index % tones.length]} ${list ? 'h-[62px] sm:h-[84px] p-1.5' : 'h-40 p-3 sm:h-48'}`}>
       {project.image
         ? <Photo file={project.image} alt={`Preview of ${project.title}`} className="h-full min-h-0 w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.04]" />
         : <span aria-hidden="true" className="text-berry"><Icon id="code" size={list ? 23 : 42} /></span>}
@@ -215,7 +215,7 @@ function ProjectsPage() {
         </aside>
         <div data-scroll-motion="projects" className="min-w-0 motion-safe:data-[motion-playing]:animate-project-rise focus-within:animate-none">
           <p role="status" className={`${mono} mb-3 text-muted`}>{matching.length} of {projects.length} projects</p>
-        {matching.length ? <div className={list ? 'grid gap-2' : 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'}>
+        {matching.length ? <div className={list ? 'divide-y divide-line border-t border-line' : 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'}>
           {matching.map(project => <ProjectEntry key={project.title} project={project} list={list} onOpen={() => setSelected(project)} />)}
         </div> : <p className="rounded-2xl border border-dashed border-line p-6 text-sm text-muted">No projects match. Try a different search or technology.</p>}
         </div>
@@ -354,9 +354,9 @@ function HomePage() {
 function ExperiencePage() {
   return <section className={page}>
         <PageTitle title="Experience" description="Internship experience, campus leadership, and student representation." />
-          <ol className="grid gap-3">
-            {experience.map((item, index) => <li key={item.title} data-scroll-motion className={`depth-surface ${glass} grid gap-3 rounded-[1.35rem] px-4 py-4 sm:grid-cols-[minmax(7rem,1fr)_minmax(0,3fr)] sm:gap-x-6 sm:px-6 sm:py-5 motion-safe:data-[motion-playing]:animate-scroll-rise ${index === 0 ? 'bg-petal/45' : ''}`}>
-              <p className="w-fit rounded-xl border border-white/90 bg-white/55 px-3 py-2 font-display text-3xl tabular-nums text-berry shadow-[inset_0_1px_0_#fff,0_6px_14px_-11px_#5d2855] sm:text-4xl">{item.year || 'Campus leadership'}</p>
+          <ol className="divide-y divide-line border-b border-line">
+            {experience.map((item, index) => <li key={item.title} data-scroll-motion className={`grid gap-2 px-3 py-5 sm:grid-cols-[minmax(6rem,1fr)_minmax(0,3fr)] sm:gap-x-6 sm:px-6 sm:py-6 motion-safe:data-[motion-playing]:animate-scroll-rise ${index === 0 ? `${glass} mb-3 rounded-md` : ''}`}>
+              <p className="font-display text-3xl tabular-nums text-berry sm:text-4xl">{item.year || 'Campus leadership'}</p>
               <div>
                 <h2 className="font-display text-[clamp(1.4rem,3vw,2.3rem)] leading-tight text-action">{item.title}</h2>
                 <p className="mt-1 text-sm font-bold text-berry">{item.place}</p>
@@ -370,9 +370,9 @@ function ExperiencePage() {
 function EducationPage() {
   return <section className={page}>
           <PageTitle title="Education" description="My studies, qualifications, and academic recognition." />
-          <div className="grid gap-4 sm:grid-cols-2">
-            {education.map((item, index) => <article key={item.title} data-scroll-motion className={`depth-surface ${glass} grid gap-4 rounded-[1.35rem] p-5 motion-safe:data-[motion-playing]:animate-scroll-rise ${index === 0 ? 'sm:col-span-2 sm:grid-cols-[1fr_1.7fr] sm:p-8' : 'content-start'}`}>
-              <p className={`w-fit rounded-xl border border-white/90 bg-white/55 px-3 py-2 font-display tabular-nums text-berry shadow-[inset_0_1px_0_#fff,0_6px_14px_-11px_#5d2855] ${index === 0 ? 'text-[clamp(2.5rem,6vw,6rem)] leading-none' : 'text-2xl'}`}>{item.year}</p>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {education.map((item, index) => <article key={item.title} data-scroll-motion className={`motion-safe:data-[motion-playing]:animate-scroll-rise ${index === 0 ? `${glass} grid gap-4 rounded-md p-5 sm:col-span-2 sm:grid-cols-[1fr_1.7fr] sm:p-8` : 'border-t border-control/55 py-4'}`}>
+              <p className={`font-display tabular-nums text-berry ${index === 0 ? 'text-[clamp(2.5rem,6vw,6rem)] leading-none' : 'mb-2 text-2xl'}`}>{item.year}</p>
               <div>
                 <h2 className={`font-display leading-tight text-action ${index === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>{item.title}</h2>
                 <p className="mt-1.5 text-sm font-bold text-berry">{item.place}</p>
@@ -387,7 +387,7 @@ function EducationPage() {
 function SkillsPage() {
   return <section className={page}>
         <PageTitle title="Skills & tools" description="Ratings are conservative estimates based on documented projects, internship, and leadership experience." />
-        <div className={`depth-surface ${glass} rounded-[1.35rem] px-4 last:[&>div]:border-b-0 sm:px-7`}>
+        <div className={`${glass} rounded-md px-4 last:[&>div]:border-b-0 sm:px-7`}>
           <SkillGroup title="Soft skills" description="Collaboration, leadership, communication, and project coordination." skills={softSkills} />
           <SkillGroup title="Tech stack" description="Languages, frameworks, tools, and hands-on technical competencies." skills={technicalSkills} quick={7} />
         </div>
