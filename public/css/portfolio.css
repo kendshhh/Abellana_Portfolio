@@ -451,10 +451,14 @@ footer#contact .text-pink { color: #ff69b4 !important; }
 
 @media (max-width: 767.98px) {
     .container { padding-right: 21px; padding-left: 21px; }
-    #mainNav.navbar { top: 8px; min-height: 58px; padding: 0.25rem 0.2rem; }
+    #mainNav.navbar { top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; width: min(calc(100% - 32px), 280px); min-height: 58px; padding: 0.25rem 0.2rem; }
     #mainNav .container { padding: 0 12px; }
     #mainNav .navbar-brand { font-size: 1.28rem; }
     #mainNav .navbar-toggler { display: inline-flex !important; align-items: center; justify-content: center; margin-left: auto; }
+    #mainNav .navbar-collapse { top: auto; bottom: calc(100% + 8px); right: 0; left: 0; width: 100%; }
+    main.main-content-home { padding-bottom: 90px; }
+    main.main-content-page { padding-bottom: 90px; }
+    footer#contact { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important; }
     main.main-content-page { padding-top: 104px; }
     .portfolio-hero { min-height: 0; padding: 106px 0 28px; }
     .hero-grid { width: calc(100vw - 42px); grid-template-columns: minmax(0, 1fr); gap: 1.15rem; min-height: 0; margin-right: auto; margin-left: auto; }
