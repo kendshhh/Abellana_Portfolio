@@ -405,70 +405,71 @@
     <div class="contact-wrapper">
         <!-- Section Header - Matching projects page -->
         <div class="section-header">
-            <h2 class="gradient-text">
-                <i class="fas fa-heart me-3" style="color: var(--color-pink);"></i>
-                Get In Touch
-            </h2>
+            <p class="page-eyebrow">LET’S CONNECT</p>
+            <h1 class="gradient-text">Get In Touch</h1>
             <p>I'd love to hear from you. Whether you have a question about a project or just want to connect, feel free to reach out.</p>
         </div>
 
         <!-- Contact Card -->
         <div class="contact-card">
-            @if(isset($contact))
+            @if(isset($contact) && ($contact->email || $contact->phone || $contact->linkedin_url || $contact->instagram_url || $contact->github_url || $contact->website_url || $contact->city || $contact->country))
                 <div class="contact-items">
                     <!-- Email -->
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
+                    @if($contact->email)
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                            </div>
+                            <div class="contact-content">
+                                <span class="contact-label">Email</span>
+                                <a href="mailto:{{ $contact->email }}" class="contact-value">
+                                    {{ $contact->email }}
+                                    <i class="fas fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="contact-content">
-                            <span class="contact-label">Email</span>
-                            <a href="mailto:{{ $contact->email }}" class="contact-value">
-                                {{ $contact->email }}
-                                <i class="fas fa-external-link-alt ms-2" style="font-size: 0.8rem;"></i>
-                            </a>
-                        </div>
-                    </div>
+                    @endif
                     
                     <!-- Phone -->
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone-alt"></i>
+                    @if($contact->phone)
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                            </div>
+                            <div class="contact-content">
+                                <span class="contact-label">Phone</span>
+                                <a class="contact-value" href="tel:{{ preg_replace('/[^0-9+]/', '', $contact->phone) }}">{{ $contact->phone }}</a>
+                            </div>
                         </div>
-                        <div class="contact-content">
-                            <span class="contact-label">Phone</span>
-                            <span class="contact-value text-secondary">
-                                <i class="fas fa-phone me-2" style="color: var(--color-pink);"></i>
-                                {{ $contact->phone }}
-                            </span>
-                        </div>
-                    </div>
+                    @endif
                     
                     <!-- LinkedIn -->
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fab fa-linkedin-in"></i>
+                    @if($contact->linkedin_url)
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </div>
+                            <div class="contact-content">
+                                <span class="contact-label">LinkedIn</span>
+                                <a href="{{ $contact->linkedin_url }}" target="_blank" rel="noopener noreferrer" class="contact-value">
+                                    View LinkedIn profile
+                                    <i class="fas fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="contact-content">
-                            <span class="contact-label">LinkedIn</span>
-                            <a href="{{ $contact->linkedin_url }}" target="_blank" class="contact-value">
-                                {{ $contact->linkedin_url }}
-                                <i class="fas fa-external-link-alt ms-2" style="font-size: 0.8rem;"></i>
-                            </a>
-                        </div>
-                    </div>
+                    @endif
 
                     @if($contact->instagram_url)
                         <!-- Instagram -->
                         <div class="contact-item">
                             <div class="contact-icon">
-                                <i class="fab fa-instagram"></i>
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
                             </div>
                             <div class="contact-content">
                                 <span class="contact-label">Instagram</span>
                                 <a href="{{ $contact->instagram_url }}" target="_blank" rel="noopener noreferrer" class="contact-value">
-                                    {{ $contact->instagram_url }}
-                                    <i class="fas fa-external-link-alt ms-2" style="font-size: 0.8rem;"></i>
+                                    View Instagram profile
+                                    <i class="fas fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
                                 </a>
                             </div>
                         </div>
@@ -478,14 +479,41 @@
                         <!-- GitHub -->
                         <div class="contact-item">
                             <div class="contact-icon">
-                                <i class="fab fa-github"></i>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
                             </div>
                             <div class="contact-content">
                                 <span class="contact-label">GitHub</span>
-                                <a href="{{ $contact->github_url }}" target="_blank" class="contact-value">
-                                    {{ $contact->github_url }}
-                                    <i class="fas fa-external-link-alt ms-2" style="font-size: 0.8rem;"></i>
+                                <a href="{{ $contact->github_url }}" target="_blank" rel="noopener noreferrer" class="contact-value">
+                                    View GitHub profile
+                                    <i class="fas fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
                                 </a>
+                            </div>
+                        </div>
+                    @endif
+
+                    @if($contact->website_url)
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-globe" aria-hidden="true"></i>
+                            </div>
+                            <div class="contact-content">
+                                <span class="contact-label">Website</span>
+                                <a href="{{ $contact->website_url }}" target="_blank" rel="noopener noreferrer" class="contact-value">
+                                    Visit personal website
+                                    <i class="fas fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    @endif
+
+                    @if($contact->city || $contact->country)
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-location-dot" aria-hidden="true"></i>
+                            </div>
+                            <div class="contact-content">
+                                <span class="contact-label">Location</span>
+                                <span class="contact-value">{{ $contact->city }}@if($contact->city && $contact->country), @endif{{ $contact->country }}</span>
                             </div>
                         </div>
                     @endif
@@ -513,13 +541,4 @@
     </div>
 </div>
 
-<script>
-    // Add Font Awesome if not already present
-    if (!document.querySelector('link[href*="font-awesome"]')) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css';
-        document.head.appendChild(link);
-    }
-</script>
 @endsection

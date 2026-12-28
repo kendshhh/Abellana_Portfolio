@@ -447,10 +447,8 @@
 <div class="container py-5 projects-page" data-project-browser>
     <!-- Section Header - Same spacing as other pages -->
     <div class="section-header" data-aos="fade-up">
-        <h2 class="gradient-text">
-            <i class="fas fa-code-branch me-3" style="color: var(--color-pink);"></i>
-            Featured Projects
-        </h2>
+        <p class="page-eyebrow">SELECTED WORK</p>
+        <h1 class="gradient-text">Featured Projects</h1>
         <p>Open a live demo or use any project’s feedback button to email me suggestions.</p>
     </div>
 
@@ -619,6 +617,10 @@
         const viewButtons = Array.from(browser.querySelectorAll('[data-project-view]'));
         const clear = browser.querySelector('[data-project-clear]');
         browser.classList.add('projects-browser-ready');
+        if (cards.length === 0) {
+            browser.classList.add('projects-browser-empty');
+            return;
+        }
 
         const sortCards = (left, right) => {
             const leftYear = Number(left.dataset.projectYear) || 0;
@@ -675,14 +677,5 @@
     })();
 </script>
 
-<script>
-    // Add Font Awesome if not already present
-    if (!document.querySelector('link[href*="font-awesome"]')) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css';
-        document.head.appendChild(link);
-    }
-</script>
 @endsection
 

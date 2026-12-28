@@ -370,10 +370,8 @@
 <div class="container py-5">
     <div class="skills-wrapper">
         <div class="section-header">
-            <h2 class="gradient-text">
-                <i class="fas fa-code me-3" style="color: var(--color-pink);"></i>
-                Technical Toolkit
-            </h2>
+            <p class="page-eyebrow">TOOLS &amp; STRENGTHS</p>
+            <h1 class="gradient-text">Technical Toolkit</h1>
             <p>Soft skills, technologies, and technical experience</p>
             <p class="skills-note">Ratings are conservative estimates based on documented projects, internship, and leadership experience.</p>
         </div>
@@ -428,14 +426,6 @@
 </div>
 
 <script>
-    // Add Font Awesome if not already present
-    if (!document.querySelector('link[href*="font-awesome"]')) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css';
-        document.head.appendChild(link);
-    }
-
     // Intersection Observer to trigger animation when scrolled into view
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
