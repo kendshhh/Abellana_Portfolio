@@ -1197,7 +1197,7 @@ button:not(:disabled) { cursor: pointer; }
 
 /* Keep education dates and degree names compact enough to scan at a glance. */
 .education-page .education-entry__date {
-    font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+    font-size: clamp(0.86rem, calc(1.45vw - 3px), 1.16rem);
     line-height: 1.25;
     white-space: nowrap;
 }
