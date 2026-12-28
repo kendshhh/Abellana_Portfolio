@@ -434,7 +434,17 @@
 @endpush
 
 @section('content')
-<div class="container py-5">
+@php
+    $projectTechnologies = $projects
+        ->flatMap(fn ($project) => explode(',', $project->tech_stack ?? ''))
+        ->map(fn ($technology) => trim($technology))
+        ->filter()
+        ->unique(fn ($technology) => strtolower($technology))
+        ->sort(fn ($left, $right) => strcasecmp($left, $right))
+        ->values();
+@endphp
+
+<div class="container py-5 projects-page" data-project-browser>
     <!-- Section Header - Same spacing as other pages -->
     <div class="section-header" data-aos="fade-up">
         <h2 class="gradient-text">
@@ -444,10 +454,61 @@
         <p>Open a live demo or use any project’s feedback button to email me suggestions.</p>
     </div>
 
+    <div class="projects-toolbar" role="group" aria-label="Project filters and sorting">
+        <label class="project-control project-search-control">
+            <span>Search projects</span>
+            <span class="project-search-input-wrap">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" data-project-search placeholder="Name, tools, or details" autocomplete="off">
+            </span>
+        </label>
+
+        <label class="project-control">
+            <span>Technology</span>
+            <select data-project-filter>
+                <option value="">All technologies</option>
+                @foreach($projectTechnologies as $technology)
+                    <option value="{{ strtolower($technology) }}">{{ $technology }}</option>
+                @endforeach
+            </select>
+        </label>
+
+        <label class="project-control">
+            <span>Sort by</span>
+            <select data-project-sort>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="title-asc">Title: A to Z</option>
+                <option value="title-desc">Title: Z to A</option>
+            </select>
+        </label>
+
+        <div class="project-control project-view-control">
+            <span id="project-view-label">View</span>
+            <div class="project-view-toggle" role="group" aria-labelledby="project-view-label">
+                <button type="button" data-project-view="tiles" aria-pressed="true">
+                    <i class="fas fa-grip" aria-hidden="true"></i>
+                    <span>Tiles</span>
+                </button>
+                <button type="button" data-project-view="list" aria-pressed="false">
+                    <i class="fas fa-list" aria-hidden="true"></i>
+                    <span>List</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <p class="projects-results" data-project-results aria-live="polite"></p>
+
     <!-- Projects List -->
-    <div class="projects-grid">
+    <div class="projects-grid" data-view="tiles">
         @forelse($projects as $proj)
-            <div class="project-card" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
+            <div class="project-card"
+                 data-project-card
+                 data-project-title="{{ $proj->title }}"
+                 data-project-year="{{ $proj->year ?? 0 }}"
+                 data-project-tech="{{ strtolower($proj->tech_stack ?? '') }}"
+                 data-aos="fade-up"
+                 data-aos-delay="{{ $loop->index * 100 }}">
                 <div class="project-content">
                     <!-- Project Image with local asset path -->
                     <div class="project-image">
@@ -536,7 +597,83 @@
             </div>
         @endforelse
     </div>
+    <div class="projects-filter-empty" data-project-empty hidden>
+        <h3>No projects match those filters</h3>
+        <p>Try another search or technology.</p>
+        <button type="button" data-project-clear>Clear filters</button>
+    </div>
 </div>
+
+<script>
+    (() => {
+        const browser = document.querySelector('[data-project-browser]');
+        if (!browser) return;
+
+        const grid = browser.querySelector('.projects-grid');
+        const cards = Array.from(grid.querySelectorAll('[data-project-card]'));
+        const search = browser.querySelector('[data-project-search]');
+        const technology = browser.querySelector('[data-project-filter]');
+        const sort = browser.querySelector('[data-project-sort]');
+        const results = browser.querySelector('[data-project-results]');
+        const empty = browser.querySelector('[data-project-empty]');
+        const viewButtons = Array.from(browser.querySelectorAll('[data-project-view]'));
+        const clear = browser.querySelector('[data-project-clear]');
+        browser.classList.add('projects-browser-ready');
+
+        const sortCards = (left, right) => {
+            const leftYear = Number(left.dataset.projectYear) || 0;
+            const rightYear = Number(right.dataset.projectYear) || 0;
+            const titleOrder = left.dataset.projectTitle.localeCompare(right.dataset.projectTitle, undefined, { sensitivity: 'base' });
+
+            switch (sort.value) {
+                case 'oldest': return leftYear - rightYear || titleOrder;
+                case 'title-asc': return titleOrder;
+                case 'title-desc': return -titleOrder;
+                default: return rightYear - leftYear || titleOrder;
+            }
+        };
+
+        const updateProjects = () => {
+            const query = search.value.trim().toLocaleLowerCase();
+            const selectedTechnology = technology.value;
+            const orderedCards = [...cards].sort(sortCards);
+
+            orderedCards.forEach((card) => {
+                const matchesSearch = !query || card.textContent.toLocaleLowerCase().includes(query);
+                const projectTechnologies = card.dataset.projectTech.split(',').map((item) => item.trim());
+                const matchesTechnology = !selectedTechnology || projectTechnologies.includes(selectedTechnology);
+                card.hidden = !(matchesSearch && matchesTechnology);
+                grid.append(card);
+            });
+
+            const visibleCount = orderedCards.filter((card) => !card.hidden).length;
+            results.textContent = `Showing ${visibleCount} of ${cards.length} ${cards.length === 1 ? 'project' : 'projects'}`;
+            empty.hidden = visibleCount !== 0 || cards.length === 0;
+        };
+
+        search.addEventListener('input', updateProjects);
+        technology.addEventListener('change', updateProjects);
+        sort.addEventListener('change', updateProjects);
+
+        viewButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const view = button.dataset.projectView;
+                grid.dataset.view = view;
+                viewButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+            });
+        });
+
+        clear.addEventListener('click', () => {
+            search.value = '';
+            technology.value = '';
+            sort.value = 'newest';
+            updateProjects();
+            search.focus();
+        });
+
+        updateProjects();
+    })();
+</script>
 
 <script>
     // Add Font Awesome if not already present
