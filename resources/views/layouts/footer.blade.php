@@ -11,13 +11,13 @@
                 <div class="social-links">
                     @if($contact)
                         @if($contact->github_url)
-                            <a href="{{ $contact->github_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-github fa-lg"></i>
+                            <a href="{{ $contact->github_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                                <i class="fab fa-github fa-lg" aria-hidden="true"></i>
                             </a>
                         @endif
                         @if($contact->linkedin_url)
-                            <a href="{{ $contact->linkedin_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-linkedin fa-lg"></i>
+                            <a href="{{ $contact->linkedin_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                                <i class="fab fa-linkedin fa-lg" aria-hidden="true"></i>
                             </a>
                         @endif
                         @if($contact->instagram_url)
@@ -26,8 +26,8 @@
                             </a>
                         @endif
                         @if($contact->website_url)
-                            <a href="{{ $contact->website_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-globe fa-lg"></i>
+                            <a href="{{ $contact->website_url }}" class="text-light me-3" target="_blank" rel="noopener noreferrer" aria-label="Personal website">
+                                <i class="fas fa-globe fa-lg" aria-hidden="true"></i>
                             </a>
                         @endif
                     @endif
@@ -229,7 +229,9 @@
         if (!footer) return;
 
         const btn = document.createElement('button');
-        btn.innerHTML = '↑';
+        btn.type = 'button';
+        btn.innerHTML = '<span aria-hidden="true">↑</span>';
+        btn.setAttribute('aria-label', 'Back to top');
         btn.className = 'scroll-top-btn';
         btn.onclick = scrollTop;
 

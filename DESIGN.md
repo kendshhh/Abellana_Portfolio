@@ -6,7 +6,7 @@ This is a personal portfolio for Kendra Lynne R. Abellana. Visitors should be ab
 
 ## Visual direction
 
-Keep the established pink identity and give it a warmer editorial setting. Use pale ivory and blush for the page, deep plum for readable text, and bright pink for small accents. Serif display headings add personality; a system sans serif keeps body copy familiar and clear. The home page opens with a full-height plum and berry hero, oversized type, and Kendra’s portrait, then transitions into a pale project gallery as visitors scroll.
+Keep the established pink identity and give it a warmer editorial setting. Use pale ivory and blush for the page, deep plum for readable text, and bright pink for small accents. Frosted glass surfaces carry through the navigation, project controls, cards, fields, and secondary actions. Serif display headings add personality; a system sans serif keeps body copy familiar and clear. The home page opens with a full-height plum and berry hero, oversized type, and Kendra’s portrait, then transitions into a pale project gallery as visitors scroll.
 
 ## Color tokens
 
@@ -28,6 +28,9 @@ Keep the established pink identity and give it a warmer editorial setting. Use p
 - Desktop pages use a centered content width near 1,160 px and left aligned section headings.
 - The home page opens with a cinematic portrait and oversized introduction, then reveals featured projects in a contrasting light panel.
 - Experience and education use a shared timeline. Skills and contact details use compact, readable groups.
+- All content pages use the same editorial heading treatment, restrained card surfaces, rounded action styles, and rose focus states.
+- Use translucent white surfaces with a soft blur, a bright edge, and a subtle plum shadow for the glass material. Keep saturated berry for active selections.
+- Search, select, and text fields share a consistent height, border, focus ring, and placeholder treatment.
 - Desktop navigation sits at the top. On narrow screens, the same links become a bottom thumb rail.
 - Cards use restrained borders, soft shadows, and consistent rounded corners; content sections keep open space around them.
 

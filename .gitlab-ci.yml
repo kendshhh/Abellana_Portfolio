@@ -1,0 +1,12 @@
+image: node:22-alpine
+
+stages:
+  - test
+
+impeccable:
+  stage: test
+  script:
+    - npx --yes impeccable detect --gitlab . > gl-code-quality.json || test $? -eq 2
+  artifacts:
+    reports:
+      codequality: gl-code-quality.json
