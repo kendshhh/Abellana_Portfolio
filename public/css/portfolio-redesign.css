@@ -993,3 +993,117 @@ button:not(:disabled) { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
 }
+
+/* A clearer, chip-based project browser with deliberate hierarchy. */
+.projects-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0 0 0.75rem;
+    padding: clamp(0.9rem, 2vw, 1.25rem);
+    border: 1px solid #eadce2;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(255, 253, 252, 0.98), rgba(255, 245, 248, 0.84));
+    box-shadow: 0 14px 34px rgba(57, 31, 45, 0.055);
+}
+.project-browser-controls {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(170px, 0.34fr) auto;
+    align-items: end;
+    gap: 0.8rem;
+}
+.project-control { gap: 0.45rem; color: var(--portfolio-plum); font-size: 0.72rem; letter-spacing: 0; }
+.project-control-label { color: #795e6a; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.085em; text-transform: uppercase; }
+.project-search-input-wrap input, .project-control select {
+    min-height: 48px;
+    border-color: #e8d7de;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.88);
+    font-size: 0.84rem;
+}
+.project-search-input-wrap i { left: 0.95rem; color: #8d4966; font-size: 0.9rem; }
+.project-search-input-wrap input { padding-left: 2.6rem; }
+.project-search-input-wrap:focus-within i { color: var(--portfolio-berry); }
+.project-control select { padding-right: 2.2rem; }
+.project-view-control { min-width: 170px; align-items: flex-start; }
+.project-view-toggle { min-height: 48px; align-items: center; gap: 0.2rem; padding: 4px; border-color: #ead9e0; border-radius: 14px; background: rgba(255, 255, 255, 0.72); }
+.project-view-toggle button {
+    min-height: 38px;
+    gap: 0.5rem;
+    padding: 0.55rem 0.82rem;
+    border-radius: 10px;
+    color: #765e69;
+    font-size: 0.76rem;
+    transition: background-color 170ms ease, color 170ms ease, box-shadow 170ms ease, transform 170ms ease;
+}
+.project-view-toggle button:hover:not([aria-pressed="true"]) { background: #fff2f6; color: var(--portfolio-berry); }
+.project-view-toggle button[aria-pressed="true"] { background: var(--portfolio-plum); color: #fff8f7; box-shadow: 0 4px 11px rgba(56, 38, 48, 0.16); }
+.project-view-toggle button[aria-pressed="true"] i { color: #ffb7d0; }
+.project-view-toggle button:focus-visible { outline: 2px solid var(--portfolio-berry); outline-offset: 2px; }
+.project-filter-section { padding-top: 0.9rem; border-top: 1px solid #efe3e7; }
+.project-filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.project-clear-filters {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.32rem 0.58rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #87536a;
+    font-size: 0.69rem;
+    font-weight: 750;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+.project-clear-filters:hover { background: #f8e5ec; color: #75234a; }
+.project-clear-filters span { display: grid; width: 17px; height: 17px; place-items: center; border-radius: 50%; background: #f4d8e2; font-size: 0.9rem; line-height: 1; }
+.project-clear-filters[hidden] { display: none; }
+.project-filter-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+.project-filter-chip {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 0.46rem;
+    padding: 0.42rem 0.62rem 0.42rem 0.76rem;
+    border: 1px solid #e8d9df;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    color: #725c67;
+    font: 650 0.73rem/1.1 var(--portfolio-body);
+    white-space: nowrap;
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.project-filter-chip:hover:not(.is-selected) { transform: translateY(-1px); border-color: #d7a8ba; background: #fff6f8; color: var(--portfolio-berry); }
+.project-filter-chip.is-selected {
+    border-color: var(--portfolio-berry);
+    background: var(--portfolio-berry);
+    color: #fff;
+    box-shadow: 0 5px 13px rgba(168, 50, 99, 0.16);
+}
+.project-filter-count { display: inline-grid; min-width: 21px; height: 21px; place-items: center; padding: 0 0.24rem; border-radius: 999px; background: #f8edf1; color: #80586a; font-size: 0.62rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.project-filter-chip.is-selected .project-filter-count { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.project-filter-chip:focus-visible, .project-clear-filters:focus-visible { outline: 2px solid var(--portfolio-focus); outline-offset: 2px; }
+.projects-results { display: flex; min-height: 1.75rem; align-items: center; gap: 0.5rem; margin: 0 0 0.7rem; color: #78636d; font-size: 0.74rem; font-weight: 700; }
+.projects-results::before { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #bd6487; content: ''; box-shadow: 0 0 0 3px #f7e5ec; }
+.projects-filter-empty { padding: clamp(1.5rem, 5vw, 2.5rem); border-style: solid; box-shadow: var(--portfolio-shadow-soft); }
+.projects-filter-empty button { min-height: 42px; padding: 0.62rem 0.95rem; border-color: #dfc2cd; font-size: 0.76rem; }
+
+@media (max-width: 900px) {
+    .project-browser-controls { grid-template-columns: minmax(0, 1fr) minmax(155px, 0.55fr); }
+    .project-view-control { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+    .project-view-toggle { min-width: 240px; }
+}
+
+@media (max-width: 700px) {
+    .projects-toolbar { gap: 0.8rem; padding: 0.78rem; border-radius: 18px; }
+    .project-browser-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr); gap: 0.65rem; }
+    .project-search-control { grid-column: 1 / -1; }
+    .project-search-input-wrap input, .project-control select { min-height: 45px; }
+    .project-view-control { grid-column: 1 / -1; }
+    .project-view-toggle { min-width: 0; }
+    .project-filter-section { padding-top: 0.75rem; }
+    .project-filter-chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; padding: 0.1rem 0.1rem 0.45rem; scrollbar-width: thin; scroll-snap-type: x proximity; }
+    .project-filter-chip { flex: 0 0 auto; scroll-snap-align: start; }
+    .projects-results { margin-bottom: 0.45rem; }
+}
