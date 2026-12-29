@@ -171,7 +171,7 @@ function tiltLaptop(event: ReactPointerEvent<HTMLDivElement>) {
   if (!bounds.width || !bounds.height) return
   const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width))
   const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
-  laptop.style.setProperty('--laptop-tilt-x', `${((0.5 - y) * 5).toFixed(2)}deg`)
+  laptop.style.setProperty('--laptop-tilt-x', `${((0.5 - y) * 5 + 6).toFixed(2)}deg`)
   laptop.style.setProperty('--laptop-tilt-y', `${((x - 0.5) * 7).toFixed(2)}deg`)
   laptop.style.setProperty('--laptop-light-x', `${(x * 100).toFixed(1)}%`)
   laptop.style.setProperty('--laptop-light-y', `${(y * 100).toFixed(1)}%`)
@@ -231,13 +231,50 @@ function DesktopWallpaper() {
   </div>
 }
 
+function LaptopKeyboard({ onType }: { onType: (value: string) => void }) {
+  const [shift, setShift] = useState(false)
+  const rows = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm']
+  const press = (value: string) => {
+    if (value === 'shift') {
+      setShift(current => !current)
+      return
+    }
+    if (value === 'backspace') {
+      onType('backspace')
+      return
+    }
+    if (value === 'clear') {
+      onType('clear')
+      setShift(false)
+      return
+    }
+    onType(value === 'space' ? ' ' : shift ? value.toUpperCase() : value)
+    if (shift && value !== 'space') setShift(false)
+  }
+  return <div className="keyboard-deck" role="group" aria-label="Clickable laptop keyboard. Keys type into Search files.">
+    {rows.map((row, rowIndex) => <div key={row} className={`keyboard-row ${rowIndex === 3 ? 'keyboard-row-bottom' : ''}`}>
+      {rowIndex === 3 && <button type="button" aria-label="Shift" aria-pressed={shift} onClick={() => press('shift')} className={`keyboard-key keyboard-key-modifier ${shift ? 'keyboard-key-active' : ''}`}>⇧</button>}
+      {Array.from(row).map(key => <button key={key} type="button" onClick={() => press(key)} className="keyboard-key">{shift ? key.toUpperCase() : key}</button>)}
+      {rowIndex === 3 && <button type="button" aria-label="Backspace" title="Backspace" onClick={() => press('backspace')} className="keyboard-key keyboard-key-modifier">⌫</button>}
+    </div>)}
+    <div className="keyboard-row keyboard-row-utility"><button type="button" aria-label="Type a space" onClick={() => press('space')} className="keyboard-key keyboard-key-space">space</button><button type="button" aria-label="Clear project search" onClick={() => press('clear')} className="keyboard-key keyboard-key-clear">clear</button></div>
+  </div>
+}
+
 function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery, tech, setTech, sort, setSort, technologies, clear }: {
   matching: Project[]; active: Project | null; onSelect: (project: Project) => void; onOpen: (project: Project) => void;
   query: string; setQuery: (value: string) => void; tech: string; setTech: (value: string) => void; sort: string; setSort: (value: string) => void; technologies: string[]; clear: () => void
 }) {
   const [windowMode, setWindowMode] = useState<'open' | 'minimized' | 'closed'>('open')
   const [expanded, setExpanded] = useState(false)
+  const searchRef = useRef<HTMLInputElement>(null)
   const activeIndex = active ? projects.indexOf(active) : 0
+  const typeFromLaptop = (key: string) => {
+    if (key === 'backspace') setQuery(query.slice(0, -1))
+    else if (key === 'clear') setQuery('')
+    else setQuery(`${query}${key}`)
+    searchRef.current?.focus()
+  }
   useEffect(() => {
     if (!expanded) return
     const restoreWindow = (event: KeyboardEvent) => {
@@ -266,7 +303,7 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
           <div className="computer-workspace">
             <aside className="finder-sidebar min-w-0 border-b border-line/70 p-3 sm:p-4 lg:border-b-0 lg:border-r" aria-label="Project files">
               <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-display text-lg text-action sm:text-xl">My projects</h2><span className={`${mono} text-[8px] text-muted`}>{matching.length} FILES</span></div>
-              <label className="grid gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Search files<input type="search" className="finder-control" placeholder="Name or technology" value={query} onChange={event => setQuery(event.target.value)} /></label>
+              <label className="grid gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Search files<input ref={searchRef} type="search" className="finder-control" placeholder="Name or technology" value={query} onChange={event => setQuery(event.target.value)} aria-describedby="virtual-keyboard-hint" /></label><span id="virtual-keyboard-hint" className="sr-only">Use your keyboard or the clickable laptop keyboard below to search project files.</span>
               <div className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-1">
                 <label className="grid min-w-0 gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Technology<select className="finder-control" value={tech} onChange={event => setTech(event.target.value)}><option value="">All types</option>{technologies.map(tag => <option key={tag}>{tag}</option>)}</select></label>
                 <label className="grid min-w-0 gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Sort by<select className="finder-control" value={sort} onChange={event => setSort(event.target.value)}>{[['featured', 'Featured'], ['new', 'Newest'], ['old', 'Oldest'], ['az', 'Name A–Z'], ['za', 'Name Z–A']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
@@ -296,7 +333,7 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
         </div>}
       </div>
     </div>
-    <div className="macbook-base" aria-hidden="true"><span /></div>
+    <div className="macbook-base"><LaptopKeyboard onType={typeFromLaptop} /><span className="macbook-trackpad" aria-hidden="true" /></div>
   </div>
 }
 
