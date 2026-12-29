@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { createBrowserRouter, Link, Navigate, NavLink, Outlet, RouterProvider, useLocation } from 'react-router'
 import { bio, certifications, education, email, experience, location, name, projects, social, softSkills, technicalSkills, website } from './portfolio'
 import type { Project, Skill } from './portfolio'
@@ -164,6 +164,29 @@ function ProjectArtwork({ project, index }: { project: Project; index: number })
   </div>
 }
 
+function tiltLaptop(event: ReactPointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const laptop = event.currentTarget
+  const bounds = laptop.getBoundingClientRect()
+  if (!bounds.width || !bounds.height) return
+  const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width))
+  const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
+  laptop.style.setProperty('--laptop-tilt-x', `${((0.5 - y) * 5).toFixed(2)}deg`)
+  laptop.style.setProperty('--laptop-tilt-y', `${((x - 0.5) * 7).toFixed(2)}deg`)
+  laptop.style.setProperty('--laptop-light-x', `${(x * 100).toFixed(1)}%`)
+  laptop.style.setProperty('--laptop-light-y', `${(y * 100).toFixed(1)}%`)
+  laptop.setAttribute('data-tilting', '')
+}
+
+function resetLaptopTilt(event: ReactPointerEvent<HTMLDivElement>) {
+  const laptop = event.currentTarget
+  laptop.style.removeProperty('--laptop-tilt-x')
+  laptop.style.removeProperty('--laptop-tilt-y')
+  laptop.style.removeProperty('--laptop-light-x')
+  laptop.style.removeProperty('--laptop-light-y')
+  laptop.removeAttribute('data-tilting')
+}
+
 function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery, tech, setTech, sort, setSort, technologies, clear }: {
   matching: Project[]; active: Project | null; onSelect: (project: Project) => void; onOpen: (project: Project) => void;
   query: string; setQuery: (value: string) => void; tech: string; setTech: (value: string) => void; sort: string; setSort: (value: string) => void; technologies: string[]; clear: () => void
@@ -179,7 +202,7 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
     window.addEventListener('keydown', restoreWindow)
     return () => window.removeEventListener('keydown', restoreWindow)
   }, [expanded])
-  return <div data-scroll-motion data-window-mode={windowMode} data-expanded={expanded ? 'true' : undefined} className="macbook-shell mx-auto w-full max-w-[1120px] motion-safe:data-[motion-playing]:animate-workspace-enter focus-within:animate-none">
+  return <div onPointerMove={expanded ? undefined : tiltLaptop} onPointerLeave={resetLaptopTilt} onPointerCancel={resetLaptopTilt} data-scroll-motion data-window-mode={windowMode} data-expanded={expanded ? 'true' : undefined} className="macbook-shell mx-auto w-full max-w-[1120px] motion-safe:data-[motion-playing]:animate-workspace-enter focus-within:animate-none">
     <div className="macbook-lid">
       <div className="macbook-screen">
         <div className="computer-menubar flex h-8 items-center justify-between gap-2 px-3 text-[9px] font-bold sm:px-4 sm:text-[10px]">
