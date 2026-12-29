@@ -176,7 +176,7 @@ function ArchiveVolume({ project, index, offset, active, total, onOpen, onPrevie
     zIndex: 20 - distance,
     pointerEvents: distance > 4 ? 'none' : 'auto',
   }
-  return <button type="button" data-project-title={project.title} style={style} tabIndex={distance > 4 ? -1 : 0} onClick={onOpen} onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview(project) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && document.activeElement !== event.currentTarget) onPreview(null) }} onFocus={() => onPreview(project)} onBlur={event => { if (!event.currentTarget.matches(':hover')) onPreview(null) }} aria-haspopup="dialog" aria-pressed={active} aria-label={`Open ${project.title} details, ${index + 1} of ${total}`} className={`archive-volume ${active ? 'archive-volume-active' : ''}`}>
+  return <button type="button" data-project-title={project.title} style={style} tabIndex={distance > 4 ? -1 : 0} onPointerDown={event => { if (event.isPrimary && event.button === 0) onOpen() }} onClick={event => { if (event.detail === 0) onOpen() }} onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview(project) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && document.activeElement !== event.currentTarget) onPreview(null) }} onFocus={() => onPreview(project)} onBlur={event => { if (!event.currentTarget.matches(':hover')) onPreview(null) }} aria-haspopup="dialog" aria-pressed={active} aria-label={`Open ${project.title} details, ${index + 1} of ${total}`} className={`archive-volume ${active ? 'archive-volume-active' : ''}`}>
     <span style={{ '--book-depth': `${depth}px`, '--book-angle': `${angle}deg`, '--book-scale': scale } as CSSProperties} className="archive-volume-model">
       <span aria-hidden="true" className="archive-volume-pages" />
       <span className="archive-volume-spine" aria-hidden="true" />
@@ -399,7 +399,9 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
 
 function ProjectDetail({ project, onClose }: { project: Project; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const openedAt = useRef(0)
   useEffect(() => {
+    openedAt.current = performance.now()
     dialog.current?.showModal()
   }, [])
   const feedback = `mailto:${email}?subject=${encodeURIComponent(`Feedback and suggestions: ${project.title}`)}&body=${encodeURIComponent(`Hi Kendra,\n\nI have feedback or suggestions for "${project.title}":\n\n`)}`
@@ -409,7 +411,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
   ]
   const coverIndex = Math.max(0, projects.findIndex(item => item.title === project.title)) % coverPalette.length
   const [coverLight, coverDark] = coverPalette[coverIndex]
-  return <dialog ref={dialog} onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }} aria-labelledby="project-title" className="archive-detail-dialog fixed inset-0 m-auto max-h-[90dvh] w-[min(58rem,calc(100%-2rem))] overflow-visible rounded-[22px] border border-white/90 bg-transparent p-0 text-ink shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-sm">
+  return <dialog ref={dialog} onClose={onClose} onClick={e => { if (e.target === e.currentTarget && performance.now() - openedAt.current > 500) e.currentTarget.close() }} aria-labelledby="project-title" className="archive-detail-dialog fixed inset-0 m-auto max-h-[90dvh] w-[min(58rem,calc(100%-2rem))] overflow-visible rounded-[22px] border border-white/90 bg-transparent p-0 text-ink shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-sm">
     <div className="archive-open-book">
       <aside className="archive-detail-cover" style={{ '--cover-light': coverLight, '--cover-dark': coverDark } as CSSProperties} aria-label={`${project.title} book cover`}>
         {project.image && <Photo file={project.image} alt="" className="archive-detail-cover-art" />}
