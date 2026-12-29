@@ -22,9 +22,6 @@ const glassPress = 'transition-[transform,background-color,box-shadow] duration-
 const glassButton = `${glass} ${glassPress} rounded-full text-action ring-1 ring-action/20 hover:bg-white/80 hover:ring-action/55`
 const primary = `${glassTint} ${glassPress} inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 text-sm font-extrabold text-action ring-1 ring-action/30 hover:bg-petal/80 hover:ring-action/55`
 const secondary = `${glassButton} inline-flex min-h-12 items-center justify-center gap-3 px-4 text-sm font-bold`
-const field = 'min-h-11 w-full rounded-full border border-control bg-white/55 px-4 text-sm text-ink backdrop-blur-xl placeholder:text-muted'
-const folioNumber = (index: number) => String(index + 1).padStart(2, '0')
-
 const paths: Record<string, ReactNode> = {
   upRight: <path d="M6 18 18 6M8 6h10v10" />,
   right: <path d="M4 12h15m-6-6 6 6-6 6" />,
@@ -142,26 +139,81 @@ function Tags({ tags }: { tags: string[] }) {
   return <ul className="flex flex-wrap gap-1.5" aria-label="Project technologies and focus areas">{tags.map(tag => <li key={tag} className="rounded-full bg-blush px-2.5 py-1 text-xs font-bold text-berry">{tag}</li>)}</ul>
 }
 
-function ProjectEntry({ project, list, onOpen }: { project: Project; list: boolean; onOpen: () => void }) {
-  const index = projects.indexOf(project)
-  const tones = ['bg-petal', 'bg-blush', 'bg-rosewash']
-  return <article className={`group relative transition-colors hover:bg-white/60 ${list ? 'grid grid-cols-[62px_minmax(0,1fr)] items-center gap-3 py-3 sm:grid-cols-[2.2rem_130px_minmax(0,1fr)] sm:gap-4 sm:py-4' : 'flex h-full flex-col border-b border-line pb-4'}`}>
-    {list && <span aria-hidden="true" className={`${mono} hidden text-berry sm:block`}>{folioNumber(index)}</span>}
-    <div className={`grid place-items-center overflow-hidden ${tones[index % tones.length]} ${list ? 'h-[62px] sm:h-[84px] p-1.5' : 'h-40 p-3 sm:h-48'}`}>
-      {project.image
-        ? <Photo file={project.image} alt={`Preview of ${project.title}`} className="h-full min-h-0 w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.04]" />
-        : <span aria-hidden="true" className="text-berry"><Icon id="code" size={list ? 23 : 42} /></span>}
+function ProjectFile({ project, index, active, onSelect }: { project: Project; index: number; active: boolean; onSelect: () => void }) {
+  const fileName = project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+  return <button type="button" onClick={onSelect} aria-pressed={active} title={project.title} className={`group/file grid w-full grid-cols-[35px_minmax(0,1fr)_auto] items-center gap-2 rounded-xl px-2 py-2 text-left transition-[background-color,transform,box-shadow] duration-200 hover:translate-x-0.5 hover:bg-white/75 focus-visible:outline-2 focus-visible:outline-action ${active ? 'bg-white/90 shadow-[inset_0_1px_0_#fff,0_6px_16px_-12px_#5d2855] ring-1 ring-action/15' : ''}`}>
+    <span className={`finder-file-icon grid size-[34px] place-items-center rounded-[9px] ${['bg-petal', 'bg-blush', 'bg-rosewash'][index % 3]} text-action`}><Icon id={project.image ? 'grid' : 'code'} size={17} /></span>
+    <span className="min-w-0"><span className="block truncate text-[11px] font-extrabold text-ink">{project.title}</span><span className="mt-0.5 block truncate text-[9px] font-semibold text-muted">{project.kind || 'Project'}{project.year ? ` · ${project.year}` : ''}</span></span>
+    <span aria-hidden="true" className={`size-1.5 rounded-full transition-opacity ${active ? 'bg-action opacity-100' : 'opacity-0 group-hover/file:opacity-35'}`} />
+  </button>
+}
+
+function ProjectArtwork({ project, index }: { project: Project; index: number }) {
+  const palettes = ['from-[#fad7e6] via-[#fff3f8] to-[#eadcf4]', 'from-[#eadff8] via-[#fff4f8] to-[#f7cfe0]', 'from-[#f8dce7] via-[#fff5ed] to-[#dcece6]']
+  return <div className={`project-preview-art relative grid min-h-[220px] place-items-center overflow-hidden rounded-xl border border-white/80 bg-gradient-to-br ${palettes[index % palettes.length]} p-4 sm:min-h-[300px] sm:p-8`}>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50 [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px]" />
+    {project.image
+      ? <div className="relative z-10 flex h-full min-h-[190px] w-full items-center justify-center rounded-lg border border-white/90 bg-white/55 p-2 shadow-[0_16px_42px_-25px_#4d23457a] sm:min-h-[260px] sm:p-3"><Photo file={project.image} alt={`Project preview: ${project.title}`} className="max-h-[290px] w-full rounded object-contain" /></div>
+      : <div aria-label={`Visual preview for ${project.title}`} className="relative z-10 w-[min(100%,430px)] -rotate-1 rounded-xl border border-white/95 bg-white/80 p-3 shadow-[0_24px_55px_-32px_#4d23459c] backdrop-blur sm:p-5">
+        <div className="flex items-center gap-1.5 border-b border-line/70 pb-3"><span className="size-2 rounded-full bg-[#e9a9b8]" /><span className="size-2 rounded-full bg-[#edcf93]" /><span className="size-2 rounded-full bg-[#a5cdb2]" /><span className="ml-2 h-2 w-20 rounded-full bg-blush" /></div>
+        <div className="grid gap-4 py-4 sm:grid-cols-[1fr_1.1fr] sm:items-center sm:py-6">
+          <div><p className={`${mono} mb-2 text-berry`}>{project.kind || 'Project preview'}</p><p className="font-display text-xl leading-tight text-action sm:text-3xl">{project.title}</p><div className="mt-4 h-2 w-3/4 rounded-full bg-petal" /><div className="mt-2 h-2 w-1/2 rounded-full bg-blush" /><div className="mt-4 flex gap-1.5">{project.tags.slice(0, 3).map(tag => <span key={tag} className="rounded-full bg-blush px-2 py-1 text-[8px] font-bold text-berry">{tag}</span>)}</div></div>
+          <div className="grid grid-cols-2 gap-2"><div className="h-20 rounded-lg bg-gradient-to-br from-petal to-white shadow-inner sm:h-28" /><div className="h-20 rounded-lg bg-gradient-to-br from-[#e8ddf4] to-white shadow-inner sm:h-28" /><div className="col-span-2 h-10 rounded-lg bg-gradient-to-r from-white via-blush to-white" /></div>
+        </div>
+      </div>}
+  </div>
+}
+
+function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery, tech, setTech, sort, setSort, technologies, clear }: {
+  matching: Project[]; active: Project | null; onSelect: (project: Project) => void; onOpen: (project: Project) => void;
+  query: string; setQuery: (value: string) => void; tech: string; setTech: (value: string) => void; sort: string; setSort: (value: string) => void; technologies: string[]; clear: () => void
+}) {
+  const activeIndex = active ? projects.indexOf(active) : 0
+  return <div data-scroll-motion className="macbook-shell mx-auto w-full max-w-[1120px] motion-safe:data-[motion-playing]:animate-workspace-enter focus-within:animate-none">
+    <div className="macbook-lid">
+      <div className="macbook-screen">
+        <div className="computer-menubar flex h-8 items-center justify-between gap-2 px-3 text-[9px] font-bold sm:px-4 sm:text-[10px]">
+          <div className="flex min-w-0 items-center gap-2"><span className="font-display text-sm italic">KA</span><span className="hidden sm:inline">Kendra’s workspace</span><span className="text-action/40">/</span><span className="truncate">Projects</span></div>
+          <div className="flex shrink-0 items-center gap-2"><span className="hidden text-muted sm:inline">{matching.length} items</span><span aria-hidden="true" className="size-1.5 rounded-full bg-[#70ae82]" /><span>Ready</span></div>
+        </div>
+        <div className="computer-window">
+          <div className="computer-windowbar flex h-10 items-center justify-between gap-2 border-b border-line/70 px-3 sm:px-4">
+            <div className="flex items-center gap-1.5" aria-hidden="true"><span className="size-2 rounded-full bg-[#e7a2b3]" /><span className="size-2 rounded-full bg-[#e8ca8d]" /><span className="size-2 rounded-full bg-[#91c5a1]" /></div>
+            <p className="truncate text-[10px] font-extrabold tracking-wide text-action sm:text-xs">PROJECTS — FILE VIEW</p>
+            <span className="w-[42px] text-right text-[9px] font-semibold text-muted">{active ? String(activeIndex + 1).padStart(2, '0') : '00'} / {String(matching.length).padStart(2, '0')}</span>
+          </div>
+          <div className="computer-workspace">
+            <aside className="finder-sidebar min-w-0 border-b border-line/70 p-3 sm:p-4 lg:border-b-0 lg:border-r" aria-label="Project files">
+              <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-display text-lg text-action sm:text-xl">My projects</h2><span className={`${mono} text-[8px] text-muted`}>{matching.length} FILES</span></div>
+              <label className="grid gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Search files<input type="search" className="finder-control" placeholder="Name or technology" value={query} onChange={event => setQuery(event.target.value)} /></label>
+              <div className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-1">
+                <label className="grid min-w-0 gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Technology<select className="finder-control" value={tech} onChange={event => setTech(event.target.value)}><option value="">All types</option>{technologies.map(tag => <option key={tag}>{tag}</option>)}</select></label>
+                <label className="grid min-w-0 gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Sort by<select className="finder-control" value={sort} onChange={event => setSort(event.target.value)}>{[['featured', 'Featured'], ['new', 'Newest'], ['old', 'Oldest'], ['az', 'Name A–Z'], ['za', 'Name Z–A']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+              </div>
+              <div className="mt-4 flex items-center justify-between border-b border-line/70 pb-1.5"><p className={`${mono} text-[8px] text-muted`}>FILES</p>{(query || tech || sort !== 'featured') && <button type="button" onClick={clear} className="text-[9px] font-extrabold text-berry underline underline-offset-2">Reset</button>}</div>
+              <div className="finder-project-list mt-1.5 grid gap-0.5" aria-label="Projects">
+                {matching.map((project, index) => <ProjectFile key={project.title} project={project} index={index} active={active?.title === project.title} onSelect={() => onSelect(project)} />)}
+                {!matching.length && <p className="rounded-xl bg-white/50 p-3 text-xs leading-relaxed text-muted">No files match these filters.</p>}
+              </div>
+            </aside>
+            <div className="quicklook-panel min-w-0 p-3 sm:p-4 lg:p-5" role="region" aria-label="Selected project preview" aria-live="polite">
+              {active ? <div key={active.title} className="project-zoom-enter h-full motion-safe:animate-project-zoom">
+                <div className="mb-3 flex flex-wrap items-start justify-between gap-2 sm:mb-4">
+                  <div className="min-w-0"><p className={`${mono} mb-1 text-[9px] text-berry`}>QUICK LOOK · {active.kind || 'PROJECT'}</p><h2 className="font-display text-xl leading-tight text-action sm:text-2xl">{active.title}</h2><p className="mt-1 text-[10px] font-bold text-muted">{active.year || 'Selected work'} <span aria-hidden="true">·</span> kendra / projects / {active.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}</p></div>
+                  <button type="button" onClick={() => onOpen(active)} className={`${glassButton} inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[10px] font-extrabold sm:px-3`}>Open details <Icon id="upRight" size={14} /></button>
+                </div>
+                <ProjectArtwork project={active} index={activeIndex} />
+                <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-muted sm:mt-4 sm:text-sm">{active.description}</p>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3"><Tags tags={active.tags.slice(0, 5)} />{active.link && <a href={active.link} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-1 text-[10px] font-extrabold text-action underline decoration-petal decoration-2 underline-offset-4">Visit project <Icon id="upRight" size={13} /></a>}</div>
+              </div> : <div className="grid min-h-[310px] place-items-center text-center"><div><span className={`${glassTint} mx-auto mb-3 grid size-12 place-items-center rounded-2xl text-action`}><Icon id="grid" size={22} /></span><h2 className="font-display text-xl text-action">No project selected</h2><p className="mt-1 text-xs text-muted">Clear the filters to browse all files.</p></div></div>}
+            </div>
+          </div>
+          <div className="computer-statusbar flex h-7 items-center justify-between gap-2 border-t border-line/70 px-3 text-[8px] font-semibold text-muted sm:px-4 sm:text-[9px]"><span className="truncate">PORTFOLIO DRIVE <span aria-hidden="true">/</span> SELECT A FILE TO PREVIEW</span><span className="shrink-0">{matching.length} ITEMS</span></div>
+        </div>
+      </div>
     </div>
-    <div className={list ? 'min-w-0' : 'flex flex-1 flex-col pt-3'}>
-      <h3 className={`font-display leading-tight tracking-tight ${list ? 'text-xl sm:text-2xl' : 'text-2xl'}`}>
-        <button type="button" onClick={onOpen} className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 text-left after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-action">
-          {project.title}<span className={`${glassButton} grid size-8 shrink-0 place-items-center group-hover:bg-white/80 group-hover:ring-action/55`}><Icon id="upRight" size={17} /></span>
-        </button>
-      </h3>
-      <p className={`${mono} mb-1 text-berry`}>{project.kind || 'Project'}{project.year ? ` / ${project.year}` : ''}</p>
-      {!list && <><p className="mb-3 line-clamp-2 text-sm leading-relaxed text-muted">{project.description}</p><div className="mt-auto"><Tags tags={project.tags.slice(0, 3)} /></div></>}
-    </div>
-  </article>
+    <div className="macbook-base" aria-hidden="true"><span /></div>
+  </div>
 }
 
 function ProjectDetail({ project, onClose }: { project: Project; onClose: () => void }) {
@@ -194,34 +246,18 @@ function ProjectsPage() {
   const [query, setQuery] = useState('')
   const [tech, setTech] = useState('')
   const [sort, setSort] = useState('featured')
-  const [list, setList] = useState(true)
+  const [activeTitle, setActiveTitle] = useState(projects[0]?.title || '')
   const technologies = [...new Set(projects.flatMap(project => project.tags))].sort((a, b) => a.localeCompare(b))
   const matching = projects.filter(project => (!tech || project.tags.includes(tech)) && [project.title, project.description, ...project.tags].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
   if (sort === 'new') matching.sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
   if (sort === 'old') matching.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity))
   if (sort === 'az') matching.sort((a, b) => a.title.localeCompare(b.title))
   if (sort === 'za') matching.sort((a, b) => b.title.localeCompare(a.title))
+  const active = matching.find(project => project.title === activeTitle) || matching[0] || null
   const clear = () => { setQuery(''); setTech(''); setSort('featured') }
   return <section className={page}>
-      <PageTitle title={<>Project <span className="italic text-berry">archive</span></>} description="Software projects, games, and research." />
-      <div className="grid items-start gap-6 lg:grid-cols-[235px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className={`${glass} grid min-w-0 gap-3 rounded-[2rem] p-5 sm:grid-cols-2 lg:sticky lg:top-6 lg:grid-cols-1 lg:p-5`} aria-label="Project filters">
-            <h2 className="font-display text-2xl text-action sm:col-span-2 lg:col-span-1">Browse the archive</h2>
-            <label className="grid min-w-0 gap-1.5 text-sm font-bold">Search projects<input type="search" className={field} placeholder="Try Laravel or Unity" value={query} onChange={e => setQuery(e.target.value)} /></label>
-            <label className="grid min-w-0 gap-1.5 text-sm font-bold">Technology<select className={field} value={tech} onChange={e => setTech(e.target.value)}><option value="">All technologies</option>{technologies.map(tag => <option key={tag}>{tag}</option>)}</select></label>
-            <label className="grid min-w-0 gap-1.5 text-sm font-bold">Sort<select className={field} value={sort} onChange={e => setSort(e.target.value)}>{[['featured', 'Featured first'], ['new', 'Newest first'], ['old', 'Oldest first'], ['az', 'Title: A to Z'], ['za', 'Title: Z to A']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-            <div role="group" aria-label="Project layout" className="flex gap-1">
-              {['list', 'grid'].map(layout => <button type="button" key={layout} aria-label={layout === 'grid' ? 'Tile view' : 'List view'} aria-pressed={list === (layout === 'list')} onClick={() => setList(layout === 'list')} className={`${glassButton} grid size-11 cursor-pointer place-items-center aria-pressed:bg-petal/70 aria-pressed:ring-action/70`}><Icon id={layout} /></button>)}
-            </div>
-          {(query || tech || sort !== 'featured') && <button type="button" onClick={clear} className={`${secondary} cursor-pointer justify-self-start`}>Clear filters</button>}
-        </aside>
-        <div data-scroll-motion="projects" className="min-w-0 motion-safe:data-[motion-playing]:animate-project-rise focus-within:animate-none">
-          <p role="status" className={`${mono} mb-3 text-muted`}>{matching.length} of {projects.length} projects</p>
-        {matching.length ? <div className={list ? 'divide-y divide-line border-t border-line' : 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'}>
-          {matching.map(project => <ProjectEntry key={project.title} project={project} list={list} onOpen={() => setSelected(project)} />)}
-        </div> : <p className="rounded-2xl border border-dashed border-line p-6 text-sm text-muted">No projects match. Try a different search or technology.</p>}
-        </div>
-      </div>
+      <PageTitle title={<>Project <span className="italic text-berry">workspace</span></>} description="Pick a project file to open its preview." />
+      <ProjectWorkspace matching={matching} active={active} onSelect={project => setActiveTitle(project.title)} onOpen={project => setSelected(project)} query={query} setQuery={setQuery} tech={tech} setTech={setTech} sort={sort} setSort={setSort} technologies={technologies} clear={clear} />
     {selected && <ProjectDetail key={selected.title} project={selected} onClose={() => setSelected(null)} />}
   </section>
 }
