@@ -77,6 +77,7 @@ function PortraitStage() {
       frame = undefined
       stage.style.removeProperty('--tilt-x')
       stage.style.removeProperty('--tilt-y')
+      stage.style.removeProperty('--tilt-z')
       stage.removeAttribute('data-tilting')
     }
     const move = (event: PointerEvent) => {
@@ -88,8 +89,9 @@ function PortraitStage() {
         if (!width || !height) return
         const x = Math.max(0, Math.min(1, (event.clientX - left) / width))
         const y = Math.max(0, Math.min(1, (event.clientY - top) / height))
-        stage.style.setProperty('--tilt-x', `${(0.5 - y) * 12}deg`)
-        stage.style.setProperty('--tilt-y', `${(x - 0.5) * 14}deg`)
+        stage.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`)
+        stage.style.setProperty('--tilt-y', `${(x - 0.5) * 12}deg`)
+        stage.style.setProperty('--tilt-z', `${(x - 0.5) * 5}deg`)
         stage.style.setProperty('--light-x', `${x * 100}%`)
         stage.style.setProperty('--light-y', `${y * 100}%`)
         stage.setAttribute('data-tilting', '')
@@ -108,21 +110,32 @@ function PortraitStage() {
     }
   }, [])
 
-  return <div ref={stageRef} className="group relative min-h-[315px] perspective-[1100px] sm:min-h-[390px] lg:min-h-[clamp(390px,61dvh,520px)]">
-    <figure className="pointer-events-none absolute inset-0 transform-3d motion-safe:[transform:rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out">
-      <div aria-hidden="true" className="absolute inset-0 rounded-t-[32%] rounded-b-[4px] border border-white bg-blush shadow-[0_18px_50px_-32px_#5d285575] motion-safe:[transform:translateZ(-18px)]" />
-      <div className="absolute inset-0 isolate overflow-hidden rounded-t-[32%] rounded-b-[4px] border border-white bg-petal">
-        <CoverArtwork />
-        <div className="absolute inset-x-[9%] inset-y-0 flex items-end justify-center mix-blend-multiply motion-safe:animate-cover-portrait">
-          <Photo file="kendra-profile.jpg" alt={`Portrait of ${name}`} eager className="h-[92%] w-full object-contain object-bottom" />
-        </div>
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_var(--light-x,50%)_var(--light-y,50%),#ffffff48,transparent_58%)] opacity-0 transition-opacity duration-300 motion-safe:group-data-[tilting]:opacity-100" />
+  return <div ref={stageRef} className="group relative mx-auto min-h-[480px] w-full perspective-[1100px] sm:min-h-[560px] lg:min-h-[clamp(500px,61dvh,590px)]">
+    <figure className="pointer-events-none absolute inset-0 transform-3d motion-safe:[transform:rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))_rotateZ(var(--tilt-z,0deg))] motion-safe:[transform-origin:50%_2%] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out">
+      <svg aria-hidden="true" viewBox="0 0 120 116" className="absolute left-1/2 top-0 z-0 h-[112px] w-[124px] -translate-x-1/2 overflow-visible drop-shadow-[0_5px_8px_#5d28552e]">
+        <path d="M14 -8C14 35 42 47 56 112M106 -8C106 35 78 47 64 112" fill="none" stroke="#b67a98" strokeLinecap="round" strokeWidth="8" />
+        <path d="M14 -8C14 35 42 47 56 112M106 -8C106 35 78 47 64 112" fill="none" stroke="#fcecf3" strokeLinecap="round" strokeWidth="3" />
+      </svg>
+      <div aria-hidden="true" className="absolute left-1/2 top-[53px] z-20 h-6 w-10 -translate-x-1/2 rounded-md border border-white/90 bg-[linear-gradient(150deg,#ffffff,#c7b9c5_58%,#8f7d91)] shadow-[0_4px_8px_#4a324338,inset_0_1px_2px_#fff] motion-safe:[transform:translateZ(18px)]">
+        <span className="absolute left-1/2 top-1/2 h-2 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#927e90]/65 bg-[#f7eef3] shadow-inner" />
       </div>
-      <div aria-hidden="true" className="absolute inset-x-[7%] inset-y-3 rounded-t-[32%] border border-white/85 motion-safe:[transform:translateZ(12px)]" />
-      <figcaption className={`${glass} absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-md px-3 py-2.5 text-action sm:inset-x-4 sm:bottom-4 sm:px-4 motion-safe:[transform:translateZ(28px)]`}>
-        <span className="text-sm font-extrabold">Computer Science Student</span>
-        <span className="text-sm font-semibold">University of St. La Salle · 2027</span>
-      </figcaption>
+      <div className="absolute inset-x-0 bottom-0 top-[66px] mx-auto w-[min(78vw,390px)] isolate overflow-hidden rounded-[25px] border border-white/90 bg-white/50 shadow-[0_30px_65px_-32px_#5d285575,0_10px_25px_-18px_#5d285560,inset_0_1px_0_#fff] backdrop-blur-xl sm:rounded-[30px] motion-safe:[transform:translateZ(10px)]">
+        <CoverArtwork />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(145deg,#fff9fc61,transparent_43%,#fff6fb38)]" />
+        <div className="absolute inset-x-0 top-0 z-10 flex h-12 items-center justify-between border-b border-white/65 bg-white/40 px-4 backdrop-blur-xl">
+          <span className="font-display text-xl italic font-bold tracking-[-.12em] text-action">KA.</span>
+          <span className={`${mono} rounded-full border border-white/75 bg-white/45 px-2.5 py-1 text-[9px] text-action`}>Campus ID</span>
+        </div>
+        <div className="absolute inset-x-2 bottom-[122px] top-10 flex items-end justify-center overflow-hidden sm:inset-x-4 sm:bottom-[130px]">
+          <Photo file="kendra-profile.jpg" alt={`Portrait of ${name}`} eager className="h-full w-full object-contain object-bottom mix-blend-multiply motion-safe:animate-cover-portrait" />
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_var(--light-x,50%)_var(--light-y,50%),#ffffff62,transparent_54%)] opacity-0 transition-opacity duration-300 motion-safe:group-data-[tilting]:opacity-100" />
+        <figcaption className={`${glass} absolute inset-x-2 bottom-2 z-10 rounded-2xl px-4 py-3 text-action sm:inset-x-3 sm:bottom-3 sm:px-5 sm:py-4 motion-safe:[transform:translateZ(20px)]`}>
+          <span className={`${mono} text-[9px] text-berry`}>Computer Science Student</span>
+          <span className="mt-1 block font-display text-lg font-semibold leading-tight sm:text-xl">{name}</span>
+          <span className="mt-1 block text-xs font-semibold text-muted sm:text-sm">University of St. La Salle · 2027</span>
+        </figcaption>
+      </div>
     </figure>
   </div>
 }
