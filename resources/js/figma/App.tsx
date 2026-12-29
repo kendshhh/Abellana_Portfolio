@@ -78,6 +78,7 @@ function PortraitStage() {
       stage.style.removeProperty('--tilt-x')
       stage.style.removeProperty('--tilt-y')
       stage.style.removeProperty('--tilt-z')
+      stage.style.removeProperty('--badge-tilt')
       stage.removeAttribute('data-tilting')
     }
     const move = (event: PointerEvent) => {
@@ -91,7 +92,7 @@ function PortraitStage() {
         const y = Math.max(0, Math.min(1, (event.clientY - top) / height))
         stage.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`)
         stage.style.setProperty('--tilt-y', `${(x - 0.5) * 12}deg`)
-        stage.style.setProperty('--tilt-z', `${(x - 0.5) * 5}deg`)
+        stage.style.setProperty('--badge-tilt', `${(x - 0.5) * 14}deg`)
         stage.style.setProperty('--light-x', `${x * 100}%`)
         stage.style.setProperty('--light-y', `${y * 100}%`)
         stage.setAttribute('data-tilting', '')
@@ -111,7 +112,8 @@ function PortraitStage() {
   }, [])
 
   return <div ref={stageRef} className="group relative mx-auto min-h-[480px] w-full perspective-[1100px] sm:min-h-[560px] lg:min-h-[clamp(500px,61dvh,590px)]">
-    <figure className="pointer-events-none absolute inset-0 transform-3d motion-safe:[transform:rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))_rotateZ(var(--tilt-z,0deg))] motion-safe:[transform-origin:50%_2%] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out">
+    <figure className="pointer-events-none absolute inset-0 transform-3d motion-safe:[transform:rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] motion-safe:[transform-origin:50%_2%] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out">
+      <div className="id-badge-swing">
       <svg aria-hidden="true" viewBox="0 0 120 116" className="absolute left-1/2 top-0 z-0 h-[112px] w-[124px] -translate-x-1/2 overflow-visible drop-shadow-[0_5px_8px_#5d28552e]">
         <path d="M14 -8C14 35 42 47 56 112M106 -8C106 35 78 47 64 112" fill="none" stroke="#b67a98" strokeLinecap="round" strokeWidth="8" />
         <path d="M14 -8C14 35 42 47 56 112M106 -8C106 35 78 47 64 112" fill="none" stroke="#fcecf3" strokeLinecap="round" strokeWidth="3" />
@@ -136,6 +138,7 @@ function PortraitStage() {
           <span className="mt-1 block text-xs font-semibold text-muted sm:text-sm">University of St. La Salle · 2027</span>
         </figcaption>
       </div>
+      </div>
     </figure>
   </div>
 }
@@ -152,7 +155,7 @@ function Tags({ tags }: { tags: string[] }) {
   return <ul className="flex flex-wrap gap-1.5" aria-label="Project technologies and focus areas">{tags.map(tag => <li key={tag} className="rounded-full bg-blush px-2.5 py-1 text-xs font-bold text-berry">{tag}</li>)}</ul>
 }
 
-function ArchiveVolume({ project, index, offset, active, layout, total, onSelect }: { project: Project; index: number; offset: number; active: boolean; layout: 'wave' | 'shelf'; total: number; onSelect: () => void }) {
+function ArchiveVolume({ project, index, offset, active, total, onSelect, onOpen, onPreview }: { project: Project; index: number; offset: number; active: boolean; total: number; onSelect: () => void; onOpen: () => void; onPreview: (project: Project | null) => void }) {
   const palettes = [
     ['#e7b5ca', '#783b61'], ['#d8c8ef', '#55436f'], ['#f0d0ac', '#8a4d66'],
     ['#bfd9d0', '#4e625e'], ['#e3a9a8', '#71414b'], ['#c4cde6', '#4e5677'],
@@ -160,16 +163,18 @@ function ArchiveVolume({ project, index, offset, active, layout, total, onSelect
   const distance = Math.abs(offset)
   const visibleOffset = Math.max(-4, Math.min(4, offset))
   const [coverLight, coverDark] = palettes[index % palettes.length]
-  const angle = layout === 'wave' ? visibleOffset * -16 : visibleOffset * -7
-  const depth = active ? 78 : -distance * (layout === 'wave' ? 44 : 16)
+  const angle = visibleOffset * -2
+  const depth = active ? 78 : -distance * 16
   const scale = active ? 1.08 : Math.max(.62, .91 - distance * .065)
+  const x = -27 + visibleOffset * 18
+  const y = -10 + visibleOffset * 11
   const style: CSSProperties = {
-    transform: `translate3d(calc(-50% + ${visibleOffset * 12}vw), calc(-50% + ${layout === 'wave' ? visibleOffset * 12 : 0}px), ${depth}px) rotateY(${angle}deg) rotateZ(${layout === 'wave' ? visibleOffset * 1.5 : 0}deg) scale(${scale})`,
+    transform: `translate3d(calc(-50% + ${x}vw), calc(-50% + ${y}vh), ${depth}px) rotateY(${angle}deg) rotateZ(11deg) scale(${scale})`,
     opacity: distance > 4 ? 0 : 1,
     zIndex: 20 - distance,
     pointerEvents: distance > 4 ? 'none' : 'auto',
   }
-  return <button type="button" style={style} tabIndex={distance > 4 ? -1 : 0} onClick={onSelect} aria-pressed={active} aria-label={`${active ? 'Selected' : 'Select'} ${project.title}, ${index + 1} of ${total}`} className={`archive-volume ${active ? 'archive-volume-active' : ''}`}>
+  return <button type="button" style={style} tabIndex={distance > 4 ? -1 : 0} onClick={active ? onOpen : onSelect} onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview(project) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && document.activeElement !== event.currentTarget) onPreview(null) }} onFocus={() => onPreview(project)} onBlur={event => { if (!event.currentTarget.matches(':hover')) onPreview(null) }} aria-pressed={active} aria-label={`${active ? 'Open selected' : 'Select'} ${project.title}, ${index + 1} of ${total}`} className={`archive-volume ${active ? 'archive-volume-active' : ''}`}>
     <span className="archive-volume-model">
       <span aria-hidden="true" className="archive-volume-pages" />
       <span className="archive-volume-spine" aria-hidden="true" />
@@ -190,20 +195,25 @@ function ProjectArchive({ matching, active, onSelect, onOpen, query, setQuery, t
   query: string; setQuery: (value: string) => void; tech: string; setTech: (value: string) => void; sort: string; setSort: (value: string) => void; technologies: string[]; clear: () => void;
   searchRef: { current: HTMLInputElement | null }
 }) {
-  const [layout, setLayout] = useState<'wave' | 'shelf'>('wave')
   const [indexOpen, setIndexOpen] = useState(false)
+  const [hoveredTitle, setHoveredTitle] = useState('')
   const wheelTimer = useRef<number | null>(null)
   const activeIndex = active ? matching.findIndex(project => project.title === active.title) : -1
   const currentIndex = Math.max(activeIndex, 0)
+  const preview = matching.find(project => project.title === hoveredTitle) || active
+  const previewIndex = preview ? matching.findIndex(project => project.title === preview.title) : -1
+  const offsetFor = (index: number) => {
+    const rawOffset = index - currentIndex
+    return rawOffset > matching.length / 2 ? rawOffset - matching.length : rawOffset < -matching.length / 2 ? rawOffset + matching.length : rawOffset
+  }
+  const previewOffset = previewIndex >= 0 ? offsetFor(previewIndex) : 0
+  const previewLabelStyle: CSSProperties = {
+    left: `clamp(12px, ${34 + previewOffset * 18}vw, calc(100% - min(230px, 32vw) - 12px))`,
+    top: `clamp(12px, ${12 + previewOffset * 10}vh, calc(100% - 54px))`,
+  }
   const move = (direction: number) => {
     if (!matching.length) return
     onSelect(matching[(currentIndex + direction + matching.length) % matching.length])
-  }
-  const randomize = () => {
-    if (matching.length < 2) return
-    let next = Math.floor(Math.random() * matching.length)
-    if (next === currentIndex) next = (next + 1) % matching.length
-    onSelect(matching[next])
   }
   const handleWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY
@@ -213,16 +223,11 @@ function ProjectArchive({ matching, active, onSelect, onOpen, query, setQuery, t
     wheelTimer.current = window.setTimeout(() => { wheelTimer.current = null }, 420)
   }
   useEffect(() => () => { if (wheelTimer.current !== null) window.clearTimeout(wheelTimer.current) }, [])
-  return <section className="project-archive" data-layout={layout} aria-label="Interactive project archive">
+  return <section className="project-archive" aria-label="Interactive project archive">
     <header className="archive-header">
       <div className="archive-heading-wrap"><p className="archive-eyebrow">KA <span aria-hidden="true">/</span> PROJECT ARCHIVE</p><h2 className="archive-heading">Collected work</h2></div>
       <div className="archive-header-actions">
-        <button type="button" aria-pressed={indexOpen} onClick={() => setIndexOpen(value => !value)} className="archive-tool-button">Index</button>
-        <button type="button" onClick={randomize} className="archive-tool-button">Shuffle <span aria-hidden="true">↗</span></button>
-        <div className="archive-layout-switch" role="group" aria-label="Book arrangement">
-          <button type="button" aria-pressed={layout === 'wave'} onClick={() => setLayout('wave')}>Wave</button>
-          <button type="button" aria-pressed={layout === 'shelf'} onClick={() => setLayout('shelf')}>Shelf</button>
-        </div>
+        <button type="button" aria-pressed={indexOpen} onClick={() => setIndexOpen(value => !value)} className="archive-tool-button">Browse all <span aria-hidden="true">↗</span></button>
       </div>
     </header>
     <div className="archive-filterbar">
@@ -232,28 +237,21 @@ function ProjectArchive({ matching, active, onSelect, onOpen, query, setQuery, t
       {(query || tech || sort !== 'featured') && <button type="button" onClick={clear} className="archive-reset">Reset</button>}
       <span id="archive-keyboard-hint" className="sr-only">Use your keyboard or the clickable laptop keys below to search the archive.</span>
     </div>
-    <div className="archive-stage" data-layout={layout} tabIndex={0} aria-label="Project books. Use the left and right arrow keys or scroll to browse." onKeyDown={event => { if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } else if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } }} onWheel={handleWheel}>
+    <div className="archive-stage" tabIndex={0} aria-label="Project books. Use the left and right arrow keys or scroll to browse." onKeyDown={event => { if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } else if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } }} onWheel={handleWheel}>
       <span aria-hidden="true" className="archive-stage-halo" />
       <span aria-hidden="true" className="archive-stage-shelf" />
-      {matching.map((project, index) => {
-        const rawOffset = index - currentIndex
-        const offset = rawOffset > matching.length / 2 ? rawOffset - matching.length : rawOffset < -matching.length / 2 ? rawOffset + matching.length : rawOffset
-        return <ArchiveVolume key={project.title} project={project} index={index} total={matching.length} offset={offset} active={active?.title === project.title} layout={layout} onSelect={() => onSelect(project)} />
-      })}
+      {matching.map((project, index) => <ArchiveVolume key={project.title} project={project} index={index} total={matching.length} offset={offsetFor(index)} active={active?.title === project.title} onSelect={() => onSelect(project)} onOpen={() => onOpen(project)} onPreview={project => setHoveredTitle(project?.title || '')} />)}
       {matching.length > 1 && <>
         <button type="button" aria-label="Previous project" onClick={() => move(-1)} className="archive-arrow archive-arrow-previous"><Icon id="right" size={17} /></button>
         <button type="button" aria-label="Next project" onClick={() => move(1)} className="archive-arrow archive-arrow-next"><Icon id="right" size={17} /></button>
       </>}
       {!matching.length && <div className="archive-empty"><span className="archive-eyebrow">NO MATCHES</span><p>Try another title or focus area.</p></div>}
+      {preview && <div key={preview.title} style={previewLabelStyle} aria-live="polite" aria-atomic="true" className="archive-hover-label"><span className="archive-hover-title">{preview.title}</span><span className="archive-hover-meta">{preview.kind || 'PROJECT'}{preview.year ? ` · ${preview.year}` : ''}</span></div>}
       {indexOpen && <div className="archive-index-panel" role="dialog" aria-label="Project index">
         <div className="archive-index-heading"><div><p className="archive-eyebrow">ARCHIVE INDEX</p><span>{matching.length} titles</span></div><button type="button" aria-label="Close project index" onClick={() => setIndexOpen(false)} className="archive-index-close"><Icon id="close" size={16} /></button></div>
         <div className="archive-index-list">{matching.map((project, index) => <button type="button" key={project.title} onClick={() => { onSelect(project); setIndexOpen(false) }} className={`archive-index-item ${active?.title === project.title ? 'archive-index-item-active' : ''}`}><span>{String(index + 1).padStart(2, '0')}</span><strong>{project.title}</strong><span>{project.year || '—'}</span></button>)}</div>
       </div>}
     </div>
-    {active ? <footer className="archive-inspector" aria-live="polite">
-      <div className="archive-inspector-copy"><p className="archive-current-meta">{String(currentIndex + 1).padStart(2, '0')} <span aria-hidden="true">/</span> {String(matching.length).padStart(2, '0')} <span aria-hidden="true">·</span> {active.kind || 'PROJECT'} {active.year ? `· ${active.year}` : ''}</p><h3>{active.title}</h3><p className="archive-description">{active.description}</p></div>
-      <div className="archive-inspector-actions"><div className="archive-tags"><Tags tags={active.tags.slice(0, 3)} /></div><button type="button" onClick={() => onOpen(active)} className="archive-open-button">Open project <Icon id="upRight" size={13} /></button>{active.link && <a href={active.link} target="_blank" rel="noreferrer" aria-label={`Visit ${active.title}`} className="archive-external-link"><Icon id="upRight" size={14} /></a>}</div>
-    </footer> : <footer className="archive-inspector archive-empty-inspector"><p>Choose a book or clear your filters to browse the archive.</p></footer>}
   </section>
 }
 
@@ -370,18 +368,18 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
     <div className="macbook-lid">
       <div onPointerMove={moveScreenContents} onPointerLeave={resetScreenContents} onPointerCancel={resetScreenContents} className="macbook-screen">
         <div className="computer-menubar flex h-8 items-center justify-between gap-2 px-3 text-[9px] font-bold sm:px-4 sm:text-[10px]">
-          <div className="flex min-w-0 items-center gap-2"><span className="font-display text-sm italic">KA</span><span className="hidden sm:inline">Kendra’s workspace</span><span className="text-action/40">/</span><span className="truncate">Project archive</span></div>
+          <div className="flex min-w-0 items-center gap-2"><span className="font-display text-sm italic">KA</span><span className="hidden sm:inline">Kendra’s workspace</span><span className="text-action/40">/</span><span className="truncate">Project library</span></div>
           <div className="flex shrink-0 items-center gap-2"><span className="hidden text-muted sm:inline">{matching.length} items</span><span aria-hidden="true" className="size-1.5 rounded-full bg-[#70ae82]" /><span>Ready</span></div>
         </div>
         {windowMode === 'open' ? <div data-scroll-motion className="computer-window motion-safe:data-[motion-playing]:animate-project-rise focus-within:animate-none">
-          <div className="computer-windowbar flex h-10 items-center justify-between gap-2 border-b border-line/70 px-3 sm:px-4">
-            <div role="group" aria-label="Project window controls" className="flex items-center gap-1.5">
+          <div className="computer-windowbar flex h-7 items-center justify-between gap-2 border-b border-line/70 px-3 sm:px-4">
+            <div role="group" aria-label="Project window controls" className="flex items-center gap-0.5">
               <button type="button" aria-label="Close project window" title="Close window" onClick={() => { setExpanded(false); setWindowMode('closed') }} className="window-control window-control-close"><span /></button>
               <button type="button" aria-label="Minimize project window" title="Minimize to dock" onClick={() => { setExpanded(false); setWindowMode('minimized') }} className="window-control window-control-minimize"><span /></button>
               <button type="button" aria-label={expanded ? 'Restore project window' : 'Expand project window'} aria-pressed={expanded} title={expanded ? 'Restore window (Esc)' : 'Expand window'} onClick={() => setExpanded(value => !value)} className="window-control window-control-expand"><span /></button>
             </div>
-            <p className="truncate text-[10px] font-extrabold tracking-wide text-action sm:text-xs">KA — PROJECT ARCHIVE</p>
-            <span className="w-[42px] text-right text-[9px] font-semibold text-muted">{active ? String(activeIndex + 1).padStart(2, '0') : '00'} / {String(matching.length).padStart(2, '0')}</span>
+            <p className="truncate text-[9px] font-extrabold tracking-wide text-action sm:text-[10px]">KA — PROJECT LIBRARY</p>
+            <span className="w-9 text-right text-[8px] font-semibold text-muted">{active ? String(activeIndex + 1).padStart(2, '0') : '00'} / {String(matching.length).padStart(2, '0')}</span>
           </div>
           <div className="computer-workspace archive-workspace">
             <ProjectArchive matching={matching} active={active} onSelect={onSelect} onOpen={onOpen} query={query} setQuery={setQuery} tech={tech} setTech={setTech} sort={sort} setSort={setSort} technologies={technologies} clear={clear} searchRef={searchRef} />
@@ -560,7 +558,7 @@ function HomePage() {
         </div>
         <PortraitStage />
       </div>
-      <div className="mt-8 grid gap-3 border-t border-control/55 pt-5 sm:mt-10 sm:grid-cols-[minmax(9rem,1fr)_minmax(0,2fr)] sm:gap-8 sm:pt-6">
+      <div data-scroll-motion className="mt-8 grid gap-3 border-t border-control/55 pt-5 motion-safe:data-[motion-playing]:animate-scroll-rise sm:mt-10 sm:grid-cols-[minmax(9rem,1fr)_minmax(0,2fr)] sm:gap-8 sm:pt-6">
         <div>
           <h2 className="font-display text-3xl text-action">About me</h2>
           <p className="mt-1 text-sm font-semibold text-muted">Expected graduation: 2027</p>
