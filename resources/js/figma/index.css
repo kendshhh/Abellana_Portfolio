@@ -70,10 +70,6 @@
 
 @layer components {
   .macbook-shell {
-    --laptop-tilt-x: 6deg;
-    --laptop-tilt-y: 0deg;
-    --laptop-light-x: 50%;
-    --laptop-light-y: 50%;
     perspective: 1700px;
     transform-style: preserve-3d;
   }
@@ -85,7 +81,6 @@
     border-radius: 22px 22px 10px 10px;
     background: linear-gradient(145deg, #392d3b 0%, #211d27 55%, #413240 100%);
     box-shadow: 0 42px 80px -45px #39203f9e, 0 18px 38px -26px #5d285580, inset 0 1px 0 #ffffff70;
-    transform: rotateX(var(--laptop-tilt-x)) rotateY(var(--laptop-tilt-y));
     transform-style: preserve-3d;
     transform-origin: center bottom;
   }
@@ -103,23 +98,8 @@
     transform: translateX(-50%);
   }
 
-  .macbook-lid::after {
-    position: absolute;
-    z-index: 5;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(ellipse at var(--laptop-light-x) var(--laptop-light-y), #fff9 0, #fff2 20%, transparent 57%);
-    content: "";
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 220ms ease;
-  }
-
-  .macbook-shell[data-tilting] .macbook-lid::after {
-    opacity: .62;
-  }
-
   .macbook-screen {
+    position: relative;
     display: flex;
     min-height: 600px;
     flex-direction: column;
@@ -740,47 +720,12 @@
     transform: translateY(-2px);
   }
 
-  .macbook-shell[data-expanded="true"] {
-    position: fixed;
-    z-index: 40;
-    inset: 0;
-    display: grid;
-    width: 100vw;
-    max-width: none;
-    height: 100dvh;
-    margin: 0;
-    padding: clamp(12px, 3vh, 34px) 3vw;
-    place-items: center;
-    overflow: auto;
-    background: #321d2bc9;
-    backdrop-filter: blur(12px);
-    animation: none !important;
-    transform: none !important;
-  }
-
-  .macbook-shell[data-expanded="true"] .macbook-lid {
-    width: min(1500px, 94vw);
-    height: min(900px, 94dvh);
-    padding: 14px 14px 10px;
-    transform: none;
-  }
-
-  .macbook-shell[data-expanded="true"] .macbook-lid::after {
-    opacity: 0;
-  }
-
-  .macbook-shell[data-expanded="true"] .macbook-screen {
-    height: 100%;
-    min-height: 0;
-  }
-
   .macbook-shell[data-expanded="true"] .computer-window {
-    min-height: 0;
-    margin: 0 9px 9px;
-  }
-
-  .macbook-shell[data-expanded="true"] .macbook-base {
-    display: none;
+    position: absolute;
+    z-index: 10;
+    inset: 32px 0 0;
+    margin: 0;
+    border-radius: 0 0 8px 8px;
   }
 
   .project-preview-art {
@@ -943,20 +888,6 @@
   .keyboard-key { height: 11px; border-radius: 2px; font-size: 5px; }
   .macbook-trackpad { height: 11px; }
 
-  .macbook-shell:not([data-expanded="true"]) .macbook-lid {
-    transform: rotateX(var(--laptop-tilt-x)) rotateY(var(--laptop-tilt-y));
-  }
-
-  .macbook-shell[data-expanded="true"] {
-    padding: 12px 5px;
-  }
-
-  .macbook-shell[data-expanded="true"] .macbook-lid {
-    width: 100%;
-    height: calc(100dvh - 24px);
-    padding: 10px 6px 6px;
-  }
-
   .macbook-shell[data-expanded="true"] .computer-workspace {
     grid-template-rows: auto 1fr;
   }
@@ -1054,35 +985,8 @@
     display: none;
   }
 
-  .macbook-shell[data-expanded="true"] {
-    padding: 12px 5px;
-  }
-
-  .macbook-shell[data-expanded="true"] .macbook-lid {
-    width: 100%;
-    height: calc(100dvh - 24px);
-    padding: 19px 7px 7px;
-    border-radius: 35px;
-  }
-
   .macbook-shell[data-expanded="true"] .computer-workspace {
     grid-template-rows: auto minmax(350px, 1fr);
-  }
-}
-
-@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
-  .macbook-lid {
-    transition: transform 300ms cubic-bezier(.2,.75,.25,1), box-shadow 300ms ease;
-  }
-
-  .macbook-shell[data-tilting] .macbook-lid {
-    box-shadow: 0 52px 90px -46px #39203fb8, 0 22px 42px -24px #5d28559c, inset 0 1px 0 #ffffff85;
-  }
-}
-
-@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
-  .macbook-lid {
-    animation: laptop-open 900ms cubic-bezier(.2,.8,.2,1) both;
   }
 }
 
@@ -1152,11 +1056,6 @@
   30% { transform: rotate(-12deg) scale(1.14); }
   62% { transform: rotate(12deg) scale(1.14); }
   100% { transform: rotate(0) scale(1); }
-}
-
-@keyframes laptop-open {
-  from { rotate: x 16deg; }
-  to { rotate: x 0deg; }
 }
 
 @keyframes keyboard-rgb-flow {

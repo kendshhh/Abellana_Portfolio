@@ -175,35 +175,25 @@ function ProjectArtwork({ project, index }: { project: Project; index: number })
   </div>
 }
 
-function tiltLaptop(event: ReactPointerEvent<HTMLDivElement>) {
+function moveScreenContents(event: ReactPointerEvent<HTMLDivElement>) {
   if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const laptop = event.currentTarget
-  const bounds = laptop.getBoundingClientRect()
+  const screen = event.currentTarget
+  const bounds = screen.getBoundingClientRect()
   if (!bounds.width || !bounds.height) return
   const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width))
   const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
-  laptop.style.setProperty('--laptop-tilt-x', `${((0.5 - y) * 5 + 6).toFixed(2)}deg`)
-  laptop.style.setProperty('--laptop-tilt-y', `${((x - 0.5) * 7).toFixed(2)}deg`)
-  laptop.style.setProperty('--laptop-light-x', `${(x * 100).toFixed(1)}%`)
-  laptop.style.setProperty('--laptop-light-y', `${(y * 100).toFixed(1)}%`)
-  laptop.style.setProperty('--wallpaper-near-x', `${((x - 0.5) * 28).toFixed(1)}px`)
-  laptop.style.setProperty('--wallpaper-near-y', `${((y - 0.5) * 20).toFixed(1)}px`)
-  laptop.style.setProperty('--wallpaper-far-x', `${((0.5 - x) * 16).toFixed(1)}px`)
-  laptop.style.setProperty('--wallpaper-far-y', `${((0.5 - y) * 12).toFixed(1)}px`)
-  laptop.setAttribute('data-tilting', '')
+  screen.style.setProperty('--wallpaper-near-x', `${((x - 0.5) * 28).toFixed(1)}px`)
+  screen.style.setProperty('--wallpaper-near-y', `${((y - 0.5) * 20).toFixed(1)}px`)
+  screen.style.setProperty('--wallpaper-far-x', `${((0.5 - x) * 16).toFixed(1)}px`)
+  screen.style.setProperty('--wallpaper-far-y', `${((0.5 - y) * 12).toFixed(1)}px`)
 }
 
-function resetLaptopTilt(event: ReactPointerEvent<HTMLDivElement>) {
-  const laptop = event.currentTarget
-  laptop.style.removeProperty('--laptop-tilt-x')
-  laptop.style.removeProperty('--laptop-tilt-y')
-  laptop.style.removeProperty('--laptop-light-x')
-  laptop.style.removeProperty('--laptop-light-y')
-  laptop.style.removeProperty('--wallpaper-near-x')
-  laptop.style.removeProperty('--wallpaper-near-y')
-  laptop.style.removeProperty('--wallpaper-far-x')
-  laptop.style.removeProperty('--wallpaper-far-y')
-  laptop.removeAttribute('data-tilting')
+function resetScreenContents(event: ReactPointerEvent<HTMLDivElement>) {
+  const screen = event.currentTarget
+  screen.style.removeProperty('--wallpaper-near-x')
+  screen.style.removeProperty('--wallpaper-near-y')
+  screen.style.removeProperty('--wallpaper-far-x')
+  screen.style.removeProperty('--wallpaper-far-y')
 }
 
 function DesktopWallpaper() {
@@ -295,14 +285,14 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
     window.addEventListener('keydown', restoreWindow)
     return () => window.removeEventListener('keydown', restoreWindow)
   }, [expanded])
-  return <div onPointerMove={expanded ? undefined : tiltLaptop} onPointerLeave={resetLaptopTilt} onPointerCancel={resetLaptopTilt} data-scroll-motion data-window-mode={windowMode} data-expanded={expanded ? 'true' : undefined} className="macbook-shell mx-auto w-full max-w-[1120px] motion-safe:data-[motion-playing]:animate-workspace-enter focus-within:animate-none">
+  return <div data-window-mode={windowMode} data-expanded={expanded ? 'true' : undefined} className="macbook-shell mx-auto w-full max-w-[1120px]">
     <div className="macbook-lid">
-      <div className="macbook-screen">
+      <div onPointerMove={moveScreenContents} onPointerLeave={resetScreenContents} onPointerCancel={resetScreenContents} className="macbook-screen">
         <div className="computer-menubar flex h-8 items-center justify-between gap-2 px-3 text-[9px] font-bold sm:px-4 sm:text-[10px]">
           <div className="flex min-w-0 items-center gap-2"><span className="font-display text-sm italic">KA</span><span className="hidden sm:inline">Kendra’s workspace</span><span className="text-action/40">/</span><span className="truncate">Projects</span></div>
           <div className="flex shrink-0 items-center gap-2"><span className="hidden text-muted sm:inline">{matching.length} items</span><span aria-hidden="true" className="size-1.5 rounded-full bg-[#70ae82]" /><span>Ready</span></div>
         </div>
-        {windowMode === 'open' ? <div className="computer-window">
+        {windowMode === 'open' ? <div data-scroll-motion className="computer-window motion-safe:data-[motion-playing]:animate-project-rise focus-within:animate-none">
           <div className="computer-windowbar flex h-10 items-center justify-between gap-2 border-b border-line/70 px-3 sm:px-4">
             <div role="group" aria-label="Project window controls" className="flex items-center gap-1.5">
               <button type="button" aria-label="Close project window" title="Close window" onClick={() => { setExpanded(false); setWindowMode('closed') }} className="window-control window-control-close"><span /></button>
