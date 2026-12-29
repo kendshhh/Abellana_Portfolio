@@ -155,7 +155,7 @@ function Tags({ tags }: { tags: string[] }) {
   return <ul className="flex flex-wrap gap-1.5" aria-label="Project technologies and focus areas">{tags.map(tag => <li key={tag} className="rounded-full bg-blush px-2.5 py-1 text-xs font-bold text-berry">{tag}</li>)}</ul>
 }
 
-function ArchiveVolume({ project, index, offset, active, total, onSelect, onOpen, onPreview }: { project: Project; index: number; offset: number; active: boolean; total: number; onSelect: () => void; onOpen: () => void; onPreview: (project: Project | null) => void }) {
+function ArchiveVolume({ project, index, offset, active, total, onOpen, onPreview }: { project: Project; index: number; offset: number; active: boolean; total: number; onOpen: () => void; onPreview: (project: Project | null) => void }) {
   const palettes = [
     ['#e7b5ca', '#783b61'], ['#d8c8ef', '#55436f'], ['#f0d0ac', '#8a4d66'],
     ['#bfd9d0', '#4e625e'], ['#e3a9a8', '#71414b'], ['#c4cde6', '#4e5677'],
@@ -176,7 +176,7 @@ function ArchiveVolume({ project, index, offset, active, total, onSelect, onOpen
     zIndex: 20 - distance,
     pointerEvents: distance > 4 ? 'none' : 'auto',
   }
-  return <button type="button" style={style} tabIndex={distance > 4 ? -1 : 0} onClick={active ? onOpen : onSelect} onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview(project) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && document.activeElement !== event.currentTarget) onPreview(null) }} onFocus={() => onPreview(project)} onBlur={event => { if (!event.currentTarget.matches(':hover')) onPreview(null) }} aria-pressed={active} aria-label={`${active ? 'Open selected' : 'Select'} ${project.title}, ${index + 1} of ${total}`} className={`archive-volume ${active ? 'archive-volume-active' : ''}`}>
+  return <button type="button" style={style} tabIndex={distance > 4 ? -1 : 0} onClick={onOpen} onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview(project) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && document.activeElement !== event.currentTarget) onPreview(null) }} onFocus={() => onPreview(project)} onBlur={event => { if (!event.currentTarget.matches(':hover')) onPreview(null) }} aria-haspopup="dialog" aria-pressed={active} aria-label={`Open ${project.title} details, ${index + 1} of ${total}`} className={`archive-volume ${active ? 'archive-volume-active' : ''}`}>
     <span className="archive-volume-model">
       <span aria-hidden="true" className="archive-volume-pages" />
       <span className="archive-volume-spine" aria-hidden="true" />
@@ -242,7 +242,7 @@ function ProjectArchive({ matching, active, onSelect, onOpen, query, setQuery, t
     <div className="archive-stage" tabIndex={0} aria-label="Project books. Use the left and right arrow keys or scroll to browse." onKeyDown={event => { if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } else if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } }} onWheel={handleWheel}>
       <span aria-hidden="true" className="archive-stage-halo" />
       <span aria-hidden="true" className="archive-stage-shelf" />
-      {matching.map((project, index) => <ArchiveVolume key={project.title} project={project} index={index} total={matching.length} offset={offsetFor(index)} active={active?.title === project.title} onSelect={() => onSelect(project)} onOpen={() => onOpen(project)} onPreview={project => setHoveredTitle(project?.title || '')} />)}
+      {matching.map((project, index) => <ArchiveVolume key={project.title} project={project} index={index} total={matching.length} offset={offsetFor(index)} active={active?.title === project.title} onOpen={() => onOpen(project)} onPreview={project => setHoveredTitle(project?.title || '')} />)}
       {matching.length > 1 && <>
         <button type="button" aria-label="Previous project" onClick={() => move(-1)} className="archive-arrow archive-arrow-previous"><Icon id="right" size={17} /></button>
         <button type="button" aria-label="Next project" onClick={() => move(1)} className="archive-arrow archive-arrow-next"><Icon id="right" size={17} /></button>
@@ -402,21 +402,38 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
     dialog.current?.showModal()
   }, [])
   const feedback = `mailto:${email}?subject=${encodeURIComponent(`Feedback and suggestions: ${project.title}`)}&body=${encodeURIComponent(`Hi Kendra,\n\nI have feedback or suggestions for "${project.title}":\n\n`)}`
-  return <dialog ref={dialog} onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }} aria-labelledby="project-title" className="fixed inset-0 m-auto max-h-[90dvh] w-[min(42rem,calc(100%-2rem))] overflow-auto rounded-[24px] border border-white/90 bg-rosewash/95 p-0 text-ink shadow-2xl backdrop:bg-ink/45 backdrop:backdrop-blur-sm">
-    <div className="p-5 sm:p-8">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <p className={`${mono} text-berry`}>{project.kind || 'Project'}{project.year ? ` / ${project.year}` : ''}</p>
-        <button type="button" aria-label="Close project details" onClick={() => dialog.current?.close()} className={`${glassButton} grid size-11 cursor-pointer place-items-center`}><Icon id="close" /></button>
-      </div>
-      <h2 id="project-title" className="font-display text-3xl tracking-tight sm:text-4xl">{project.title}</h2>
-      {project.image && <div className="mt-5 h-56 overflow-hidden rounded-xl bg-blush sm:h-72"><Photo file={project.image} alt={`Preview of ${project.title}`} className="h-full w-full object-contain" /></div>}
-      <p className="my-5 text-[15px] leading-7 text-muted">{project.description}</p>
-      <h3 className="mb-2 text-sm font-extrabold">{project.tagLabel || 'Tech stack'}</h3>
-      <Tags tags={project.tags} />
-      <div className="mt-6 flex flex-wrap gap-2">
-        <a href={feedback} className={primary}>Send feedback <Icon id="mail" /></a>
-        {project.link && <a href={project.link} target="_blank" rel="noreferrer" className={secondary}>Visit live project <Icon id="upRight" /></a>}
-      </div>
+  const coverPalette = [
+    ['#e7b5ca', '#783b61'], ['#d8c8ef', '#55436f'], ['#f0d0ac', '#8a4d66'],
+    ['#bfd9d0', '#4e625e'], ['#e3a9a8', '#71414b'], ['#c4cde6', '#4e5677'],
+  ]
+  const coverIndex = Math.max(0, projects.findIndex(item => item.title === project.title)) % coverPalette.length
+  const [coverLight, coverDark] = coverPalette[coverIndex]
+  return <dialog ref={dialog} onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }} aria-labelledby="project-title" className="archive-detail-dialog fixed inset-0 m-auto max-h-[90dvh] w-[min(58rem,calc(100%-2rem))] overflow-visible rounded-[22px] border border-white/90 bg-transparent p-0 text-ink shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-sm">
+    <div className="archive-open-book">
+      <aside className="archive-detail-cover" style={{ '--cover-light': coverLight, '--cover-dark': coverDark } as CSSProperties} aria-label={`${project.title} book cover`}>
+        {project.image && <Photo file={project.image} alt="" className="archive-detail-cover-art" />}
+        <span className="archive-detail-cover-shade" aria-hidden="true" />
+        <span className="archive-detail-cover-brand">KA <span aria-hidden="true">/</span> PROJECT ARCHIVE</span>
+        <span className="archive-detail-cover-title">{project.title}</span>
+        <span className="archive-detail-cover-kind">{project.kind || 'Selected work'}</span>
+        <span className="archive-detail-cover-year">{project.year || 'PORTFOLIO'}</span>
+      </aside>
+      <section className="archive-detail-page">
+        <div className="archive-detail-topline">
+          <p className={`${mono} text-berry`}>{project.kind || 'Project'}{project.year ? ` / ${project.year}` : ''}</p>
+          <button type="button" aria-label="Close project details" onClick={() => dialog.current?.close()} className={`${glassButton} grid size-10 cursor-pointer place-items-center`}><Icon id="close" /></button>
+        </div>
+        <h2 id="project-title" className="archive-detail-title font-display text-3xl tracking-tight sm:text-4xl">{project.title}</h2>
+        <p className="archive-detail-description text-[15px] leading-7 text-muted">{project.description}</p>
+        <div className="archive-detail-stack">
+          <h3 className="mb-2 text-sm font-extrabold">{project.tagLabel || 'Tech stack'}</h3>
+          <Tags tags={project.tags} />
+        </div>
+        <div className="archive-detail-actions">
+          <a href={feedback} className={primary}>Send feedback <Icon id="mail" /></a>
+          {project.link && <a href={project.link} target="_blank" rel="noreferrer" className={secondary}>Visit live project <Icon id="upRight" /></a>}
+        </div>
+      </section>
     </div>
   </dialog>
 }
@@ -436,8 +453,8 @@ function ProjectsPage() {
   const active = matching.find(project => project.title === activeTitle) || matching[0] || null
   const clear = () => { setQuery(''); setTech(''); setSort('featured') }
   return <section className={page}>
-      <PageTitle title={<>Project <span className="italic text-berry">workspace</span></>} description="Choose a project book to preview its details." />
-      <ProjectWorkspace matching={matching} active={active} onSelect={project => setActiveTitle(project.title)} onOpen={project => setSelected(project)} query={query} setQuery={setQuery} tech={tech} setTech={setTech} sort={sort} setSort={setSort} technologies={technologies} clear={clear} />
+      <PageTitle title={<>Project <span className="italic text-berry">workspace</span></>} description="Click a project book to open it and explore the details." />
+      <ProjectWorkspace matching={matching} active={active} onSelect={project => setActiveTitle(project.title)} onOpen={project => { setActiveTitle(project.title); setSelected(project) }} query={query} setQuery={setQuery} tech={tech} setTech={setTech} sort={sort} setSort={setSort} technologies={technologies} clear={clear} />
     {selected && <ProjectDetail key={selected.title} project={selected} onClose={() => setSelected(null)} />}
   </section>
 }
