@@ -171,13 +171,13 @@ function ArchiveVolume({ project, index, offset, active, total, onOpen, onPrevie
   const style: CSSProperties = {
     left: `${x}%`,
     top: `${y}%`,
-    transform: `translate3d(-50%, -50%, ${depth}px) rotateY(${angle}deg) rotateZ(11deg) scale(${scale})`,
+    transform: 'translate(-50%, -50%)',
     opacity: distance > 4 ? 0 : 1,
     zIndex: 20 - distance,
     pointerEvents: distance > 4 ? 'none' : 'auto',
   }
   return <button type="button" data-project-title={project.title} style={style} tabIndex={distance > 4 ? -1 : 0} onClick={event => { if (event.detail === 0) onOpen() }} onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview(project) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && document.activeElement !== event.currentTarget) onPreview(null) }} onFocus={() => onPreview(project)} onBlur={event => { if (!event.currentTarget.matches(':hover')) onPreview(null) }} aria-haspopup="dialog" aria-pressed={active} aria-label={`Open ${project.title} details, ${index + 1} of ${total}`} className={`archive-volume ${active ? 'archive-volume-active' : ''}`}>
-    <span className="archive-volume-model">
+    <span style={{ '--book-depth': `${depth}px`, '--book-angle': `${angle}deg`, '--book-scale': scale } as CSSProperties} className="archive-volume-model">
       <span aria-hidden="true" className="archive-volume-pages" />
       <span className="archive-volume-spine" aria-hidden="true" />
       <span className="archive-volume-cover" style={{ '--cover-light': coverLight, '--cover-dark': coverDark } as CSSProperties}>
@@ -189,6 +189,7 @@ function ArchiveVolume({ project, index, offset, active, total, onOpen, onPrevie
         <span className="archive-volume-year">{project.year || 'PORTFOLIO'}</span>
       </span>
     </span>
+    <span aria-hidden="true" className="archive-volume-hitarea" />
   </button>
 }
 
