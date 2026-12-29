@@ -168,17 +168,31 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
   matching: Project[]; active: Project | null; onSelect: (project: Project) => void; onOpen: (project: Project) => void;
   query: string; setQuery: (value: string) => void; tech: string; setTech: (value: string) => void; sort: string; setSort: (value: string) => void; technologies: string[]; clear: () => void
 }) {
+  const [windowMode, setWindowMode] = useState<'open' | 'minimized' | 'closed'>('open')
+  const [expanded, setExpanded] = useState(false)
   const activeIndex = active ? projects.indexOf(active) : 0
-  return <div data-scroll-motion className="macbook-shell mx-auto w-full max-w-[1120px] motion-safe:data-[motion-playing]:animate-workspace-enter focus-within:animate-none">
+  useEffect(() => {
+    if (!expanded) return
+    const restoreWindow = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setExpanded(false)
+    }
+    window.addEventListener('keydown', restoreWindow)
+    return () => window.removeEventListener('keydown', restoreWindow)
+  }, [expanded])
+  return <div data-scroll-motion data-window-mode={windowMode} data-expanded={expanded ? 'true' : undefined} className="macbook-shell mx-auto w-full max-w-[1120px] motion-safe:data-[motion-playing]:animate-workspace-enter focus-within:animate-none">
     <div className="macbook-lid">
       <div className="macbook-screen">
         <div className="computer-menubar flex h-8 items-center justify-between gap-2 px-3 text-[9px] font-bold sm:px-4 sm:text-[10px]">
           <div className="flex min-w-0 items-center gap-2"><span className="font-display text-sm italic">KA</span><span className="hidden sm:inline">Kendra’s workspace</span><span className="text-action/40">/</span><span className="truncate">Projects</span></div>
           <div className="flex shrink-0 items-center gap-2"><span className="hidden text-muted sm:inline">{matching.length} items</span><span aria-hidden="true" className="size-1.5 rounded-full bg-[#70ae82]" /><span>Ready</span></div>
         </div>
-        <div className="computer-window">
+        {windowMode === 'open' ? <div className="computer-window">
           <div className="computer-windowbar flex h-10 items-center justify-between gap-2 border-b border-line/70 px-3 sm:px-4">
-            <div className="flex items-center gap-1.5" aria-hidden="true"><span className="size-2 rounded-full bg-[#e7a2b3]" /><span className="size-2 rounded-full bg-[#e8ca8d]" /><span className="size-2 rounded-full bg-[#91c5a1]" /></div>
+            <div role="group" aria-label="Project window controls" className="flex items-center gap-1.5">
+              <button type="button" aria-label="Close project window" title="Close window" onClick={() => { setExpanded(false); setWindowMode('closed') }} className="window-control window-control-close"><span /></button>
+              <button type="button" aria-label="Minimize project window" title="Minimize to dock" onClick={() => { setExpanded(false); setWindowMode('minimized') }} className="window-control window-control-minimize"><span /></button>
+              <button type="button" aria-label={expanded ? 'Restore project window' : 'Expand project window'} aria-pressed={expanded} title={expanded ? 'Restore window (Esc)' : 'Expand window'} onClick={() => setExpanded(value => !value)} className="window-control window-control-expand"><span /></button>
+            </div>
             <p className="truncate text-[10px] font-extrabold tracking-wide text-action sm:text-xs">PROJECTS — FILE VIEW</p>
             <span className="w-[42px] text-right text-[9px] font-semibold text-muted">{active ? String(activeIndex + 1).padStart(2, '0') : '00'} / {String(matching.length).padStart(2, '0')}</span>
           </div>
@@ -209,7 +223,9 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
             </div>
           </div>
           <div className="computer-statusbar flex h-7 items-center justify-between gap-2 border-t border-line/70 px-3 text-[8px] font-semibold text-muted sm:px-4 sm:text-[9px]"><span className="truncate">PORTFOLIO DRIVE <span aria-hidden="true">/</span> SELECT A FILE TO PREVIEW</span><span className="shrink-0">{matching.length} ITEMS</span></div>
-        </div>
+        </div> : <div className={`workspace-desktop ${windowMode === 'minimized' ? 'workspace-desktop-minimized' : ''}`}>
+          {windowMode === 'closed' ? <button type="button" onClick={() => setWindowMode('open')} className="desktop-project-shortcut"><span className="finder-file-icon grid size-12 place-items-center rounded-xl bg-white/70 text-action shadow-[0_8px_18px_-12px_#5d2855]"><Icon id="grid" size={22} /></span><span>Projects</span></button> : <div className="workspace-dock"><span aria-hidden="true" className="text-[10px] font-bold text-muted">MINIMIZED</span><button type="button" onClick={() => setWindowMode('open')} className="dock-project-button"><span className="grid size-7 place-items-center rounded-lg bg-white/75 text-action"><Icon id="grid" size={15} /></span><span className="text-left"><span className="block text-[10px] font-extrabold text-action">Projects</span><span className="block text-[8px] text-muted">Restore window</span></span><Icon id="upRight" size={14} /></button></div>}
+        </div>}
       </div>
     </div>
     <div className="macbook-base" aria-hidden="true"><span /></div>
