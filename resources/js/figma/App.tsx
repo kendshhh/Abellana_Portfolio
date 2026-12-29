@@ -176,7 +176,7 @@ function ArchiveVolume({ project, index, offset, active, total, onOpen, onPrevie
     zIndex: 20 - distance,
     pointerEvents: distance > 4 ? 'none' : 'auto',
   }
-  return <button type="button" style={style} tabIndex={distance > 4 ? -1 : 0} onPointerDown={event => { if (event.isPrimary && event.button === 0) onOpen() }} onClick={event => { if (event.detail === 0) onOpen() }} onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview(project) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && document.activeElement !== event.currentTarget) onPreview(null) }} onFocus={() => onPreview(project)} onBlur={event => { if (!event.currentTarget.matches(':hover')) onPreview(null) }} aria-haspopup="dialog" aria-pressed={active} aria-label={`Open ${project.title} details, ${index + 1} of ${total}`} className={`archive-volume ${active ? 'archive-volume-active' : ''}`}>
+  return <button type="button" data-project-title={project.title} style={style} tabIndex={distance > 4 ? -1 : 0} onClick={event => { if (event.detail === 0) onOpen() }} onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview(project) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && document.activeElement !== event.currentTarget) onPreview(null) }} onFocus={() => onPreview(project)} onBlur={event => { if (!event.currentTarget.matches(':hover')) onPreview(null) }} aria-haspopup="dialog" aria-pressed={active} aria-label={`Open ${project.title} details, ${index + 1} of ${total}`} className={`archive-volume ${active ? 'archive-volume-active' : ''}`}>
     <span className="archive-volume-model">
       <span aria-hidden="true" className="archive-volume-pages" />
       <span className="archive-volume-spine" aria-hidden="true" />
@@ -225,7 +225,12 @@ function ProjectArchive({ matching, active, onSelect, onOpen, query, setQuery, t
     wheelTimer.current = window.setTimeout(() => { wheelTimer.current = null }, 420)
   }
   useEffect(() => () => { if (wheelTimer.current !== null) window.clearTimeout(wheelTimer.current) }, [])
-  return <section className="project-archive" aria-label="Interactive project archive">
+  return <section className="project-archive" aria-label="Interactive project archive" onPointerDownCapture={event => {
+    if (!event.isPrimary || event.button !== 0) return
+    const book = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('.archive-volume')
+    const project = matching.find(item => item.title === book?.dataset.projectTitle)
+    if (project) onOpen(project)
+  }}>
     <header className="archive-header">
       <div className="archive-heading-wrap"><p className="archive-eyebrow">KA <span aria-hidden="true">/</span> PROJECT ARCHIVE</p><h2 className="archive-heading">Collected work</h2></div>
       <div className="archive-header-actions">
