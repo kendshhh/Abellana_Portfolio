@@ -175,6 +175,10 @@ function tiltLaptop(event: ReactPointerEvent<HTMLDivElement>) {
   laptop.style.setProperty('--laptop-tilt-y', `${((x - 0.5) * 7).toFixed(2)}deg`)
   laptop.style.setProperty('--laptop-light-x', `${(x * 100).toFixed(1)}%`)
   laptop.style.setProperty('--laptop-light-y', `${(y * 100).toFixed(1)}%`)
+  laptop.style.setProperty('--wallpaper-near-x', `${((x - 0.5) * 28).toFixed(1)}px`)
+  laptop.style.setProperty('--wallpaper-near-y', `${((y - 0.5) * 20).toFixed(1)}px`)
+  laptop.style.setProperty('--wallpaper-far-x', `${((0.5 - x) * 16).toFixed(1)}px`)
+  laptop.style.setProperty('--wallpaper-far-y', `${((0.5 - y) * 12).toFixed(1)}px`)
   laptop.setAttribute('data-tilting', '')
 }
 
@@ -184,7 +188,47 @@ function resetLaptopTilt(event: ReactPointerEvent<HTMLDivElement>) {
   laptop.style.removeProperty('--laptop-tilt-y')
   laptop.style.removeProperty('--laptop-light-x')
   laptop.style.removeProperty('--laptop-light-y')
+  laptop.style.removeProperty('--wallpaper-near-x')
+  laptop.style.removeProperty('--wallpaper-near-y')
+  laptop.style.removeProperty('--wallpaper-far-x')
+  laptop.style.removeProperty('--wallpaper-far-y')
   laptop.removeAttribute('data-tilting')
+}
+
+function DesktopWallpaper() {
+  const [cheered, setCheered] = useState(false)
+  return <div className="desktop-wallpaper">
+    <div className="wallpaper-scene" aria-hidden="true">
+      <span className="wallpaper-sunwash" />
+      <span className="wallpaper-orbit wallpaper-orbit-back" />
+      <span className="wallpaper-orb wallpaper-orb-one" />
+      <span className="wallpaper-orb wallpaper-orb-two" />
+      <span className="wallpaper-petal wallpaper-petal-one" />
+      <span className="wallpaper-petal wallpaper-petal-two" />
+      <span className="wallpaper-ridge wallpaper-ridge-back" />
+      <span className="wallpaper-ridge wallpaper-ridge-front" />
+      <span className="wallpaper-glint wallpaper-glint-one">✦</span>
+      <span className="wallpaper-glint wallpaper-glint-two">✧</span>
+      <span className="wallpaper-glint wallpaper-glint-three">✦</span>
+    </div>
+    <button type="button" className="desktop-buddy" aria-label={cheered ? 'Pip says: you’ve got this. Click for another message.' : 'Pip the desktop buddy. Click for encouragement.'} aria-pressed={cheered} onClick={() => setCheered(value => !value)}>
+      <span className="buddy-speech" aria-live="polite">{cheered ? 'You’ve got this!' : 'Hi, Kendra!'}</span>
+      <span className="buddy-character" aria-hidden="true">
+        <svg viewBox="0 0 88 88" fill="none">
+          <defs>
+            <radialGradient id="pipBody" cx="0" cy="0" r="1" gradientTransform="translate(29 25) rotate(54) scale(53)" gradientUnits="userSpaceOnUse"><stop stopColor="#fffdf6" /><stop offset=".54" stopColor="#fce4af" /><stop offset="1" stopColor="#eb9cbb" /></radialGradient>
+            <linearGradient id="pipEdge" x1="18" y1="15" x2="70" y2="70" gradientUnits="userSpaceOnUse"><stop stopColor="white" /><stop offset="1" stopColor="#bd78a2" /></linearGradient>
+          </defs>
+          <path d="m44 6 9.3 22.6 24.4 2-18.6 15.8L64.7 70 44 57.5 23.3 70l5.6-23.6L10.3 30.6l24.4-2L44 6Z" fill="url(#pipBody)" stroke="url(#pipEdge)" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M31.5 40v2m25-2v2" stroke="#58334d" strokeWidth="3" strokeLinecap="round" />
+          <path d="M37 49c2.1 3.1 4.4 4.6 7 4.6s4.9-1.5 7-4.6" stroke="#8c4a68" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M17 48c-3 3.5-3.2 7.5-.4 9.3 2.3 1.5 5.5.1 7.5-3.1M70 46c3.8 2.3 5.3 5.9 3.5 8.6-1.5 2.3-4.8 2.2-7.8.1" stroke="#d98caf" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="30" cy="47" r="3" fill="#efa0a9" fillOpacity=".72" /><circle cx="58" cy="47" r="3" fill="#efa0a9" fillOpacity=".72" />
+        </svg>
+      </span>
+      <span className="buddy-caption">Pip <span aria-hidden="true">·</span> desktop buddy</span>
+    </button>
+  </div>
 }
 
 function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery, tech, setTech, sort, setSort, technologies, clear }: {
@@ -247,7 +291,8 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
           </div>
           <div className="computer-statusbar flex h-7 items-center justify-between gap-2 border-t border-line/70 px-3 text-[8px] font-semibold text-muted sm:px-4 sm:text-[9px]"><span className="truncate">PORTFOLIO DRIVE <span aria-hidden="true">/</span> SELECT A FILE TO PREVIEW</span><span className="shrink-0">{matching.length} ITEMS</span></div>
         </div> : <div className={`workspace-desktop ${windowMode === 'minimized' ? 'workspace-desktop-minimized' : ''}`}>
-          {windowMode === 'closed' ? <button type="button" onClick={() => setWindowMode('open')} className="desktop-project-shortcut"><span className="finder-file-icon grid size-12 place-items-center rounded-xl bg-white/70 text-action shadow-[0_8px_18px_-12px_#5d2855]"><Icon id="grid" size={22} /></span><span>Projects</span></button> : <div className="workspace-dock"><span aria-hidden="true" className="text-[10px] font-bold text-muted">MINIMIZED</span><button type="button" onClick={() => setWindowMode('open')} className="dock-project-button"><span className="grid size-7 place-items-center rounded-lg bg-white/75 text-action"><Icon id="grid" size={15} /></span><span className="text-left"><span className="block text-[10px] font-extrabold text-action">Projects</span><span className="block text-[8px] text-muted">Restore window</span></span><Icon id="upRight" size={14} /></button></div>}
+          <DesktopWallpaper />
+          {windowMode === 'closed' ? <div className="workspace-shortcuts"><button type="button" onClick={() => setWindowMode('open')} className="desktop-project-shortcut"><span className="finder-file-icon grid size-12 place-items-center rounded-xl bg-white/70 text-action shadow-[0_8px_18px_-12px_#5d2855]"><Icon id="grid" size={22} /></span><span>Projects</span></button><Link to="/" className="desktop-project-shortcut"><span className="finder-file-icon grid size-12 place-items-center rounded-xl border border-white/80 bg-white/55 text-action shadow-[0_8px_18px_-12px_#5d2855]"><Icon id="home" size={21} /></span><span>Profile</span></Link></div> : <div className="workspace-dock"><span aria-hidden="true" className="text-[10px] font-bold text-muted">MINIMIZED</span><button type="button" onClick={() => setWindowMode('open')} className="dock-project-button"><span className="grid size-7 place-items-center rounded-lg bg-white/75 text-action"><Icon id="grid" size={15} /></span><span className="text-left"><span className="block text-[10px] font-extrabold text-action">Projects</span><span className="block text-[8px] text-muted">Restore window</span></span><Icon id="upRight" size={14} /></button></div>}
         </div>}
       </div>
     </div>
