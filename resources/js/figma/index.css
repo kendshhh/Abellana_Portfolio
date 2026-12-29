@@ -140,10 +140,19 @@
     background: linear-gradient(180deg, #fffefaed, #f9eff4ed);
   }
 
+  .computer-windowbar {
+    position: relative;
+    z-index: 30;
+    transform: translateZ(24px);
+    transform-style: preserve-3d;
+  }
+
   .window-control {
+    position: relative;
+    z-index: 2;
     display: grid;
-    width: 22px;
-    height: 26px;
+    width: 30px;
+    height: 32px;
     flex: none;
     cursor: pointer;
     place-items: center;
@@ -151,6 +160,14 @@
     border-radius: 7px;
     background: transparent;
     outline-offset: 1px;
+    pointer-events: auto;
+    touch-action: manipulation;
+    transition: background-color 140ms ease;
+  }
+
+  .window-control:hover,
+  .window-control:focus-visible {
+    background: #ffffffa8;
   }
 
   .window-control:focus-visible {
@@ -159,8 +176,8 @@
 
   .window-control span {
     display: grid;
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
     place-items: center;
     border: 1px solid #00000014;
     border-radius: 50%;
@@ -176,6 +193,10 @@
   .window-control:focus-visible span {
     filter: saturate(1.18);
     transform: scale(1.2);
+  }
+
+  .window-control:active span {
+    transform: scale(.86);
   }
 
   .window-control-close:hover span::after,
