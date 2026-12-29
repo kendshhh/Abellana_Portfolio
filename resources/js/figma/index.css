@@ -707,6 +707,92 @@
   }
 }
 
+@media (max-width: 640px) {
+  .macbook-shell {
+    width: 100%;
+    max-width: min(100%, 420px);
+    perspective: 1300px;
+  }
+
+  .macbook-lid {
+    padding: 19px 7px 7px;
+    border-radius: 35px;
+    background: linear-gradient(145deg, #403440 0%, #211d27 56%, #514052 100%);
+    box-shadow: 0 34px 60px -42px #39203fba, 0 14px 30px -23px #5d285580, inset 0 1px 0 #ffffff85;
+  }
+
+  .macbook-lid::before {
+    top: 7px;
+    width: 49px;
+    height: 5px;
+    border: 1px solid #ffffff3d;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #120f16, #382d3b);
+    box-shadow: inset 0 1px 2px #0009, 0 0 0 1px #ffffff14;
+  }
+
+  .macbook-screen {
+    min-height: 810px;
+    border-radius: 25px;
+  }
+
+  .computer-window {
+    margin: 0 3px 3px;
+    border-radius: 16px;
+  }
+
+  .computer-workspace {
+    grid-template-rows: auto minmax(350px, 1fr);
+  }
+
+  .finder-sidebar {
+    padding: 10px;
+  }
+
+  .finder-project-list {
+    max-height: 175px;
+  }
+
+  .quicklook-panel {
+    padding: 11px;
+  }
+
+  .workspace-desktop {
+    min-height: 0;
+    padding: 15px 10px;
+  }
+
+  .desktop-buddy {
+    right: 10px;
+    bottom: 10px;
+    border-radius: 15px;
+    padding: 5px 7px 4px;
+  }
+
+  .buddy-character {
+    width: 48px;
+  }
+
+  .macbook-base {
+    display: none;
+  }
+
+  .macbook-shell[data-expanded="true"] {
+    padding: 12px 5px;
+  }
+
+  .macbook-shell[data-expanded="true"] .macbook-lid {
+    width: 100%;
+    height: calc(100dvh - 24px);
+    padding: 19px 7px 7px;
+    border-radius: 35px;
+  }
+
+  .macbook-shell[data-expanded="true"] .computer-workspace {
+    grid-template-rows: auto minmax(350px, 1fr);
+  }
+}
+
 @media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
   .macbook-lid {
     transition: transform 300ms cubic-bezier(.2,.75,.25,1), box-shadow 300ms ease;
