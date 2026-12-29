@@ -139,12 +139,23 @@ function Tags({ tags }: { tags: string[] }) {
   return <ul className="flex flex-wrap gap-1.5" aria-label="Project technologies and focus areas">{tags.map(tag => <li key={tag} className="rounded-full bg-blush px-2.5 py-1 text-xs font-bold text-berry">{tag}</li>)}</ul>
 }
 
-function ProjectFile({ project, index, active, onSelect }: { project: Project; index: number; active: boolean; onSelect: () => void }) {
-  const fileName = project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-  return <button type="button" onClick={onSelect} aria-pressed={active} title={project.title} className={`group/file grid w-full grid-cols-[35px_minmax(0,1fr)_auto] items-center gap-2 rounded-xl px-2 py-2 text-left transition-[background-color,transform,box-shadow] duration-200 hover:translate-x-0.5 hover:bg-white/75 focus-visible:outline-2 focus-visible:outline-action ${active ? 'bg-white/90 shadow-[inset_0_1px_0_#fff,0_6px_16px_-12px_#5d2855] ring-1 ring-action/15' : ''}`}>
-    <span className={`finder-file-icon grid size-[34px] place-items-center rounded-[9px] ${['bg-petal', 'bg-blush', 'bg-rosewash'][index % 3]} text-action`}><Icon id={project.image ? 'grid' : 'code'} size={17} /></span>
-    <span className="min-w-0"><span className="block truncate text-[11px] font-extrabold text-ink">{project.title}</span><span className="mt-0.5 block truncate text-[9px] font-semibold text-muted">{project.kind || 'Project'}{project.year ? ` · ${project.year}` : ''}</span></span>
-    <span aria-hidden="true" className={`size-1.5 rounded-full transition-opacity ${active ? 'bg-action opacity-100' : 'opacity-0 group-hover/file:opacity-35'}`} />
+function ProjectBook({ project, index, active, onSelect }: { project: Project; index: number; active: boolean; onSelect: () => void }) {
+  const palettes = [
+    'from-[#f9d8e7] via-[#fff4f8] to-[#d9c6e9]',
+    'from-[#e5ddf4] via-[#fff5f7] to-[#f1c9d9]',
+    'from-[#f6dfcb] via-[#fff4ef] to-[#dfc9ed]',
+    'from-[#d9e8e0] via-[#f3f8f1] to-[#f3d3e1]',
+  ]
+  return <button type="button" onClick={onSelect} aria-pressed={active} title={`Open ${project.title}`} className={`project-book ${active ? 'project-book-active' : ''}`}>
+    <span className={`project-book-cover bg-gradient-to-br ${palettes[index % palettes.length]}`}>
+      <span aria-hidden="true" className="project-book-spine" />
+      <span aria-hidden="true" className="project-book-pages" />
+      <span className="project-book-topline"><span className="grid size-4 place-items-center rounded-full bg-white/70 text-action"><Icon id={project.image ? 'grid' : 'code'} size={10} /></span><span>{String(index + 1).padStart(2, '0')}</span></span>
+      <span className="project-book-title">{project.title}</span>
+      <span className="project-book-kind">{project.kind || 'Project'}</span>
+      <span className="project-book-year">{project.year || 'Portfolio'}</span>
+    </span>
+    <span className="project-book-caption">{project.tags[0] || project.kind || 'Project'}</span>
   </button>
 }
 
@@ -269,6 +280,7 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
   const [expanded, setExpanded] = useState(false)
   const searchRef = useRef<HTMLInputElement>(null)
   const activeIndex = active ? projects.indexOf(active) : 0
+  const shelves = Array.from({ length: Math.ceil(matching.length / 3) }, (_, shelfIndex) => matching.slice(shelfIndex * 3, shelfIndex * 3 + 3))
   const typeFromLaptop = (key: string) => {
     if (key === 'backspace') setQuery(query.slice(0, -1))
     else if (key === 'clear') setQuery('')
@@ -297,21 +309,24 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
               <button type="button" aria-label="Minimize project window" title="Minimize to dock" onClick={() => { setExpanded(false); setWindowMode('minimized') }} className="window-control window-control-minimize"><span /></button>
               <button type="button" aria-label={expanded ? 'Restore project window' : 'Expand project window'} aria-pressed={expanded} title={expanded ? 'Restore window (Esc)' : 'Expand window'} onClick={() => setExpanded(value => !value)} className="window-control window-control-expand"><span /></button>
             </div>
-            <p className="truncate text-[10px] font-extrabold tracking-wide text-action sm:text-xs">PROJECTS — FILE VIEW</p>
+            <p className="truncate text-[10px] font-extrabold tracking-wide text-action sm:text-xs">PROJECT LIBRARY — BOOKSHELF</p>
             <span className="w-[42px] text-right text-[9px] font-semibold text-muted">{active ? String(activeIndex + 1).padStart(2, '0') : '00'} / {String(matching.length).padStart(2, '0')}</span>
           </div>
           <div className="computer-workspace">
-            <aside className="finder-sidebar min-w-0 border-b border-line/70 p-3 sm:p-4 lg:border-b-0 lg:border-r" aria-label="Project files">
-              <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-display text-lg text-action sm:text-xl">My projects</h2><span className={`${mono} text-[8px] text-muted`}>{matching.length} FILES</span></div>
-              <label className="grid gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Search files<input ref={searchRef} type="search" className="finder-control" placeholder="Name or technology" value={query} onChange={event => setQuery(event.target.value)} aria-describedby="virtual-keyboard-hint" /></label><span id="virtual-keyboard-hint" className="sr-only">Use your keyboard or the clickable laptop keyboard below to search project files.</span>
+            <aside className="finder-sidebar min-w-0 border-b border-line/70 p-3 sm:p-4 lg:border-b-0 lg:border-r" aria-label="Project bookshelf">
+              <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-display text-lg text-action sm:text-xl">Project shelf</h2><span className={`${mono} text-[8px] text-muted`}>{matching.length} BOOKS</span></div>
+              <label className="grid gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Search books<input ref={searchRef} type="search" className="finder-control" placeholder="Name or technology" value={query} onChange={event => setQuery(event.target.value)} aria-describedby="virtual-keyboard-hint" /></label><span id="virtual-keyboard-hint" className="sr-only">Use your keyboard or the clickable laptop keyboard below to search project books.</span>
               <div className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-1">
                 <label className="grid min-w-0 gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Technology<select className="finder-control" value={tech} onChange={event => setTech(event.target.value)}><option value="">All types</option>{technologies.map(tag => <option key={tag}>{tag}</option>)}</select></label>
                 <label className="grid min-w-0 gap-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-muted">Sort by<select className="finder-control" value={sort} onChange={event => setSort(event.target.value)}>{[['featured', 'Featured'], ['new', 'Newest'], ['old', 'Oldest'], ['az', 'Name A–Z'], ['za', 'Name Z–A']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
               </div>
-              <div className="mt-4 flex items-center justify-between border-b border-line/70 pb-1.5"><p className={`${mono} text-[8px] text-muted`}>FILES</p>{(query || tech || sort !== 'featured') && <button type="button" onClick={clear} className="text-[9px] font-extrabold text-berry underline underline-offset-2">Reset</button>}</div>
-              <div className="finder-project-list mt-1.5 grid gap-0.5" aria-label="Projects">
-                {matching.map((project, index) => <ProjectFile key={project.title} project={project} index={index} active={active?.title === project.title} onSelect={() => onSelect(project)} />)}
-                {!matching.length && <p className="rounded-xl bg-white/50 p-3 text-xs leading-relaxed text-muted">No files match these filters.</p>}
+              <div className="mt-4 flex items-center justify-between border-b border-line/70 pb-1.5"><p className={`${mono} text-[8px] text-muted`}>BOOKSHELF</p>{(query || tech || sort !== 'featured') && <button type="button" onClick={clear} className="text-[9px] font-extrabold text-berry underline underline-offset-2">Reset</button>}</div>
+              <div className="finder-project-list mt-1.5" aria-label="Project books">
+                {shelves.map((shelf, shelfIndex) => <div key={shelfIndex} className="project-shelf-row">
+                  {shelf.map((project, index) => <ProjectBook key={project.title} project={project} index={shelfIndex * 3 + index} active={active?.title === project.title} onSelect={() => onSelect(project)} />)}
+                  <span aria-hidden="true" className="project-shelf-board" />
+                </div>)}
+                {!matching.length && <p className="rounded-xl bg-white/50 p-3 text-xs leading-relaxed text-muted">No books match these filters.</p>}
               </div>
             </aside>
             <div className="quicklook-panel min-w-0 p-3 sm:p-4 lg:p-5" role="region" aria-label="Selected project preview" aria-live="polite">
@@ -326,7 +341,7 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
               </div> : <div className="grid min-h-[310px] place-items-center text-center"><div><span className={`${glassTint} mx-auto mb-3 grid size-12 place-items-center rounded-2xl text-action`}><Icon id="grid" size={22} /></span><h2 className="font-display text-xl text-action">No project selected</h2><p className="mt-1 text-xs text-muted">Clear the filters to browse all files.</p></div></div>}
             </div>
           </div>
-          <div className="computer-statusbar flex h-7 items-center justify-between gap-2 border-t border-line/70 px-3 text-[8px] font-semibold text-muted sm:px-4 sm:text-[9px]"><span className="truncate">PORTFOLIO DRIVE <span aria-hidden="true">/</span> SELECT A FILE TO PREVIEW</span><span className="shrink-0">{matching.length} ITEMS</span></div>
+          <div className="computer-statusbar flex h-7 items-center justify-between gap-2 border-t border-line/70 px-3 text-[8px] font-semibold text-muted sm:px-4 sm:text-[9px]"><span className="truncate">PORTFOLIO LIBRARY <span aria-hidden="true">/</span> PICK A BOOK TO PREVIEW</span><span className="shrink-0">{matching.length} ITEMS</span></div>
         </div> : <div className={`workspace-desktop ${windowMode === 'minimized' ? 'workspace-desktop-minimized' : ''}`}>
           <DesktopWallpaper />
           {windowMode === 'closed' ? <div className="workspace-shortcuts"><button type="button" onClick={() => setWindowMode('open')} className="desktop-project-shortcut"><span className="finder-file-icon grid size-12 place-items-center rounded-xl bg-white/70 text-action shadow-[0_8px_18px_-12px_#5d2855]"><Icon id="grid" size={22} /></span><span>Projects</span></button><Link to="/" className="desktop-project-shortcut"><span className="finder-file-icon grid size-12 place-items-center rounded-xl border border-white/80 bg-white/55 text-action shadow-[0_8px_18px_-12px_#5d2855]"><Icon id="home" size={21} /></span><span>Profile</span></Link></div> : <div className="workspace-dock"><span aria-hidden="true" className="text-[10px] font-bold text-muted">MINIMIZED</span><button type="button" onClick={() => setWindowMode('open')} className="dock-project-button"><span className="grid size-7 place-items-center rounded-lg bg-white/75 text-action"><Icon id="grid" size={15} /></span><span className="text-left"><span className="block text-[10px] font-extrabold text-action">Projects</span><span className="block text-[8px] text-muted">Restore window</span></span><Icon id="upRight" size={14} /></button></div>}
@@ -377,7 +392,7 @@ function ProjectsPage() {
   const active = matching.find(project => project.title === activeTitle) || matching[0] || null
   const clear = () => { setQuery(''); setTech(''); setSort('featured') }
   return <section className={page}>
-      <PageTitle title={<>Project <span className="italic text-berry">workspace</span></>} description="Pick a project file to open its preview." />
+      <PageTitle title={<>Project <span className="italic text-berry">workspace</span></>} description="Choose a project book to preview its details." />
       <ProjectWorkspace matching={matching} active={active} onSelect={project => setActiveTitle(project.title)} onOpen={project => setSelected(project)} query={query} setQuery={setQuery} tech={tech} setTech={setTech} sort={sort} setSort={setSort} technologies={technologies} clear={clear} />
     {selected && <ProjectDetail key={selected.title} project={selected} onClose={() => setSelected(null)} />}
   </section>
