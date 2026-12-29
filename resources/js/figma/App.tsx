@@ -166,10 +166,12 @@ function ArchiveVolume({ project, index, offset, active, total, onSelect, onOpen
   const angle = visibleOffset * -2
   const depth = active ? 78 : -distance * 16
   const scale = active ? 1.08 : Math.max(.62, .91 - distance * .065)
-  const x = -27 + visibleOffset * 18
-  const y = -10 + visibleOffset * 11
+  const x = 11 + visibleOffset * 26
+  const y = 31 + visibleOffset * 21
   const style: CSSProperties = {
-    transform: `translate3d(calc(-50% + ${x}vw), calc(-50% + ${y}vh), ${depth}px) rotateY(${angle}deg) rotateZ(11deg) scale(${scale})`,
+    left: `${x}%`,
+    top: `${y}%`,
+    transform: `translate3d(-50%, -50%, ${depth}px) rotateY(${angle}deg) rotateZ(11deg) scale(${scale})`,
     opacity: distance > 4 ? 0 : 1,
     zIndex: 20 - distance,
     pointerEvents: distance > 4 ? 'none' : 'auto',
@@ -208,8 +210,8 @@ function ProjectArchive({ matching, active, onSelect, onOpen, query, setQuery, t
   }
   const previewOffset = previewIndex >= 0 ? offsetFor(previewIndex) : 0
   const previewLabelStyle: CSSProperties = {
-    left: `clamp(12px, ${34 + previewOffset * 18}vw, calc(100% - min(230px, 32vw) - 12px))`,
-    top: `clamp(12px, ${12 + previewOffset * 10}vh, calc(100% - 54px))`,
+    left: `clamp(12px, ${24 + previewOffset * 26}%, calc(100% - min(230px, 32vw) - 12px))`,
+    top: `clamp(12px, ${23 + previewOffset * 21}%, calc(100% - 54px))`,
   }
   const move = (direction: number) => {
     if (!matching.length) return
@@ -378,7 +380,7 @@ function ProjectWorkspace({ matching, active, onSelect, onOpen, query, setQuery,
               <button type="button" aria-label="Minimize project window" title="Minimize to dock" onClick={() => { setExpanded(false); setWindowMode('minimized') }} className="window-control window-control-minimize"><span /></button>
               <button type="button" aria-label={expanded ? 'Restore project window' : 'Expand project window'} aria-pressed={expanded} title={expanded ? 'Restore window (Esc)' : 'Expand window'} onClick={() => setExpanded(value => !value)} className="window-control window-control-expand"><span /></button>
             </div>
-            <p className="truncate text-[9px] font-extrabold tracking-wide text-action sm:text-[10px]">KA — PROJECT LIBRARY</p>
+            <p className="truncate text-[9px] font-extrabold tracking-wide text-action sm:text-[10px]">KA — COLLECTION</p>
             <span className="w-9 text-right text-[8px] font-semibold text-muted">{active ? String(activeIndex + 1).padStart(2, '0') : '00'} / {String(matching.length).padStart(2, '0')}</span>
           </div>
           <div className="computer-workspace archive-workspace">
@@ -527,7 +529,7 @@ function PortfolioLayout() {
         <NavLink to="/contacts" end className={`${glassButton} inline-flex min-h-11 items-center gap-1.5 justify-self-end px-2.5 text-center text-sm font-extrabold leading-tight aria-[current=page]:bg-petal/55 min-[410px]:whitespace-nowrap sm:px-3.5`}>Get in touch<span className="hidden min-[410px]:block"><Icon id="upRight" size={15} /></span></NavLink>
       </div>
     </header>
-    <div ref={pageScroll} className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain scroll-smooth pb-24 motion-reduce:scroll-auto lg:pb-0">
+    <div ref={pageScroll} className="flex min-h-0 flex-1 flex-col overflow-x-clip overflow-y-auto overscroll-y-contain scroll-smooth pb-24 motion-reduce:scroll-auto lg:pb-0">
     <main id="main" ref={mainRef} tabIndex={-1} className="min-w-0 flex-1 focus:outline-none"><Outlet /></main>
     <footer className={`${wrap} pb-3 text-muted`}>
       <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-3 border-t border-line py-2 text-sm">
