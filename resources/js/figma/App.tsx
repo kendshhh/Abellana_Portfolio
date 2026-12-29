@@ -225,6 +225,26 @@ function ProjectArchive({ matching, active, onSelect, onOpen, query, setQuery, t
     wheelTimer.current = window.setTimeout(() => { wheelTimer.current = null }, 420)
   }
   useEffect(() => () => { if (wheelTimer.current !== null) window.clearTimeout(wheelTimer.current) }, [])
+  useEffect(() => {
+    const openBookFromTarget = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) return
+      const book = target.closest<HTMLElement>('.archive-volume')
+      const project = matching.find(item => item.title === book?.dataset.projectTitle)
+      if (project) onOpen(project)
+    }
+    const onMouseDown = (event: MouseEvent) => {
+      if (event.button === 0) openBookFromTarget(event.target)
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' && event.button === 0) openBookFromTarget(event.target)
+    }
+    document.addEventListener('mousedown', onMouseDown, true)
+    document.addEventListener('pointerdown', onPointerDown, true)
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown, true)
+      document.removeEventListener('pointerdown', onPointerDown, true)
+    }
+  }, [matching, onOpen])
   return <section className="project-archive" aria-label="Interactive project archive">
     <header className="archive-header">
       <div className="archive-heading-wrap"><p className="archive-eyebrow">KA <span aria-hidden="true">/</span> PROJECT ARCHIVE</p><h2 className="archive-heading">Collected work</h2></div>
