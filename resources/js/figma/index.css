@@ -807,12 +807,30 @@
   }
 
   .keyboard-deck {
+    position: relative;
     display: grid;
     width: min(760px, 88%);
     align-content: center;
     justify-self: center;
     gap: 3px;
+    isolation: isolate;
+    border-radius: 10px;
+    padding: 3px 4px 5px;
     transform: translateZ(3px);
+  }
+
+  .keyboard-deck::before {
+    position: absolute;
+    z-index: -1;
+    inset: -2px -1px 0;
+    border-radius: 10px;
+    background: linear-gradient(105deg, #ff397b, #ff9b38, #f5e84c, #44e58a, #39c9ff, #8870ff, #ed55dc, #ff397b);
+    background-size: 300% 100%;
+    content: "";
+    filter: blur(7px);
+    opacity: .68;
+    pointer-events: none;
+    animation: keyboard-rgb-flow 10s linear infinite, keyboard-rgb-breathe 3.6s ease-in-out infinite alternate;
   }
 
   .keyboard-row {
@@ -1141,6 +1159,16 @@
   to { rotate: x 0deg; }
 }
 
+@keyframes keyboard-rgb-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+@keyframes keyboard-rgb-breathe {
+  from { opacity: .42; filter: blur(6px) saturate(.9); }
+  to { opacity: .78; filter: blur(8px) saturate(1.25); }
+}
+
 @keyframes scroll-rise {
   from { opacity: 0; transform: translateY(11px); }
   to { opacity: 1; transform: translateY(0); }
@@ -1156,7 +1184,8 @@
   .wallpaper-orb,
   .wallpaper-petal,
   .wallpaper-glint,
-  .buddy-character {
+  .buddy-character,
+  .keyboard-deck::before {
     animation: none !important;
   }
 }
