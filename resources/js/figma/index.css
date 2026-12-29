@@ -843,7 +843,7 @@
 
 @media (min-width: 760px) {
   .macbook-lid {
-    transform: rotateY(-3deg);
+    transform: rotateY(-7deg);
   }
 
   .macbook-base {
@@ -851,7 +851,7 @@
     grid-template-rows: 1fr 24px;
     gap: 10px;
     padding: 14px 4% 12px;
-    transform: translateZ(12px) rotateY(-3deg) rotateX(48deg);
+    transform: translateZ(12px) rotateY(-7deg) rotateX(48deg);
   }
 
   .keyboard-deck {
