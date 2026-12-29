@@ -840,11 +840,38 @@
 
 @media (min-width: 760px) {
   .macbook-lid {
-    transform: rotateY(-3.5deg);
+    transform: rotateY(-7deg);
   }
 
   .macbook-base {
-    transform: translateZ(12px) rotateX(-4deg) rotateY(-3.5deg);
+    height: 230px;
+    grid-template-rows: 1fr 21px;
+    gap: 8px;
+    padding: 14px 4% 10px;
+    transform: translateZ(12px) rotateY(-7deg) rotateX(56deg);
+  }
+
+  .keyboard-deck {
+    width: min(760px, 84%);
+    gap: 5px;
+  }
+
+  .keyboard-row {
+    gap: 6px;
+  }
+
+  .keyboard-key {
+    height: 18px;
+    border-radius: 5px;
+    font-size: 9px;
+  }
+
+  .keyboard-row-utility {
+    max-width: 500px;
+  }
+
+  .macbook-trackpad {
+    height: 20px;
   }
 
   .macbook-screen {
