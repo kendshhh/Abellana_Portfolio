@@ -217,6 +217,11 @@ function ProjectArchive({ matching, active, onSelect, onOpen, query, setQuery, t
     if (!matching.length) return
     onSelect(matching[(currentIndex + direction + matching.length) % matching.length])
   }
+  const openBookAtPoint = (x: number, y: number) => {
+    const book = document.elementFromPoint(x, y)?.closest<HTMLElement>('.archive-volume')
+    const project = matching.find(item => item.title === book?.dataset.projectTitle)
+    if (project) onOpen(project)
+  }
   const handleWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY
     if (Math.abs(delta) < 22 || wheelTimer.current !== null || matching.length < 2) return
@@ -225,11 +230,10 @@ function ProjectArchive({ matching, active, onSelect, onOpen, query, setQuery, t
     wheelTimer.current = window.setTimeout(() => { wheelTimer.current = null }, 420)
   }
   useEffect(() => () => { if (wheelTimer.current !== null) window.clearTimeout(wheelTimer.current) }, [])
-  return <section className="project-archive" aria-label="Interactive project archive" onPointerDownCapture={event => {
-    if (!event.isPrimary || event.button !== 0) return
-    const book = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('.archive-volume')
-    const project = matching.find(item => item.title === book?.dataset.projectTitle)
-    if (project) onOpen(project)
+  return <section className="project-archive" aria-label="Interactive project archive" onMouseDownCapture={event => {
+    if (event.button === 0) openBookAtPoint(event.clientX, event.clientY)
+  }} onPointerDownCapture={event => {
+    if (event.isPrimary && event.button === 0 && event.pointerType === 'touch') openBookAtPoint(event.clientX, event.clientY)
   }}>
     <header className="archive-header">
       <div className="archive-heading-wrap"><p className="archive-eyebrow">KA <span aria-hidden="true">/</span> PROJECT ARCHIVE</p><h2 className="archive-heading">Collected work</h2></div>
