@@ -749,6 +749,7 @@
     box-shadow: 0 17px 23px -20px #38223e, inset 0 1px 2px #e4cfe1a6;
     transform: translateZ(12px) rotateX(-4deg);
     transform-origin: center top;
+    transform-style: preserve-3d;
   }
 
   .keyboard-deck {
@@ -762,6 +763,7 @@
     border-radius: 10px;
     padding: 3px 4px 5px;
     transform: translateZ(3px);
+    transform-style: preserve-3d;
   }
 
   .keyboard-deck::before {
@@ -782,23 +784,26 @@
     display: flex;
     justify-content: center;
     gap: 4px;
+    transform-style: preserve-3d;
   }
 
   .keyboard-key {
+    position: relative;
     display: grid;
     height: 14px;
     min-width: 0;
     flex: 1;
     cursor: pointer;
     place-items: center;
-    border: 1px solid #a98caa;
-    border-bottom-color: #5d4a61;
+    border: 1px solid #b6a2b9;
+    border-bottom: 2px solid #46364d;
     border-radius: 4px;
     padding: 0 3px;
-    background: linear-gradient(180deg, #8c7790, #59495f 75%, #44374b);
-    box-shadow: inset 0 1px 0 #ffffff63, 0 2px 0 #302636, 0 3px 4px #211a2752;
+    background: linear-gradient(180deg, #b19cb5 0%, #89748e 24%, #59475f 76%, #413346 100%);
+    box-shadow: inset 0 1px 0 #ffffffa1, inset 0 -1px 0 #3026388c, 0 1px 0 #b7a3bd, 0 3px 5px #211a2752;
     color: #fff7fb;
     font: 700 8px/1 var(--font-sans);
+    transform: translateZ(2px);
     transition: background 120ms ease, translate 120ms ease, box-shadow 120ms ease;
   }
 
@@ -834,6 +839,14 @@
 }
 
 @media (min-width: 760px) {
+  .macbook-lid {
+    transform: rotateY(-3.5deg);
+  }
+
+  .macbook-base {
+    transform: translateZ(12px) rotateX(-4deg) rotateY(-3.5deg);
+  }
+
   .macbook-screen {
     min-height: 590px;
   }
